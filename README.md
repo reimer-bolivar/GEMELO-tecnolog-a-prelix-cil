@@ -4,15 +4,20 @@ Repositorio de documentación técnica compartida.
 
 ## Contenido
 
-### [`tecnologia-prelix-cil/`](tecnologia-prelix-cil/) — Gemelo digital prelix + CIL (PCIL) (R00)
+### [`tecnologia-prelix-cil/`](tecnologia-prelix-cil/) — Tecnología PRELIX + CIL (PC) y su gemelo digital
 
-Plan maestro del gemelo digital de la planta PRE + CIL de 500 t/d, con su listado de activos. Los gemelos PBO-500 R05 y CIL 500 t/d se usan solo como base. La gobernanza es la de este repositorio.
+Expediente oficial PC-MASTER-001 R00 (12 etapas, 79 posiciones de activo) y plan maestro del gemelo digital. Los gemelos PBO-500 R05 y CIL 500 t/d se usan solo como base técnica.
 
-| Archivo | Contenido |
-|---|---|
-| [PLAN_MAESTRO_GEMELO_PCIL_R00](tecnologia-prelix-cil/PLAN_MAESTRO_GEMELO_PCIL_R00.md) | Gobernanza, fuentes base, decisiones D-01 a D-08, arquitectura, reutilización y fases |
-| [03_ACTIVOS_PCIL_R00](tecnologia-prelix-cil/03_ACTIVOS_PCIL_R00.md) | 297 activos físicos en E01–E09, con trazabilidad a ambos gemelos |
-| [03_ACTIVOS_PCIL_R00.csv](tecnologia-prelix-cil/03_ACTIVOS_PCIL_R00.csv) | El mismo listado, para importar al gemelo |
+| Archivo | Estado | Contenido |
+|---|---|---|
+| [expediente-PC/](tecnologia-prelix-cil/expediente-PC/PC_TECNOLOGIA_R00.md) | Vigente (manda) | Expediente PC R00 sin modificar: tecnología, maestro, ebooks E01–E12 y registros ACT, BAL, LAB, PL e INF |
+| [ecosistema/ECO-PC-MASTER-001_R00](tecnologia-prelix-cil/ecosistema/ECO-PC-MASTER-001_R00.md) | Vigente | Ecosistema de software: modelo de datos, API, seguridad y pruebas |
+| [PLAN_MAESTRO_GEMELO_PC_R01](tecnologia-prelix-cil/PLAN_MAESTRO_GEMELO_PC_R01.md) | **Vigente** | Plan maestro del gemelo: gobernanza, decisiones D-01 a D-10, arquitectura, reutilización y fases |
+| [PC_GD_UNIDADES_R00](tecnologia-prelix-cil/PC_GD_UNIDADES_R00.md) · [CSV](tecnologia-prelix-cil/PC_GD_UNIDADES_R00.csv) | **Vigente** | 297 unidades del gemelo vinculadas a las 79 posiciones PC |
+| [PLAN_MAESTRO_GEMELO_PCIL_R00](tecnologia-prelix-cil/PLAN_MAESTRO_GEMELO_PCIL_R00.md) | Sustituido por R01 | Se conserva sin cambios |
+| [03_ACTIVOS_PCIL_R00](tecnologia-prelix-cil/03_ACTIVOS_PCIL_R00.md) · [CSV](tecnologia-prelix-cil/03_ACTIVOS_PCIL_R00.csv) | Sustituido por PC_GD_UNIDADES_R00 | Se conserva sin cambios |
+
+Las infografías PNG del expediente se quedan en Google Drive (carpeta «tecnología prelix+cil»). Son ilustrativas y no prevalecen sobre el texto.
 
 ### [`tecnologia-patio/`](tecnologia-patio/) — T22 Lixiviación moderna en patio (R00)
 
