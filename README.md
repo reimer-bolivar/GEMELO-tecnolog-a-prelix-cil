@@ -4,6 +4,16 @@ Repositorio de documentación técnica compartida.
 
 ## Contenido
 
+### [`tecnologia-prelix-cil/`](tecnologia-prelix-cil/) — Gemelo digital prelix + CIL (PCIL) (R00)
+
+Plan maestro del gemelo digital de la planta PRE + CIL de 500 t/d, con su listado de activos. Los gemelos PBO-500 R05 y CIL 500 t/d se usan solo como base. La gobernanza es la de este repositorio.
+
+| Archivo | Contenido |
+|---|---|
+| [PLAN_MAESTRO_GEMELO_PCIL_R00](tecnologia-prelix-cil/PLAN_MAESTRO_GEMELO_PCIL_R00.md) | Gobernanza, fuentes base, decisiones D-01 a D-08, arquitectura, reutilización y fases |
+| [03_ACTIVOS_PCIL_R00](tecnologia-prelix-cil/03_ACTIVOS_PCIL_R00.md) | 297 activos físicos en E01–E09, con trazabilidad a ambos gemelos |
+| [03_ACTIVOS_PCIL_R00.csv](tecnologia-prelix-cil/03_ACTIVOS_PCIL_R00.csv) | El mismo listado, para importar al gemelo |
+
 ### [`tecnologia-patio/`](tecnologia-patio/) — T22 Lixiviación moderna en patio (R00)
 
 Expediente conceptual de la tecnología de lixiviación en patio. **Revisión R00 · 10-12-2026 · Prediseño conceptual, no apto para construcción.**
