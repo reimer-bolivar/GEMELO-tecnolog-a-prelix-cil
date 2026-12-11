@@ -1,0 +1,2137 @@
+[
+{
+"a": "SC-03-301",
+"b": "FC-E03-001",
+"svc": "",
+"kind": "chute",
+"lab": ""
+},
+{
+"a": "PRE-01",
+"b": "PRE-04",
+"svc": "",
+"kind": "launder",
+"lab": ""
+},
+{
+"a": "$t.from",
+"b": "$t.to",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "S-701",
+"b": "SP-701",
+"svc": "muestra",
+"kind": "",
+"lab": ""
+},
+{
+"a": "EQ-712-P",
+"b": "700-PT-001A",
+"svc": "muestra",
+"kind": "",
+"lab": "EQ-712-P salida → succión 700-PT-001A"
+},
+{
+"a": "colector",
+"b": "700-PT-001B",
+"svc": "",
+"kind": "",
+"lab": "Colector de succión → 700-PT-001B"
+},
+{
+"a": "700-PT-001A",
+"b": "DT-07-701",
+"svc": "",
+"kind": "",
+"lab": "700-PT-001A descarga → DT-07-701 caja de alimentación"
+},
+{
+"a": "700-PT-001B",
+"b": "colector",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "700-BL-001",
+"b": "cabezal",
+"svc": "aire",
+"kind": "",
+"lab": "700-BL-001${\"AB\"[yt]} descarga \\u2192 cabezal de aire"
+},
+{
+"a": "700-BL-001",
+"b": "700-DIF-001",
+"svc": "aire",
+"kind": "",
+"lab": "Cabezal de aire → DT-07-701 → 700-DIF-001"
+},
+{
+"a": "Z08B",
+"b": "DT-RQ-715-P",
+"svc": "reactivo",
+"kind": "",
+"lab": "Anillo de cal (ida) Z08B → pote de cal"
+},
+{
+"a": "DT-RQ-715-P",
+"b": "Z08B",
+"svc": "reactivo",
+"kind": "",
+"lab": "Anillo de cal (retorno) pote → Z08B"
+},
+{
+"a": "DT-RQ-715-P",
+"b": "bombas DME",
+"svc": "reactivo",
+"kind": "",
+"lab": "${pt} · tanque → succión de bombas"
+},
+{
+"a": "DT-RQ-715-P",
+"b": "DT-07-701",
+"svc": "reactivo",
+"kind": "",
+"lab": "${pt} · descarga DME → DT-07-701"
+},
+{
+"a": "DT-RQ-715-P",
+"b": "DT-07-701",
+"svc": "reactivo",
+"kind": "",
+"lab": "Cal · pote → DT-07-701"
+},
+{
+"a": "DT-07-701",
+"b": "700-TH-001",
+"svc": "",
+"kind": "",
+"lab": "DT-07-701 rebose → canaleta → 700-TH-001 pozo de alimentación"
+},
+{
+"a": "canaleta",
+"b": "SP-702",
+"svc": "muestra",
+"kind": "",
+"lab": "DT-07-701 rebose → canaleta → 700-TH-001 pozo de alimentación"
+},
+{
+"a": "DT-07-701",
+"b": "AIT-CNWAD",
+"svc": "muestra",
+"kind": "",
+"lab": "DT-07-701 rebose → canaleta → 700-TH-001 pozo de alimentación"
+},
+{
+"a": "FL-714-P",
+"b": "DME floc",
+"svc": "reactivo",
+"kind": "",
+"lab": "FL-714-P → bomba DME 375"
+},
+{
+"a": "DME floc",
+"b": "700-TH-001",
+"svc": "reactivo",
+"kind": "",
+"lab": "Floculante → 700-TH-001 pozo (por el puente)"
+},
+{
+"a": "700-TH-001",
+"b": "700-UF-001",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "700-TH-001",
+"b": "700-UF-001A",
+"svc": "",
+"kind": "",
+"lab": "Colector → succión 700-UF-001A"
+},
+{
+"a": "700-TH-001",
+"b": "700-UF-001B",
+"svc": "",
+"kind": "",
+"lab": "Colector → succión 700-UF-001B"
+},
+{
+"a": "700-UF-001A",
+"b": "TK-07-702",
+"svc": "",
+"kind": "",
+"lab": "700-UF-001A descarga → TK-07-702"
+},
+{
+"a": "700-UF-001B",
+"b": "colector",
+"svc": "",
+"kind": "",
+"lab": "700-UF-001B descarga → colector"
+},
+{
+"a": "TK-07-702",
+"b": "700-BR-001",
+"svc": "",
+"kind": "",
+"lab": "TK-07-702 salida → succión 700-BR-001"
+},
+{
+"a": "colector",
+"b": "700-BR-002",
+"svc": "",
+"kind": "",
+"lab": "Colector → succión 700-BR-002"
+},
+{
+"a": "700-BR-001",
+"b": "S-702",
+"svc": "",
+"kind": "",
+"lab": "700-BR-001 descarga → S-702 (prensas Z07B)"
+},
+{
+"a": "700-BR-002",
+"b": "colector",
+"svc": "",
+"kind": "",
+"lab": "700-BR-002 descarga → colector"
+},
+{
+"a": "700-TH-001",
+"b": "700-SC-001",
+"svc": "agua",
+"kind": "",
+"lab": ""
+},
+{
+"a": "700-SC-001",
+"b": "caja de rebose",
+"svc": "agua",
+"kind": "",
+"lab": "700-SC-001 rebose → caja de rebose"
+},
+{
+"a": "caja de rebose",
+"b": "700-PW-001A",
+"svc": "agua",
+"kind": "",
+"lab": "Caja de rebose → succión 700-PW-001A"
+},
+{
+"a": "colector",
+"b": "700-PW-001B",
+"svc": "agua",
+"kind": "",
+"lab": "Colector → succión 700-PW-001B"
+},
+{
+"a": "700-PW-001A",
+"b": "700-WT-001",
+"svc": "agua",
+"kind": "",
+"lab": "700-PW-001A descarga → 700-WT-001 (agua recuperada)"
+},
+{
+"a": "700-PW-001B",
+"b": "colector",
+"svc": "agua",
+"kind": "",
+"lab": "700-PW-001B descarga → colector"
+},
+{
+"a": "caja de rebose",
+"b": "RET-721-P",
+"svc": "agua",
+"kind": "",
+"lab": "Desvío por CN WAD alto → RET-721-P"
+},
+{
+"a": "700-SC-001",
+"b": "700-SU-001",
+"svc": "",
+"kind": "",
+"lab": "700-SC-001 lodos (cono) → 700-SU-001"
+},
+{
+"a": "700-SU-001",
+"b": "700-TH-001",
+"svc": "",
+"kind": "",
+"lab": "700-SU-001 descarga → 700-TH-001 pozo"
+},
+{
+"a": "SMP-720-P",
+"b": "EQ-712-P",
+"svc": "",
+"kind": "",
+"lab": "SMP-720-P descarga → EQ-712-P"
+},
+{
+"a": "dique",
+"b": "SMP-720-P",
+"svc": "drenaje",
+"kind": "",
+"lab": "Drenaje del dique de reactores → canal → SMP-720-P"
+},
+{
+"a": "dique reactivos",
+"b": "canal",
+"svc": "drenaje",
+"kind": "",
+"lab": "Drenaje del dique de reactivos → canal"
+},
+{
+"a": "re.from",
+"b": "re.to",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "CIL-08",
+"b": "SC-04-402",
+"svc": "",
+"kind": "",
+"lab": "CIL-08 → canaleta → SC-04-402 (criba de seguridad)"
+},
+{
+"a": "CIL-0${$}",
+"b": "CIL-0${$+1}",
+"svc": "",
+"kind": "",
+"lab": "CIL-0${$} → SCR-CIL-0${$} → canaleta → CIL-0${$+1}"
+},
+{
+"a": "SC-04-401",
+"b": "CIL-01",
+"svc": "",
+"kind": "",
+"lab": "SC-04-401 bajo tamaño (pulpa) → CIL-01"
+},
+{
+"a": "Aire de proceso",
+"b": "cabezal CIL",
+"svc": "aire",
+"kind": "",
+"lab": "${ve} carb\\xF3n: CIL-0${$} \\u2192 ${$===1?\"SC-04-401\":"
+},
+{
+"a": "cabezal CIL",
+"b": "se",
+"svc": "aire",
+"kind": "",
+"lab": "Cabezal → ${se} → eje hueco de CIL-0${$}${pe?"
+},
+{
+"a": "cabezal de transferencia",
+"b": "TR-CIL-0${$}",
+"svc": "aire",
+"kind": "",
+"lab": "Aire de transferencia → pie del air-lift TR-CIL-0${$}"
+},
+{
+"a": "G",
+"b": "colector",
+"svc": "aire",
+"kind": "",
+"lab": "${G} → colector de transferencia"
+},
+{
+"a": "colector",
+"b": "cabezal de transferencia",
+"svc": "aire",
+"kind": "",
+"lab": "Colector BLW-401A/B → cabezal de transferencia (Z34)"
+},
+{
+"a": "cabezal CIL",
+"b": "cabezal de transferencia",
+"svc": "aire",
+"kind": "",
+"lab": "Colector BLW-401A/B → cabezal de transferencia (Z34)"
+},
+{
+"a": "colector",
+"b": "G",
+"svc": "fuerza",
+"kind": "",
+"lab": "Banco de ductos Z09B → ${G} (fuerza)"
+},
+{
+"a": "cabezal de transferencia",
+"b": "ne",
+"svc": "aire",
+"kind": "",
+"lab": "Aire de transferencia → anillo de limpieza de ${ne}"
+},
+{
+"a": "cabezal de transferencia",
+"b": "ne",
+"svc": "aire",
+"kind": "",
+"lab": "Aire de transferencia → anillo de limpieza de ${ne}"
+},
+{
+"a": "DOS-401",
+"b": "CIL-0${$}",
+"svc": "reactivo",
+"kind": "",
+"lab": "DOS-401 → ${ve} → CIL-0${$}"
+},
+{
+"a": "ve",
+"b": "CIL-0${Math.max(1,$)}",
+"svc": "muestra",
+"kind": "",
+"lab": ""
+},
+{
+"a": "ne.tag",
+"b": "colector",
+"svc": "drenaje",
+"kind": "",
+"lab": "Drenaje de fondo ${ne.tag} → canal de contención"
+},
+{
+"a": "PMP-404",
+"b": "CIL-01",
+"svc": "pulpa",
+"kind": "",
+"lab": "PMP-404 → retorno de derrames a CIL-01"
+},
+{
+"a": "SC-04-402",
+"b": "colector",
+"svc": "carbón",
+"kind": "",
+"lab": "SC-04-402 sobretamaño (carbón fino) → recipiente de pesaje"
+},
+{
+"a": "ft.from",
+"b": "ft.to",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "800-CN-001",
+"b": "colector",
+"svc": "",
+"kind": "",
+"lab": "800-CN-001 → colector de succión NaCN"
+},
+{
+"a": "800-DB-001",
+"b": "NaCN/cal",
+"svc": "",
+"kind": "",
+"lab": "800-DB-001 → NaCN a PRE-01 (anillo NaCN/cal)"
+},
+{
+"a": "800-DB-002",
+"b": "NaCN/cal",
+"svc": "",
+"kind": "",
+"lab": "800-DB-002 → NaCN a CIL (DOS-401)"
+},
+{
+"a": "800-DB-003",
+"b": "colector",
+"svc": "",
+"kind": "",
+"lab": "800-DB-003 (reserva) → cruces a DB-001/002"
+},
+{
+"a": "gt",
+"b": "Ye.includes",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "800-DB-010",
+"b": "TK-AW-ST-P",
+"svc": "",
+"kind": "",
+"lab": "800-DB-010 → HCl → TK-AW-ST-P (lavado ácido)"
+},
+{
+"a": "800-ST-001",
+"b": "Re",
+"svc": "",
+"kind": "",
+"lab": "IBC → succión ${Re}"
+},
+{
+"a": "800-SO2-001",
+"b": "800-DB-006",
+"svc": "",
+"kind": "",
+"lab": ",[-3.3,22.2]]]){let Ye=p(Re);A(we,`IBC → succión ${Re}`,[h(Ge[0],r+.3,Ge[1]),h(Ye.s[0],r+.3,Ge[1]),Ye.s],.025,Re==="
+},
+{
+"a": "colector",
+"b": "800-DB-005",
+"svc": "",
+"kind": "",
+"lab": "Ramal → succión 800-DB-005"
+},
+{
+"a": "800-DB-005",
+"b": "SO₂ detox",
+"svc": "",
+"kind": "",
+"lab": "Ramal → succión 800-DB-005"
+},
+{
+"a": "800-DB-006",
+"b": "colector",
+"svc": "",
+"kind": "",
+"lab": "800-DB-006 → colector de descarga"
+},
+{
+"a": "800-FL-001",
+"b": "800-FL-002",
+"svc": "",
+"kind": "",
+"lab": "),re=F?F.a:h(-7,9.2,34);A(we,'800-DB-005 → SMBS a detox ("
+},
+{
+"a": "colector",
+"b": "Ge",
+"svc": "",
+"kind": "",
+"lab": "Colector floc → succión ${Ge}"
+},
+{
+"a": "800-DB-007",
+"b": "FL-714-P",
+"svc": "",
+"kind": "",
+"lab": "800-DB-007 → floculante a FL-714-P (Z07A)"
+},
+{
+"a": "800-DB-008",
+"b": "colector",
+"svc": "",
+"kind": "",
+"lab": "800-DB-008 → colector de descarga"
+},
+{
+"a": "800-LM-001",
+"b": "800-LM-002",
+"svc": "",
+"kind": "",
+"lab": "800-LM-001/002 → succión 800-LP-001A/B"
+},
+{
+"a": "colector",
+"b": "Ge",
+"svc": "",
+"kind": "",
+"lab": "Colector de cal → succión ${Ge}"
+},
+{
+"a": "800-LP-001A",
+"b": "anillo detox",
+"svc": "",
+"kind": "",
+"lab": "]])A(we,`Colector de cal → succión ${Ge}`,[h(Re[0],r+.4,29),h(Re[0],Re[1],29),Re],.05,d.white,{from:"
+},
+{
+"a": "anillo detox",
+"b": "800-LM-002",
+"svc": "",
+"kind": "",
+"lab": "Anillo de cal de detox (retorno) → 800-LM-002"
+},
+{
+"a": "colector",
+"b": "NaCN/cal",
+"svc": "",
+"kind": "",
+"lab": "800-LP-001A → cal a Z34 (anillo NaCN/cal)"
+},
+{
+"a": "800-LP-001B",
+"b": "colector",
+"svc": "",
+"kind": "",
+"lab": "800-LP-001B → colector de descarga"
+},
+{
+"a": "800-PF-001",
+"b": "800-FL-002",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "900-AR-001",
+"b": "800-O2-001",
+"svc": "aire comprimido",
+"kind": "",
+"lab": ""
+},
+{
+"a": "800-O2-001",
+"b": "Aire de proceso",
+"svc": "O₂ 93 %",
+"kind": "",
+"lab": ",valves:[h(gt.pos[0]-.8,gt.pos[1]+2.4,gt.pos[2])]}),A(we,'800-O2-001 → FCV + retención → "
+},
+{
+"a": "Re",
+"b": "límite de batería",
+"svc": "agua",
+"kind": "",
+"lab": "${Re} → colector de pozos → límite de batería"
+},
+{
+"a": "límite de batería",
+"b": "TK-809-P",
+"svc": "agua",
+"kind": "",
+"lab": "Límite de batería (aporte) → TK-809-P"
+},
+{
+"a": "TK-809-P",
+"b": "RW-808-P",
+"svc": "agua",
+"kind": "",
+"lab": "TK-809-P → RW-808-P (tratamiento de aporte)"
+},
+{
+"a": "RW-808-P",
+"b": "WT-810-P",
+"svc": "agua",
+"kind": "",
+"lab": "RW-808-P → WT-810-P (agua tratada)"
+},
+{
+"a": "WT-810-P",
+"b": "WP-811-P",
+"svc": "agua",
+"kind": "",
+"lab": "WT-810-P → succión WP-811-P"
+},
+{
+"a": "WP-811-P",
+"b": "colector Z08B",
+"svc": "agua",
+"kind": "",
+"lab": "WP-811-P → agua fresca a reactivos (colector Z08B)"
+},
+{
+"a": "colector Z08B",
+"b": "Re",
+"svc": "agua",
+"kind": "",
+"lab": "Agua fresca → ${Re}"
+},
+{
+"a": "colector",
+"b": "TK-08-802",
+"svc": "agua",
+"kind": "",
+"lab": "Agua fresca → reposición de TK-08-802 (válvula de nivel)"
+},
+{
+"a": "TK-08-801",
+"b": "WT-08-803",
+"svc": "agua",
+"kind": "",
+"lab": "TK-08-801 → WT-08-803 (segregación)"
+},
+{
+"a": "WT-08-803",
+"b": "TK-08-802",
+"svc": "agua",
+"kind": "",
+"lab": "WT-08-803 → TK-08-802 (agua conforme)"
+},
+{
+"a": "WT-08-803",
+"b": "SV-815-P",
+"svc": "agua",
+"kind": "",
+"lab": ""
+},
+{
+"a": "TK-08-801",
+"b": "QW-813-P",
+"svc": "muestra",
+"kind": "",
+"lab": "WT-08-803 → SV-815-P (no conforme)"
+},
+{
+"a": "TK-08-802",
+"b": "PMP-801A",
+"svc": "agua",
+"kind": "",
+"lab": ""
+},
+{
+"a": "colector",
+"b": "PMP-801B",
+"svc": "agua",
+"kind": "",
+"lab": ""
+},
+{
+"a": "Ge",
+"b": "HD-812-P",
+"svc": "agua",
+"kind": "",
+"lab": "${Ge} descarga → HD-812-P"
+},
+{
+"a": "HD-812-P",
+"b": "Re",
+"svc": "agua",
+"kind": "",
+"lab": "HD-812-P → ${Re}"
+},
+{
+"a": "HD-812-P",
+"b": "LB-818-P",
+"svc": "muestra",
+"kind": "",
+"lab": "HD-812-P → ${Re}"
+},
+{
+"a": "Se.from",
+"b": "Se.to",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "TK-BR-101",
+"b": "colector",
+"svc": "",
+"kind": "",
+"lab": "TK-BR-101 → succión PU-05-505 (solución pobre)"
+},
+{
+"a": "TK-EL-101",
+"b": "colector",
+"svc": "",
+"kind": "",
+"lab": "TK-EL-101 → succión PU-05-505 (llenado y reposición)"
+},
+{
+"a": "colector",
+"b": "PU-05-505",
+"svc": "",
+"kind": "",
+"lab": "Colector → PU-05-505"
+},
+{
+"a": "PU-05-505",
+"b": "FL-EL-101",
+"svc": "",
+"kind": "",
+"lab": "PU-05-505 → FL-EL-101"
+},
+{
+"a": "FL-EL-101",
+"b": "HX-05-503",
+"svc": "",
+"kind": "",
+"lab": "FL-EL-101 → HX-05-503 (lado frío, entrada)"
+},
+{
+"a": "HX-05-503",
+"b": "HT-05-504",
+"svc": "",
+"kind": "",
+"lab": "HX-05-503 (frío, salida 125 °C) → HT-05-504"
+},
+{
+"a": "HT-05-504",
+"b": "CL-05-502",
+"svc": "",
+"kind": "",
+"lab": "HT-05-504 (150 °C) → CL-05-502 (fondo, flujo ascendente)"
+},
+{
+"a": "CL-05-502",
+"b": "HX-05-503",
+"svc": "",
+"kind": "",
+"lab": "CL-05-502 (eluato rico) → PCV → HX-05-503 (lado caliente)"
+},
+{
+"a": "HX-05-503",
+"b": "CL-01",
+"svc": "",
+"kind": "",
+"lab": "HX-05-503 (caliente, salida 90 °C) → CL-01"
+},
+{
+"a": "CL-01",
+"b": "TK-PR-101",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "TK-PR-101",
+"b": "P-EW-101",
+"svc": "",
+"kind": "",
+"lab": "TK-PR-101 → P-EW-101"
+},
+{
+"a": "P-EW-101",
+"b": "EW-05-506",
+"svc": "",
+"kind": "",
+"lab": "P-EW-101 → EW-05-506 (entrada)"
+},
+{
+"a": "EW-05-506",
+"b": "TK-BR-101",
+"svc": "",
+"kind": "",
+"lab": "EW-05-506 (rebose) → TK-BR-101 por gravedad"
+},
+{
+"a": "PSV-EL-P",
+"b": "CD-101",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "CD-101",
+"b": "TK-EL-101",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "CWS-101",
+"b": "P-CW-101",
+"svc": "agua",
+"kind": "",
+"lab": "CWS-101 (bandeja) → P-CW-101"
+},
+{
+"a": "P-CW-101",
+"b": "CL-01",
+"svc": "agua",
+"kind": "",
+"lab": "P-CW-101 → agua de enfriamiento a CL-01"
+},
+{
+"a": "colector",
+"b": "CD-101",
+"svc": "agua",
+"kind": "",
+"lab": ""
+},
+{
+"a": "CL-01",
+"b": "CWS-101",
+"svc": "agua",
+"kind": "",
+"lab": "CL-01 → retorno de agua a CWS-101"
+},
+{
+"a": "CD-101",
+"b": "colector",
+"svc": "agua",
+"kind": "",
+"lab": ""
+},
+{
+"a": "RC-05-507",
+"b": "EW-05-506",
+"svc": "CC",
+"kind": "",
+"lab": "RC-05-507 \\u2192 EW-05-506 (barra ${ae<0?\"+\":\"\\u2212\"})"
+},
+{
+"a": "SCR-102",
+"b": "TK-CAR-101",
+"svc": "carbón",
+"kind": "",
+"lab": "RC-05-507 \\u2192 EW-05-506 (barra ${ae<0?\"+\":\"\\u2212\"})"
+},
+{
+"a": "SCR-102",
+"b": "SMP-P0-01",
+"svc": "carbón",
+"kind": "",
+"lab": "RC-05-507 \\u2192 EW-05-506 (barra ${ae<0?\"+\":\"\\u2212\"})"
+},
+{
+"a": "TK-CAR-101",
+"b": "P-CAR-101",
+"svc": "carbón",
+"kind": "",
+"lab": "RC-05-507 \\u2192 EW-05-506 (barra ${ae<0?\"+\":\"\\u2212\"})"
+},
+{
+"a": "P-CAR-101",
+"b": "WS-05-501",
+"svc": "carbón",
+"kind": "",
+"lab": ""
+},
+{
+"a": "WS-05-501",
+"b": "CL-05-502",
+"svc": "carbón",
+"kind": "",
+"lab": "WS-05-501 (fondo) → CL-05-502 (transferencia hidráulica)"
+},
+{
+"a": "CL-05-502",
+"b": "KL-05-508",
+"svc": "carbón",
+"kind": "",
+"lab": "CL-05-502 (fondo) → KL-05-508 (alimentador con escurridor)"
+},
+{
+"a": "KL-05-508",
+"b": "TK-FIN-101",
+"svc": "carbón",
+"kind": "",
+"lab": ""
+},
+{
+"a": "KL-05-508",
+"b": "QUENCH-101",
+"svc": "carbón",
+"kind": "",
+"lab": "KL-05-508 (descarga) → QUENCH-101 (chute 35°)"
+},
+{
+"a": "QUENCH-101",
+"b": "SCR-CAR-201",
+"svc": "carbón",
+"kind": "",
+"lab": "QUENCH-101 (air-lift) → SCR-CAR-201"
+},
+{
+"a": "SCR-CAR-201",
+"b": "TK-CAR-201",
+"svc": "carbón",
+"kind": "",
+"lab": "SCR-CAR-201 (sobretamaño) → TK-CAR-201 (chute)"
+},
+{
+"a": "SCR-CAR-201",
+"b": "TK-FIN-101",
+"svc": "carbón",
+"kind": "",
+"lab": "SCR-CAR-201 (finos) → TK-FIN-101"
+},
+{
+"a": "TK-CAR-201",
+"b": "P-CAR-201",
+"svc": "carbón",
+"kind": "",
+"lab": ""
+},
+{
+"a": "TK-FRESH-101",
+"b": "colector",
+"svc": "carbón",
+"kind": "",
+"lab": "TK-FRESH-101 → P-CAR-201 (carbón nuevo a clasificación)"
+},
+{
+"a": "P-CAR-201",
+"b": "S-412",
+"svc": "carbón",
+"kind": "",
+"lab": ""
+},
+{
+"a": "colector",
+"b": "SCR-CAR-201",
+"svc": "carbón",
+"kind": "",
+"lab": "Ramal P-CAR-201 → SCR-CAR-201 (carbón nuevo)"
+},
+{
+"a": "HOP-101",
+"b": "TK-FRESH-101",
+"svc": "carbón",
+"kind": "",
+"lab": ""
+},
+{
+"a": "TK-AW-ST-P",
+"b": "P-AW-101",
+"svc": "ácido",
+"kind": "",
+"lab": ""
+},
+{
+"a": "P-AW-101",
+"b": "WS-05-501",
+"svc": "ácido",
+"kind": "",
+"lab": ""
+},
+{
+"a": "WS-05-501",
+"b": "TK-AW-101",
+"svc": "ácido",
+"kind": "",
+"lab": "WS-05-501 (rebose) → TK-AW-101"
+},
+{
+"a": "TK-AW-101",
+"b": "SMP-P0-01",
+"svc": "efluente",
+"kind": "",
+"lab": "TK-AW-101 (neutralizado, pH ≥ 10) → SMP-P0-01"
+},
+{
+"a": "P-SMP-101",
+"b": "CIL-01",
+"svc": "retorno",
+"kind": "",
+"lab": "P-SMP-101 → retorno de Z05 a CIL-01"
+},
+{
+"a": "colector",
+"b": "TK-AW-101",
+"svc": "reactivo",
+"kind": "",
+"lab": "Ramal 800-DB-009 (NaOH) → TK-AW-101 (neutralización)"
+},
+{
+"a": "TK-RW-101",
+"b": "P-RW-P",
+"svc": "agua",
+"kind": "",
+"lab": "TK-RW-101 → P-RW-P"
+},
+{
+"a": "P-RW-P",
+"b": "colector",
+"svc": "agua",
+"kind": "",
+"lab": "P-RW-P → enjuague y transferencias (WS-05-501)"
+},
+{
+"a": "colector",
+"b": "TK-RW-101",
+"svc": "agua",
+"kind": "",
+"lab": "Agua fresca (colector Z08B) → Z05"
+},
+{
+"a": "colector",
+"b": "TK-EL-101",
+"svc": "agua",
+"kind": "",
+"lab": "Agua fresca → TK-EL-101 (preparación de eluyente)"
+},
+{
+"a": "CA-101",
+"b": "QUENCH-101",
+"svc": "aire",
+"kind": "",
+"lab": "CA-101 → colector de aire sur (P-CAR-201, QUENCH-101)"
+},
+{
+"a": "colector",
+"b": "P-CAR-201",
+"svc": "aire",
+"kind": "",
+"lab": ""
+},
+{
+"a": "CA-101",
+"b": "P-CAR-101",
+"svc": "aire",
+"kind": "",
+"lab": "CA-101 → colector de aire norte → P-CAR-101"
+},
+{
+"a": "CCM-EL-101",
+"b": "Se",
+"svc": "fuerza",
+"kind": "",
+"lab": "CCM-EL-101 → ${Se} (fuerza)"
+},
+{
+"a": "J.from",
+"b": "J.to",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "WSH-EW-101",
+"b": "FT-101",
+"svc": "lodo",
+"kind": "",
+"lab": "WSH-EW-101 → FT-101 (lodo catódico por vacío)"
+},
+{
+"a": "FT-101",
+"b": "VAC-302-P",
+"svc": "lodo",
+"kind": "",
+"lab": "FT-101 (filtrado) → VAC-302-P (vacío)"
+},
+{
+"a": "VAC-302-P",
+"b": "TKS-302-P",
+"svc": "",
+"kind": "",
+"lab": "VAC-302-P → TKS-302-P (filtrado y agua motriz)"
+},
+{
+"a": "colector",
+"b": "colector",
+"svc": "agua",
+"kind": "",
+"lab": ""
+},
+{
+"a": "colector",
+"b": "TKE-302-P",
+"svc": "agua",
+"kind": "",
+"lab": "Agua de servicio → TKE-302-P"
+},
+{
+"a": "colector",
+"b": "VAC-302-P",
+"svc": "agua",
+"kind": "",
+"lab": ""
+},
+{
+"a": "TKE-302-P",
+"b": "FT-101",
+"svc": "agua",
+"kind": "",
+"lab": "TKE-302-P → FT-101 (agua de lavado por gravedad)"
+},
+{
+"a": "TK-AC-302-P",
+"b": "P-AC-302-P",
+"svc": "ácido",
+"kind": "",
+"lab": ""
+},
+{
+"a": "P-AC-302-P",
+"b": "RG-302-P",
+"svc": "ácido",
+"kind": "",
+"lab": ""
+},
+{
+"a": "RG-302-P",
+"b": "TKS-302-P",
+"svc": "pulpa ácida",
+"kind": "",
+"lab": "RG-302-P (descarga) → TKS-302-P"
+},
+{
+"a": "TKS-302-P",
+"b": "PTI-302-P",
+"svc": "ácido",
+"kind": "",
+"lab": "TKS-302-P → PTI-302-P"
+},
+{
+"a": "PTI-302-P",
+"b": "TK-AW-101",
+"svc": "efluente",
+"kind": "",
+"lab": ""
+},
+{
+"a": "SC-102",
+"b": "TKS-302-P",
+"svc": "purga",
+"kind": "",
+"lab": ""
+},
+{
+"a": "RG-302-P",
+"b": "colector",
+"svc": "gases",
+"kind": "",
+"lab": "RG-302-P → colector de gases ácidos"
+},
+{
+"a": "MUF-302-P",
+"b": "VENT-AX-302-P",
+"svc": "gases",
+"kind": "",
+"lab": "MUF-302-P → VENT-AX-302-P"
+},
+{
+"a": "VENT-AX-302-P",
+"b": "colector",
+"svc": "gases",
+"kind": "",
+"lab": "VENT-AX-302-P → colector de gases"
+},
+{
+"a": "colector",
+"b": "VENT-TI-302-P",
+"svc": "gases",
+"kind": "",
+"lab": "Colector de gases → VENT-TI-302-P"
+},
+{
+"a": "VENT-TI-302-P",
+"b": "SC-102",
+"svc": "gases",
+"kind": "",
+"lab": ""
+},
+{
+"a": "EV-06-602",
+"b": "SC-102",
+"svc": "gases",
+"kind": "",
+"lab": ""
+},
+{
+"a": "DST-101",
+"b": "EV-06-602",
+"svc": "gases",
+"kind": "",
+"lab": "DST-101 (tras carbón azufrado) → EV-06-602"
+},
+{
+"a": "SC-102",
+"b": "FAN-103",
+"svc": "gases",
+"kind": "",
+"lab": "SC-102 → FAN-103 → chimenea"
+},
+{
+"a": "HOOD-607",
+"b": "EV-06-602",
+"svc": "gases",
+"kind": "",
+"lab": "HOOD-607 → EV-06-602"
+},
+{
+"a": "CH-06-601",
+"b": "colector",
+"svc": "agua",
+"kind": "",
+"lab": "CH-06-601 → ${j} de bobinas"
+},
+{
+"a": "colector",
+"b": "U",
+"svc": "agua",
+"kind": "",
+"lab": "${j} de agua → ${U}"
+},
+{
+"a": "T-GAS-302-P",
+"b": "OXA-302-P",
+"svc": "gas",
+"kind": "",
+"lab": ",-18.2]])b(m,`${j} de agua → ${U}`,[l(116.3-(ie?.3:0),S,-16+ie),l(116.3-(ie?.3:0),S,Q),l(116.3-(ie?.3:0),i+1,Q),l(115.7,i+1,Q)],.025,B,{from:"
+},
+{
+"a": "colector",
+"b": "Q",
+"svc": "fuerza",
+"kind": "",
+"lab": "CCM-EL-101 → ${Q} (fuerza)"
+},
+{
+"a": "j",
+"b": "ie",
+"svc": "custodia",
+"kind": "",
+"lab": "${j} → ${ie} (custodia: ${B})"
+},
+{
+"a": "le.from",
+"b": "le.to",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "le.from",
+"b": "le.to",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "J.from",
+"b": "J.to",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "900-SS-001",
+"b": "900-MET-001",
+"svc": "MT",
+"kind": "",
+"lab": ""
+},
+{
+"a": "900-MET-001",
+"b": "900-SG-001",
+"svc": "MT",
+"kind": "",
+"lab": ""
+},
+{
+"a": "900-SG-001",
+"b": "900-TR-001",
+"svc": "MT",
+"kind": "",
+"lab": ""
+},
+{
+"a": "900-TR-001",
+"b": "900-MDB-001",
+"svc": "BT",
+"kind": "",
+"lab": ""
+},
+{
+"a": "900-MDB-001",
+"b": "Q",
+"svc": "BT",
+"kind": "",
+"lab": "900-MDB-001 → ${Q} (480 V)"
+},
+{
+"a": "900-UPS-001",
+"b": "900-BAT-001",
+"svc": "CC",
+"kind": "",
+"lab": ",30,-61.5,i+2.1]])y.rod(h(J,B,oe),h(J,le,oe),.03,d.black),T.push({name:`900-MDB-001 → ${Q} (480 V)`,a:h(21,i+2,-62.5),b:h(J,le,oe),from:"
+},
+{
+"a": "900-PF-001",
+"b": "900-MDB-001",
+"svc": "BT",
+"kind": "",
+"lab": ",30,-61.5,i+2.1]])y.rod(h(J,B,oe),h(J,le,oe),.03,d.black),T.push({name:`900-MDB-001 → ${Q} (480 V)`,a:h(21,i+2,-62.5),b:h(J,le,oe),from:"
+},
+{
+"a": "900-GEN-001",
+"b": "900-ATS-001",
+"svc": "BT",
+"kind": "",
+"lab": ",30,-61.5,i+2.1]])y.rod(h(J,B,oe),h(J,le,oe),.03,d.black),T.push({name:`900-MDB-001 → ${Q} (480 V)`,a:h(21,i+2,-62.5),b:h(J,le,oe),from:"
+},
+{
+"a": "900-ATS-001",
+"b": "900-MDB-001",
+"svc": "BT",
+"kind": "",
+"lab": "900-MDB-001 → ${Q} (480 V)"
+},
+{
+"a": "900-SG-001",
+"b": "900-ATS-001",
+"svc": "control",
+"kind": "",
+"lab": "900-MDB-001 → ${Q} (480 V)"
+},
+{
+"a": "900-FU-001",
+"b": "900-FP-002",
+"svc": "diésel",
+"kind": "",
+"lab": ""
+},
+{
+"a": "900-FP-002",
+"b": "900-GEN-001",
+"svc": "diésel",
+"kind": "",
+"lab": ""
+},
+{
+"a": "MCC-09-901",
+"b": "900-CAB-001",
+"svc": "BT",
+"kind": "",
+"lab": "MCC-09-901 → 900-CAB-001 → alimentadores 480 V (molienda, lixiviación, elución)"
+},
+{
+"a": "B",
+"b": "900-ER-001",
+"svc": "tierra",
+"kind": "",
+"lab": "${B} → 900-ER-001 (tierra)"
+},
+{
+"a": "900-SPD-001",
+"b": "900-ER-001",
+"svc": "tierra",
+"kind": "",
+"lab": ",1,-63.9]])m(y,`${B} → 900-ER-001 (tierra)`,[h(U,i+.6,Q),h(U,i+.02,Q)],{from:B,to:"
+},
+{
+"a": "MCC-09-901",
+"b": "900-BL-002",
+"svc": "fuerza y fibra",
+"kind": "",
+"lab": ",1,-63.9]])m(y,`${B} → 900-ER-001 (tierra)`,[h(U,i+.6,Q),h(U,i+.02,Q)],{from:B,to:"
+},
+{
+"a": "colector",
+"b": "900-PW-001",
+"svc": "fuerza y fibra",
+"kind": "",
+"lab": ",1,-63.9]])m(y,`${B} → 900-ER-001 (tierra)`,[h(U,i+.6,Q),h(U,i+.02,Q)],{from:B,to:"
+},
+{
+"a": "colector",
+"b": "PLC-09-902",
+"svc": "fuerza y fibra",
+"kind": "",
+"lab": ",1,-63.9]])m(y,`${B} → 900-ER-001 (tierra)`,[h(U,i+.6,Q),h(U,i+.02,Q)],{from:B,to:"
+},
+{
+"a": "colector",
+"b": "B",
+"svc": "fuerza",
+"kind": "",
+"lab": "Banco de ductos → ${B} (fuerza)"
+},
+{
+"a": "colector",
+"b": "B",
+"svc": "fuerza",
+"kind": "",
+"lab": "Banco de ductos → ${B} (fuerza)"
+},
+{
+"a": "900-AC-001",
+"b": "900-DR-001",
+"svc": "aire",
+"kind": "",
+"lab": "900-AC-001 (G11) → 900-DR-001"
+},
+{
+"a": "900-DR-001",
+"b": "900-AF-001",
+"svc": "aire",
+"kind": "",
+"lab": "900-DR-001 → 900-AF-001"
+},
+{
+"a": "900-AF-001",
+"b": "900-AR-001",
+"svc": "aire",
+"kind": "",
+"lab": "900-AF-001 → 900-AR-001"
+},
+{
+"a": "900-AR-001",
+"b": "900-AH-001",
+"svc": "aire",
+"kind": "",
+"lab": "900-AR-001 → 900-AH-001 (colector de instrumentos)"
+},
+{
+"a": "900-AH-001",
+"b": "colector",
+"svc": "aire",
+"kind": "",
+"lab": "900-AH-001 → aire de instrumentos a planta (Z34)"
+},
+{
+"a": "B",
+"b": "900-DRN-001",
+"svc": "condensado",
+"kind": "",
+"lab": "${B} → 900-DRN-001 (condensados)"
+},
+{
+"a": "900-AR-001",
+"b": "900-DRN-001",
+"svc": "condensado",
+"kind": "",
+"lab": "900-AR-001 → 900-DRN-001 (purga)"
+},
+{
+"a": "B",
+"b": "colector",
+"svc": "aire",
+"kind": "",
+"lab": "${B} → colector de aire de proceso"
+},
+{
+"a": "colector",
+"b": "colector",
+"svc": "aire",
+"kind": "",
+"lab": ",noSup:!0,valves:[h(63,r+2.8,U)]});g(y,'Colector de sopladores → "
+},
+{
+"a": "colector",
+"b": "colector",
+"svc": "aire",
+"kind": "",
+"lab": "}),g(y,'Ramal → "
+},
+{
+"a": "colector",
+"b": "900-SW-001",
+"svc": "",
+"kind": "",
+"lab": "Pozos (colector) → troncal de agua cruda → 900-SW-001"
+},
+{
+"a": "colector",
+"b": "900-FW-001",
+"svc": "",
+"kind": "",
+"lab": "Troncal de agua cruda → 900-FW-001 (reserva de incendio)"
+},
+{
+"a": "900-FW-001",
+"b": "900-FP-001",
+"svc": "incendio",
+"kind": "",
+"lab": "900-FW-001 → 900-FP-001 (succión de incendio)"
+},
+{
+"a": "900-FP-001",
+"b": "900-FH-001",
+"svc": "incendio",
+"kind": "",
+"lab": "900-FP-001 → 900-FH-001 (red de hidrantes)"
+},
+{
+"a": "900-SW-001",
+"b": "colector",
+"svc": "",
+"kind": "",
+"lab": "900-SW-001 → colector de succión de 900-PW-001…004"
+},
+{
+"a": "colector",
+"b": "Le",
+"svc": "",
+"kind": "",
+"lab": "Colector → ${Le} (succión)"
+},
+{
+"a": "Le",
+"b": "colector",
+"svc": "",
+"kind": "",
+"lab": "${Le} → colector de descarga"
+},
+{
+"a": "colector",
+"b": "colector",
+"svc": "agua de servicio",
+"kind": "",
+"lab": "900-PW-001/002 → agua de servicio a planta"
+},
+{
+"a": "colector",
+"b": "LAB-09-905",
+"svc": "potable",
+"kind": "",
+"lab": "900-PW-003/004 → agua potable a Z09C"
+},
+{
+"a": "LAB-09-905",
+"b": "900-SAN-001",
+"svc": "sanitario",
+"kind": "",
+"lab": "Z09C → 900-SAN-001 (efluente doméstico)"
+},
+{
+"a": "_.from",
+"b": "_.to",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "v.from",
+"b": "v.to",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "ee.from",
+"b": "ee.to",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "colector",
+"b": "700-PP-001",
+"svc": "",
+"kind": "",
+"lab": "S-702 → 700-PP-001 (succión)"
+},
+{
+"a": "700-PP-001",
+"b": "colector",
+"svc": "",
+"kind": "",
+"lab": "700-PP-001 → colector de alimentación de prensas"
+},
+{
+"a": "colector",
+"b": "M",
+"svc": "",
+"kind": "",
+"lab": "Colector → ${M} (cabezal fijo)"
+},
+{
+"a": "FP-07-404B",
+"b": "FTK-716-P",
+"svc": "filtrado",
+"kind": "",
+"lab": "FP-07-404B (filtrado) → colector → FTK-716-P"
+},
+{
+"a": "FP-07-404A",
+"b": "colector",
+"svc": "filtrado",
+"kind": "",
+"lab": ",-31.65]])h(g,`Colector → ${M} (cabezal fijo)`,[c(V,f,_),c(V,i+6,_),c(V,i+6,90.5)],.08,d.hdpe,{from:"
+},
+{
+"a": "FTK-716-P",
+"b": "700-WP-001",
+"svc": "filtrado",
+"kind": "",
+"lab": ",-31.65]])h(g,`Colector → ${M} (cabezal fijo)`,[c(V,f,_),c(V,i+6,_),c(V,i+6,90.5)],.08,d.hdpe,{from:"
+},
+{
+"a": "700-WP-001",
+"b": "700-WT-001",
+"svc": "agua",
+"kind": "",
+"lab": "700-WP-001 → 700-WT-001 (agua recuperada)"
+},
+{
+"a": "FP-07-404A",
+"b": "colector",
+"svc": "torta",
+"kind": "",
+"lab": "FP-07-404A/B → chutes → CV-717-C (torta)"
+},
+{
+"a": "colector",
+"b": "CV-717-P",
+"svc": "torta",
+"kind": "",
+"lab": "CV-717-C → CV-717-P (transferencia de torta)"
+},
+{
+"a": "CCM-725-P",
+"b": "D",
+"svc": "fuerza",
+"kind": "",
+"lab": "CCM-725-P → ${D} (fuerza)"
+},
+{
+"a": "ae.from",
+"b": "ae.to",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "I.from",
+"b": "I.to",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "colector",
+"b": "colector",
+"svc": "",
+"kind": "",
+"lab": "Troncal de ductos 900-CAB-001 → z −42 (fuerza)"
+},
+{
+"a": "colector",
+"b": "colector",
+"svc": "",
+"kind": "",
+"lab": "Troncal de ductos 900-CAB-001 → z −42 (fuerza)"
+},
+{
+"a": "colector",
+"b": "FC-E01-005",
+"svc": "",
+"kind": "",
+"lab": "Ramal → FC-E01-005 (Etapa 01)"
+},
+{
+"a": "colector",
+"b": "colector",
+"svc": "",
+"kind": "",
+"lab": "Ramal → 480 V lixiviación (Z34)"
+},
+{
+"a": "colector",
+"b": "CCM-EL-101",
+"svc": "",
+"kind": "",
+"lab": "Ramal → CCM-EL-101 (Etapa 05)"
+},
+{
+"a": "colector",
+"b": "TD-06-601",
+"svc": "",
+"kind": "",
+"lab": "Ramal → TD-06-601 (Etapa 06)"
+},
+{
+"a": "colector",
+"b": "CCM-725-P",
+"svc": "",
+"kind": "",
+"lab": "Ramal → CCM-725-P (Etapa 07)"
+},
+{
+"a": "colector",
+"b": "colector",
+"svc": "aire de instrumentos",
+"kind": "",
+"lab": "900-AH-001 → rack de servicios (aire de instrumentos, DN40)"
+},
+{
+"a": "colector",
+"b": "colector",
+"svc": "aire de instrumentos",
+"kind": "",
+"lab": "900-AH-001 → rack de servicios (aire de instrumentos, DN40)"
+},
+{
+"a": "colector",
+"b": "colector",
+"svc": "aire de instrumentos",
+"kind": "",
+"lab": "900-AH-001 → rack de servicios (aire de instrumentos, DN40)"
+},
+{
+"a": "colector",
+"b": "colector",
+"svc": "aire de instrumentos",
+"kind": "",
+"lab": "Bajante de aire de instrumentos → estación ${O}"
+},
+{
+"a": "colector",
+"b": "colector",
+"svc": "agua de servicio",
+"kind": "",
+"lab": ",112,-26.2,m]];for(let[O,Y,w,I]of ie)C(p,`Bajante de aire de instrumentos → estación ${O}`,[r(Y,V,x),r(Y,V,w),r(Y,I+1.4,w)],.02,d.air,{from:"
+},
+{
+"a": "colector",
+"b": "colector",
+"svc": "agua de servicio",
+"kind": "",
+"lab": ",112,-26.2,m]];for(let[O,Y,w,I]of ie)C(p,`Bajante de aire de instrumentos → estación ${O}`,[r(Y,V,x),r(Y,V,w),r(Y,I+1.4,w)],.02,d.air,{from:"
+},
+{
+"a": "colector",
+"b": "colector",
+"svc": "agua de servicio",
+"kind": "",
+"lab": ",112,-26.2,m]];for(let[O,Y,w,I]of ie)C(p,`Bajante de aire de instrumentos → estación ${O}`,[r(Y,V,x),r(Y,V,w),r(Y,I+1.4,w)],.02,d.air,{from:"
+},
+{
+"a": "colector",
+"b": "colector",
+"svc": "agua de servicio",
+"kind": "",
+"lab": "Bajante de agua de servicio → estación de manguera ${O}"
+},
+{
+"a": "colector",
+"b": "colector",
+"svc": "incendio",
+"kind": "",
+"lab": "Anillo → montante de incendio Z05"
+},
+{
+"a": "ee.from",
+"b": "ee.to",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "RC-05-507",
+"b": "ANO-101",
+"svc": "CC",
+"kind": "",
+"lab": ""
+},
+{
+"a": "RC-05-507",
+"b": "CAT-101",
+"svc": "CC",
+"kind": "",
+"lab": ""
+},
+{
+"a": "CAT-101",
+"b": "WSH-EW-101",
+"svc": "cátodos",
+"kind": "",
+"lab": "CAT-101 → monorriel y polipasto → WSH-EW-101 (cátodos cargados)"
+},
+{
+"a": "CAB-EW-101",
+"b": "FAN-EW-101",
+"svc": "gases",
+"kind": "",
+"lab": "CAB-EW-101 → ducto → FAN-EW-101"
+},
+{
+"a": "FAN-EW-101",
+"b": "colector",
+"svc": "gases",
+"kind": "",
+"lab": "FAN-EW-101 → chimenea sobre techo"
+},
+{
+"a": "colector",
+"b": "TK-AW-ST-P",
+"svc": "ácido",
+"kind": "",
+"lab": "IBC de HCl 32 % → TK-AW-ST-P (bomba de tambor)"
+},
+{
+"a": "colector",
+"b": "TK-AW-ST-P",
+"svc": "agua",
+"kind": "",
+"lab": "Agua fresca → TK-AW-ST-P (dilución a 3 %)"
+},
+{
+"a": "colector",
+"b": "CWS-101",
+"svc": "agua",
+"kind": "",
+"lab": ""
+},
+{
+"a": "TK-FIN-101",
+"b": "SMP-P0-01",
+"svc": "drenaje",
+"kind": "",
+"lab": "TK-FIN-101 (rebose) → SMP-P0-01"
+},
+{
+"a": "TK-FIN-101",
+"b": "colector",
+"svc": "finos",
+"kind": "",
+"lab": "TK-FIN-101 (fondo) → saco filtrante de finos"
+},
+{
+"a": "colector",
+"b": "HOP-101",
+"svc": "carbón",
+"kind": "",
+"lab": "Almacén Z08B → monorriel 1 t → HOP-101 (sacas de carbón nuevo)"
+},
+{
+"a": "CL-05-502",
+"b": "PSV-EL-P",
+"svc": "alivio",
+"kind": "",
+"lab": "CL-05-502 (tope) → PSV-EL-P"
+},
+{
+"a": "SMP-P0-01",
+"b": "P-SMP-101",
+"svc": "drenaje",
+"kind": "",
+"lab": "SMP-P0-01 → P-SMP-101 (bomba vertical en el sumidero)"
+},
+{
+"a": "U",
+"b": "Q",
+"svc": "",
+"kind": "",
+"lab": "SMP-P0-01 → P-SMP-101 (bomba vertical en el sumidero)"
+},
+{
+"a": "GD-EL-P",
+"b": "PLC-101",
+"svc": "datos",
+"kind": "",
+"lab": "GD-EL-P → PLC-101 (4–20 mA, IL-54)"
+},
+{
+"a": "PLC-101",
+"b": "PLC-09-902",
+"svc": "datos",
+"kind": "",
+"lab": "PLC-101 → PLC-09-902 (fibra por el banco de ductos z −42)"
+},
+{
+"a": "ee.from",
+"b": "ee.to",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "M",
+"b": "V",
+"svc": "custodia",
+"kind": "",
+"lab": "${M} → ${V} (custodia: ${x})"
+},
+{
+"a": "FN-06-601",
+"b": "HOOD-607",
+"svc": "gases",
+"kind": "",
+"lab": "FN-06-601 → HOOD-607 (humos de fusión)"
+},
+{
+"a": "FAN-103",
+"b": "colector",
+"svc": "gases",
+"kind": "",
+"lab": "FAN-103 → chimenea"
+},
+{
+"a": "colector",
+"b": "TK-AC-302-P",
+"svc": "ácido",
+"kind": "",
+"lab": "IBC de HCl 32 % → TK-AC-302-P (bomba de tambor)"
+},
+{
+"a": "TKE-302-P",
+"b": "TK-AC-302-P",
+"svc": "agua",
+"kind": "",
+"lab": "TKE-302-P → TK-AC-302-P (agua de dilución a HCl 10 %)"
+},
+{
+"a": "TD-06-601",
+"b": "colector",
+"svc": "fuerza",
+"kind": "",
+"lab": "TD-06-601 → bandeja de fuerza de la sala de oro (z −26,4)"
+},
+{
+"a": "colector",
+"b": "ie",
+"svc": "datos",
+"kind": "",
+"lab": "TD-06-601 → bandeja de fuerza de la sala de oro (z −26,4)"
+},
+{
+"a": "colector",
+"b": "PLC-101",
+"svc": "datos",
+"kind": "",
+"lab": "E/S remotas Z06 → PLC-101 (PROFINET por el banco de ductos z −42)"
+},
+{
+"a": "B.from",
+"b": "B.to",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "RET-721-P",
+"b": "P-721-P",
+"svc": "agua",
+"kind": "",
+"lab": "RET-721-P → P-721-P (succión flotante)"
+},
+{
+"a": "P-721-P",
+"b": "SMP-720-P",
+"svc": "agua",
+"kind": "",
+"lab": "P-721-P → SMP-720-P (re-tratamiento)"
+},
+{
+"a": "P-719-P",
+"b": "700-WT-001",
+"svc": "agua",
+"kind": "",
+"lab": "P-719-P → 700-WT-001 (agua de contacto, HDPE DN100 sobre durmientes)"
+},
+{
+"a": "DRN-719-P",
+"b": "P-719-P",
+"svc": "agua",
+"kind": "",
+"lab": "DRN-719-P → P-719-P (succión sumergida)"
+},
+{
+"a": "FTK-716-P",
+"b": "SP-704",
+"svc": "muestra",
+"kind": "",
+"lab": "Colector de filtrado → SP-704 (toma de muestra)"
+},
+{
+"a": "CV-717-C",
+"b": "SP-703",
+"svc": "muestra",
+"kind": "",
+"lab": "CV-717-C → SP-703 (corte de muestra de torta)"
+},
+{
+"a": "INS-723-P",
+"b": "CCM-725-P",
+"svc": "datos",
+"kind": "",
+"lab": "CV-717-C → SP-703 (corte de muestra de torta)"
+},
+{
+"a": "CCM-725-P",
+"b": "D",
+"svc": "fuerza",
+"kind": "",
+"lab": "CCM-725-P → ${D} (fuerza)"
+},
+{
+"a": "W.from",
+"b": "W.to",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "CT-814-P",
+"b": "SV-815-P",
+"svc": "drenaje",
+"kind": "",
+"lab": "CT-814-P → drenaje químico (válvula normalmente cerrada) → SV-815-P"
+},
+{
+"a": "SV-815-P",
+"b": "P-815-P",
+"svc": "agua",
+"kind": "",
+"lab": "SV-815-P → P-815-P (succión flotante)"
+},
+{
+"a": "P-815-P",
+"b": "SMP-720-P",
+"svc": "agua",
+"kind": "",
+"lab": "P-815-P → SMP-720-P (L-801 por lote, HDPE DN80 sobre durmientes)"
+},
+{
+"a": "colector Z08B",
+"b": "SF-816-P",
+"svc": "agua",
+"kind": "",
+"lab": "Colector Z08B → SF-816-P (ducha y lavaojos, DN32)"
+},
+{
+"a": "HD-812-P",
+"b": "FIT-801",
+"svc": "agua",
+"kind": "",
+"lab": "HD-812-P → FIT-801 (caudalímetro en línea, SITRANS FMS500)"
+},
+{
+"a": "R",
+"b": "IA-817-P",
+"svc": "datos",
+"kind": "",
+"lab": "${R} → IA-817-P (señal)"
+},
+{
+"a": "B.from",
+"b": "B.to",
+"svc": "",
+"kind": "",
+"lab": ""
+},
+{
+"a": "colector Z08B",
+"b": "900-CW-001",
+"svc": "agua",
+"kind": "",
+"lab": "Colector Z08B → 900-CW-001 (reposición, DN25)"
+},
+{
+"a": "900-CW-001",
+"b": "900-DRN-001",
+"svc": "condensado",
+"kind": "",
+"lab": "900-CW-001 → 900-DRN-001 (purga de concentración)"
+},
+{
+"a": "D",
+"b": "W",
+"svc": "datos",
+"kind": "",
+"lab": "${D} → ${W} (${ee})"
+},
+{
+"a": "he.u.name",
+"b": "G",
+"svc": "",
+"kind": "",
+"lab": "Ramal de ${de} → ${G} (${xe}, Lote 32)"
+},
+{
+"a": "G",
+"b": "mt[0]",
+"svc": "muestra",
+"kind": "",
+"lab": "Toma de muestra → ${mt[0]} (Liquiline CM44)"
+},
+{
+"a": "G",
+"b": "mt[0]",
+"svc": "muestra",
+"kind": "",
+"lab": "Toma de muestra \\u2192 ${mt[0]} (${bo[St][0].split(\" \\xB7 \")[0]})"
+},
+{
+"a": "G",
+"b": "at",
+"svc": "datos",
+"kind": "",
+"lab": "${G} → caja de conexión → ${at} (${ye} señales)"
+}
+]

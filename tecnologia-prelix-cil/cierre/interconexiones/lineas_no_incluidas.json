@@ -1,0 +1,38 @@
+[
+ {
+  "linea": "300-SL-002-150-A1",
+  "motivo": "Retirada (D-02): iba al espesador de cabeza. En B-1 el pasante de la criba va a TK-03-300."
+ },
+ {
+  "linea": "300-SL-003-100-B1",
+  "motivo": "Retirada (D-02): descarga del espesador de cabeza."
+ },
+ {
+  "linea": "300-SL-004-080-B1",
+  "motivo": "Retirada (D-02): bombas 220 del espesador. En B-1 PRE-04 alimenta a CIL-01 por gravedad (P-304)."
+ },
+ {
+  "linea": "300-OF-001-150-A1",
+  "motivo": "Retirada (D-02): rebose del espesador de cabeza."
+ },
+ {
+  "linea": "300-FL-001-025-E1",
+  "motivo": "Retirada (D-02): floculante al espesador de cabeza. El floculante de B-1 va al espesador de relaves 700-TH-001."
+ },
+ {
+  "linea": "300-GW-001-025-A1",
+  "motivo": "Retirada (D-02): agua de sello de las bombas 220 del espesador."
+ },
+ {
+  "linea": "300-SL-011-050-A1",
+  "motivo": "Retirada (D-02): iba al pozo del espesador. En B-1 el agua escurrida del contenedor de astillas va al sumidero de PRE → BX-301."
+ },
+ {
+  "linea": "300-SL-010-150-A1",
+  "motivo": "Retirada (D-02): bypass de la criba al pozo del espesador."
+ },
+ {
+  "linea": "1\"-FW-711-A1",
+  "motivo": "Retirada (D-02): dilución secundaria del floculante en la línea 300-FL-001, que ya no existe."
+ }
+]

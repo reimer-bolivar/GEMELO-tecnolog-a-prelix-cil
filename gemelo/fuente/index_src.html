@@ -42,7 +42,7 @@ header{position:fixed;left:0;right:0;top:0;display:flex;gap:14px;align-items:cen
 #modeSel{width:auto;font-size:14px;padding:6px 8px}
 </style>
 <header>
-  <div class="brand"><b>Gemelo digital <i>PC</i> · PRELIX + CIL</b><span>PC-GD-001 R04 · caso base PRELIX 4 + CIL 8 · 79/79 posiciones con unidad · PC-MASTER-001 R00</span></div>
+  <div class="brand"><b>Gemelo digital <i>PC</i> · PRELIX + CIL</b><span>PC-GD-001 R05 · caso base PRELIX 4 + CIL 8 · 79/79 posiciones con unidad · __NIC__ interconexiones · PC-MASTER-001 R00</span></div>
   <div id="kpis"></div>
   <select id="modeSel" aria-label="Modo del gemelo">
     <option value="sombra">Modo sombra (solo lectura)</option>
@@ -80,7 +80,7 @@ summary::-webkit-details-marker{display:none}
 .tabs button{padding:5px 9px;min-height:32px;font-size:13px}
 #panel{overflow:auto;flex:1;padding:10px 12px 16px}
 .kv{display:grid;grid-template-columns:118px 1fr;gap:3px 10px;font-size:13px;margin:6px 0 10px}.kv div:nth-child(odd){color:var(--mut)}
-.box{border:1px solid var(--ln);border-radius:6px;padding:8px 10px;margin:8px 0;background:#0f171b}
+.box{border:1px solid var(--ln);border-radius:6px;padding:8px 10px;margin:8px 0;background:#0f171b;transition:box-shadow .3s}.box.flash{box-shadow:0 0 0 2px var(--y)}details.ic{margin-top:6px}details.ic summary{cursor:pointer;color:var(--cy);font:600 13px var(--fc)}details.ic td a{color:#ffe27a}details.ic td{font-size:12px}
 .warn{border-color:#5a4a12;background:#1d1808}
 .bars .r{display:grid;grid-template-columns:150px 1fr 54px;gap:8px;align-items:center;margin:5px 0;font-size:13px}
 .bars .t{height:16px;background:#1a252b;border-radius:3px;position:relative;overflow:hidden}
@@ -168,12 +168,14 @@ const byPos={};for(const u of UN)(byPos[u.pos]??=[]).push(u);
 // marcadores de posiciones sin unidad en los gemelos base
 for(const p of POS) if(!byPos[p.tag]) byPos[p.tag]=[{u:p.tag+'-PH',pos:p.tag,link:'Sin desarrollar',name:p.name+' (por modelar)',model:'FT pendiente',qty:'ND',kw:'ND',cond:'—',pbo:'',uid:'',cil:'',cst:'',usd:'',note:'Posición del expediente sin unidad física en los gemelos base',ph:true,fc:!!p.reg}];
 const ALLU=Object.values(byPos).flat();
+const IC=D.ic||{rows:[],nombres:{}},ICBY={};for(const r of IC.rows){(ICBY[r[4]]??=[]).push(['out',r]);(ICBY[r[5]]??=[]).push(['in',r])}
+for(const k in ICBY)ICBY[k].sort((a,b)=>(a[0]==='in'?0:1)-(b[0]==='in'?0:1));
 const DEC=[
  ['D-01','Tren PRELIX y CIL','Cerrada (11-12-2026)','Caso base PRELIX 4 + CIL 8 (PBO B-1). PRELIX 2 + CIL 5 y CIL directo 6 quedan como escenarios de comparación.',['PC-E04-01','PC-E05-01','PC-E05-02']],
  ['D-02','Espesador de cabeza','Cerrada','Sin espesador de cabeza (PC-MASTER-001). El espesador de relaves PC-E10-01 se mantiene.',['PC-E04-06','PC-E04-01','PC-E10-01']],
  ['D-03','Cono 104','Cerrada para el gemelo','PYY100 cámara C del PBO-500 (coherente con D-01). Confirmar con plano certificado.',['PC-E02-02']],
  ['D-04','Criba de desbaste','Cerrada para el gemelo','DZS1225 del PBO-500, en la posición propuesta PC-E04-06.',['PC-E04-06']],
- ['D-05','Alimentación a molienda','Cerrada para el gemelo','Belt Feeder FDR-201 (B-1); la tolva de finos TF-001 queda como alternativa.',['PC-E01-02','PC-E01-03']],
+ ['D-05','Alimentación a molienda','Cerrada para el gemelo','Belt Feeder FDR-201 con su tolva de finos Ø7 m (B-1). La revisión de interconexiones precisa que TF-001 del gemelo CIL es esa misma tolva (equivalencia, PC-E01-02-U02), no una alternativa.',['PC-E01-02','PC-E01-03']],
  ['D-06','Aire u O₂','Cerrada para el gemelo','Aire de proceso ZG-125 (1+1); O₂ como opción para ensayos. Posición propuesta PC-E11-11.',['PC-E11-11','PC-E04-01','PC-E05-02']],
  ['D-07','Elución','Cerrada por el expediente','Zadra a presión controlada; no se fijan presión ni temperatura.',['PC-E07-01','PC-E07-02']],
  ['D-08','Tratamiento de efluentes','Cerrada para el gemelo','Referencia INCO SO₂/aire (DTX-1/2); se confirma con pruebas y permiso.',['PC-E10-06']],
@@ -276,7 +278,7 @@ function placeUnit(u){const q=(PCGEO.param||{})[u.u];if(q)return paramUnit(u,q);
    const o=new T.Mesh(p.G,mat);o.castShadow=o.receiveShadow=true;sub.add(o)}g.add(sub)}
  return g}
 const unplaced=[];
-for(const u of ALLU){const g=placeUnit(u);if(!g){unplaced.push(u);continue}g.userData.u=u;u.obj=g;S.add(g);units3D.push(g);
+for(const u of ALLU){if((PCGEO.inc||{})[u.u]){u.inc=PCGEO.inc[u.u];continue}const g=placeUnit(u);if(!g){unplaced.push(u);continue}g.userData.u=u;u.obj=g;S.add(g);units3D.push(g);
  const c=new T.Vector3();if((PCGEO.param||{})[u.u])new T.Box3().setFromObject(g).getCenter(c);else{for(const sb of g.children)c.add(sb.position);c.divideScalar(g.children.length)}u.c=c;(posCenter[u.pos]??=[]).push(c)}
 for(const s of STG){const us=ALLU.filter(u=>u.c&&stageOf(u.pos)===s.id);let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y0=1e9,y1=-1e9,cx=0,cz=0;
  for(const u of us)for(const sb of u.obj.children){if(!sb.userData.sz)continue;const [w,h,d]=sb.userData.sz,P=sb.position;x0=Math.min(x0,P.x-w/2);x1=Math.max(x1,P.x+w/2);z0=Math.min(z0,P.z-d/2);z1=Math.max(z1,P.z+d/2);y0=Math.min(y0,P.y);y1=Math.max(y1,P.y+h)}
@@ -357,7 +359,7 @@ function colorOf(u){switch(st.colorBy){
  default:{const k=covKey(u);return k==='Posición propuesta (D-09)'?'#ff9a3c':COV[k]}}}
 function refresh(){
  for(const u of ALLU){const g=u.obj;if(!g)continue;const sid=stageOf(u.pos);
-  let vis=!(isProp(u.pos)&&!L.nd)&&!(sid==='E12'&&!L.e12)&&!(u.cond==='Alternativa'&&!L.alt);g.visible=vis;
+  let vis=!(isProp(u.pos)&&!L.nd)&&!(sid==='E12'&&!L.e12)&&!(u.cond.startsWith('Alternativa')&&!L.alt);g.visible=vis;
   const ghost=!inScen(u)||u.ph,col=colorOf(u),hl=st.sel&&u.pos===st.sel?0x3a2e00:0x000000;
   for(const m of u.mats){m.color.set(col||m.userData.c0);const o=ghost?.2:m.userData.o0;m.transparent=o<1;m.opacity=o;m.depthWrite=o>=1;m.emissive.set(hl)}}
  fcG.visible=L.fc;labG.visible=L.lp;if(stageBox.E12.edge)stageBox.E12.edge.visible=L.e12;siteG.visible=L.site;ground.visible=grid.visible=!L.site;flowG.visible=L.flow;renderLegend();renderList();kpis()}
@@ -410,9 +412,12 @@ function unitCard(u){if(u.ph)return `<div class="box warn"><b>Sin unidad en los 
  const s=sigs(u),out=!inScen(u);
  return `<div class="box" data-u="${esc(u.u)}"><b>${esc(u.u)}</b> · ${esc(u.name)} ${out?'<span class="pill">fuera del escenario '+st.scen+'</span>':''}
  <div class="kv"><div>Modelo</div><div>${esc(ptf(u.model))}</div><div>EQ-UUID</div><div><code>${esc(u.eq||'—')}</code></div><div>Cantidad · kW</div><div>${esc(u.qty)} · ${esc(u.kw)}</div><div>Vínculo</div><div>${esc(u.link)}</div><div>Condición</div><div>${esc(u.cond)}</div>
- <div>Diseño 3D</div><div>${esc(PCGEO.src[u.u]||'Sin diseño en los gemelos base (marcador)')}</div><div>PBO-500</div><div>${esc(u.pbo||'—')} ${u.uid?'· '+esc(u.uid):''}</div><div>Gemelo CIL</div><div>${esc(u.cil||'—')} ${u.cst?'· '+esc(u.cst):''}</div>${u.usd?`<div>USD EXW</div><div>${fmt(+u.usd,0)} (cotización 2021, no presupuesto)</div>`:''}${u.note?`<div>Notas</div><div>${esc(ptf(u.note))}</div>`:''}</div>
+ <div>Diseño 3D</div><div>${u.inc?'Dibujada dentro de <a href="#" data-go="'+esc(u.inc)+'">'+esc(u.inc)+'</a> (no se dibuja aparte)':esc(PCGEO.src[u.u]||'Sin diseño en los gemelos base (marcador)')}</div><div>PBO-500</div><div>${esc(u.pbo||'—')} ${u.uid?'· '+esc(u.uid):''}</div><div>Gemelo CIL</div><div>${esc(u.cil||'—')} ${u.cst?'· '+esc(u.cst):''}</div>${u.usd?`<div>USD EXW</div><div>${fmt(+u.usd,0)} (cotización 2021, no presupuesto)</div>`:''}${u.note?`<div>Notas</div><div>${esc(ptf(u.note))}</div>`:''}</div>
  <table><tr><th>Señal</th><th>Valor</th><th>Origen</th></tr>${s.map(([n,un,v,o])=>`<tr><td>${esc(n)}</td><td>${esc(v)} ${un!=='—'?esc(un):''}</td><td class="${o}">${o==='live'?'en vivo':'simulado'}</td></tr>`).join('')}</table>
- ${st.mode==='comis'?`<p><button data-f="${esc(u.u)}">Inyectar falla simulada</button></p>`:''}</div>`}
+ ${icCard(u)}${st.mode==='comis'?`<p><button data-f="${esc(u.u)}">Inyectar falla simulada</button></p>`:''}</div>`}
+function icCard(u){const L=ICBY[u.u]||[];if(!L.length)return '<p class="mut">Sin interconexión propia (equivalencia, alternativa, paquete o herramienta).</p>';
+ return `<details class="ic"${L.length<=8?' open':''}><summary>Interconexiones (${L.length}) · PC-IC-001</summary><table><tr><th></th><th>Medio</th><th>Desde / hacia</th><th>Vía · corriente</th></tr>${L.map(([d,r])=>{const o=d==='in'?r[4]:r[5],nm=IC.nombres[o]||o,go=/^PC-E\d\d-\d\d-U\d\d$/.test(o);
+  return `<tr title="${esc(r[0]+' · '+r[6]+' · '+r[7])}"><td>${d==='in'?'⇢ entra':'sale ⇢'}</td><td>${esc(r[1])}</td><td>${go?`<a href="#" data-go="${esc(o)}">${esc(nm)}</a>`:esc(nm)}</td><td>${esc(r[2])}${r[3]&&r[3]!=='—'?' · '+esc(r[3]):''}</td></tr>`}).join('')}</table></details>`}
 function stageCards(){return '<h3>Etapas</h3>'+STG.map((s,i)=>`<div class="box" style="border-left:3px solid ${SC[i]}"><b>PC-${s.id} · ${esc(s.name)}</b><br><span class="mut">${esc(s.inp)} → ${esc(s.out)}</span></div>`).join('')}
 function stgPanel(){const sid=st.sel?stageOf(st.sel):null;if(!sid)return '<p>Seleccione una posición para ver su etapa.</p>'+stageCards();const s=STG.find(x=>x.id===sid);
  return `<h2>PC-${s.id} · ${esc(s.name)}</h2><div class="kv"><div>Entrada</div><div>${esc(s.inp)}</div><div>Salida</div><div>${esc(s.out)}</div></div>
@@ -473,14 +478,14 @@ function audPanel(){const tags=POS.map(p=>p.tag),uniq=new Set(tags).size===tags.
  const cnt=k=>STG.reduce((s,x)=>s+x[k].length,0);
  const chk=[[STG.length===12,'12 etapas PC-E01…E12 (PC_TECNOLOGIA)',STG.length],[POS.length===79,'79 posiciones PC_ACT',POS.length],[uniq&&uu,'Códigos únicos de posición y de unidad',uniq&&uu?'sí':'no'],
   [cnt('PL')===266,'Registros PL-PC (266)',cnt('PL')],[cnt('INF')===139,'Registros INF-PC (139)',cnt('INF')],[cnt('BAL')===60,'Registros BAL-PC (60)',cnt('BAL')],[cnt('LABS')===18,'Registros LAB-PC (18)',cnt('LABS')],
-  [true,'Sin ruta de escritura hacia OT (T-10): el conector solo recibe','por diseño'],[true,'Gemelo sin espesador de cabeza (D-02)','retirado'],[true,'Tuberías: PBO-500 (flow, racks y flechas) + conexiones generadas del gemelo CIL',(PCGEO.conn||[]).length+' generadas'],[nounit.length===0,'Posiciones PC sin unidad modelada',nounit.length],[ana===0,'Vínculos por analogía sin confirmar',ana],[true,'Unidades en posiciones propuestas D-09 (pendientes de aprobación)',ndn]];
+  [true,'Sin ruta de escritura hacia OT (T-10): el conector solo recibe','por diseño'],[true,'Gemelo sin espesador de cabeza (D-02)','retirado'],[true,'Interconexiones entre equipos (PC-IC-001, entradas y salidas en cada ficha)',IC.rows.length],[true,'Tuberías: PBO-500 (flow, racks y flechas) + conexiones generadas del gemelo CIL',(PCGEO.conn||[]).length+' generadas'],[nounit.length===0,'Posiciones PC sin unidad modelada',nounit.length],[ana===0,'Vínculos por analogía sin confirmar',ana],[true,'Unidades en posiciones propuestas D-09 (pendientes de aprobación)',ndn]];
  const ST=selfTests();return `<h2>Auditoría del gemelo</h2><h3>Pruebas automáticas</h3><table>${ST.map(([ok,n,v])=>`<tr><td class="${ok?'ok':'ko'}">${ok?'✔':'✘'}</td><td>${esc(n)}</td><td>${esc(v)}</td></tr>`).join('')}</table><h3>Comprobaciones del registro</h3><table><tr><th></th><th>Comprobación</th><th>Valor</th></tr>${chk.map(([ok,n,v])=>`<tr><td class="${ok?'ok':'wa'}">${ok?'✔':'!'}</td><td>${esc(n)}</td><td>${esc(v)}</td></tr>`).join('')}</table>
  <h3>Posiciones sin unidad</h3><ul class="doc">${nounit.map(p=>`<li><a href="#${p.tag}" data-go="${p.tag}" style="color:#ffe27a">${p.tag}</a> · ${esc(p.name)}</li>`).join('')}</ul>
  <h3>Alarmas de comisionamiento</h3>${ALARMS.length?'<ul class="doc">'+ALARMS.map(a=>`<li class="ko">${esc(a)}</li>`).join('')+'</ul>':'<p class="mut">Ninguna.</p>'}
  <h3>Decisiones</h3>${DEC.map(d=>`<div class="box"><b>${d[0]}</b> · ${esc(d[1])} <span class="pill">${esc(d[2])}</span><br><span class="mut">${esc(d[3])}</span></div>`).join('')}
  <p><button id="cpy">Copiar CSV de unidades</button></p>`}
 const ALARMS=[];
-$('panel').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){ALARMS.push(`${new Date().toLocaleTimeString('es')} · ${f.dataset.f}: señal congelada (falla simulada) detectada`);toast('Falla simulada inyectada; ver Auditoría');}
+$('panel').addEventListener('click',e=>{const gl=e.target.closest('[data-go]');if(gl){e.preventDefault();const t=UN.find(x=>x.u===gl.dataset.go);if(t){tab='act';select(t.pos,true);setTimeout(()=>{const el=$('panel').querySelector(`[data-u="${CSS.escape(t.u)}"]`);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1200)}},40)}return}const f=e.target.closest('[data-f]');if(f){ALARMS.push(`${new Date().toLocaleTimeString('es')} · ${f.dataset.f}: señal congelada (falla simulada) detectada`);toast('Falla simulada inyectada; ver Auditoría');}
  const g=e.target.closest('[data-go]');if(g){e.preventDefault();select(g.dataset.go,true)}
  if(e.target.id==='cpy'){const h=['unidad','posicion','nombre','modelo','cantidad','kw','vinculo','condicion','pbo','uid','cil'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   const csv=[h.join(';')].concat(UN.map(u=>[u.u,u.pos,u.name,u.model,u.qty,u.kw,u.link,u.cond,u.pbo,u.uid,u.cil].map(q).join(';'))).join('\n');
@@ -497,7 +502,7 @@ function bindOT(){$('wsc').addEventListener('click',()=>{if(ws){ws.close();ws=nu
  try{ws=new WebSocket($('wsu').value);ws.onmessage=ev=>{try{Object.assign(LIVE,JSON.parse(ev.data));otMsgs++}catch(_){}};ws.onclose=()=>{ws=null;if(tab==='ot')drawPanel()};ws.onerror=()=>toast('No se pudo conectar con la pasarela')}catch(_){ws=null;toast('URL no válida')}drawPanel()})}
 
 /* ---------- KPI ---------- */
-function kpis(){const m=model(...SCEN[st.scen].slice(0,2)),vis=ALLU.filter(u=>!u.ph&&inScen(u));const nd=ALLU.filter(u=>!u.ph&&!gIds(u)).length;const kw=vis.reduce((s,u)=>{const v=parseFloat(String(u.kw).replace(',','.'));return s+(isFinite(v)?v*(parseFloat(u.qty)||1):0)},0);
+function kpis(){const m=model(...SCEN[st.scen].slice(0,2)),vis=ALLU.filter(u=>!u.ph&&inScen(u));const nd=ALLU.filter(u=>!u.ph&&!gIds(u)&&!u.inc&&!(PCGEO.param||{})[u.u]).length;const kw=vis.reduce((s,u)=>{const v=parseFloat(String(u.kw).replace(',','.'));return s+(isFinite(v)?v*(parseFloat(u.qty)||1):0)},0);
  const cov=POS.filter(p=>!p.cov.startsWith('No')).length;
  $('kpis').innerHTML=[['Posiciones PC',`${cov}/79 en gemelos`],['Unidades',`${vis.length} en escenario`],['Diseño 3D',`${UN.length-nd}/${UN.length} de gemelos base`],['Escenario D-01',SCEN[st.scen][2]],['Au a carbón (hip.)',fmt(m.Rc*100)+' %'],['Potencia declarada',fmt(kw,0)+' kW'],['Señales',ws?'<span class="live">en vivo</span>':'<span class="sim">simuladas</span>']]
   .map(([a,b])=>`<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join('')}

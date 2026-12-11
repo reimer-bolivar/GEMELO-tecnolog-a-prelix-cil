@@ -1,0 +1,2872 @@
+[
+{
+"de": "X:Mina (camiones ROM)",
+"a": "WIT-01-001",
+"medio": "Mineral",
+"via": "Camión",
+"corr": "—",
+"serv": "Camión de 36 t húmedas: pesaje bruto − tara y registro de lote",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "WIT-01-001",
+"a": "FC-E01-002",
+"medio": "Mineral",
+"via": "Camión",
+"corr": "—",
+"serv": "Rampa al 9 % hasta el patio ROM a +8,0 m; pilas por lote a 37°",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "WIT-01-001",
+"a": "U:PC-E01-02-U01",
+"medio": "Mineral",
+"via": "Camión (volteo)",
+"corr": "—",
+"serv": "Volteo directo sobre la parrilla por el muro de volteo",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "FC-E01-002",
+"a": "U:PC-E01-02-U01",
+"medio": "Mineral",
+"via": "Cargador frontal",
+"corr": "—",
+"serv": "El cargador recoge las pilas ROM y vuelca en la tolva",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E01-02-U01",
+"a": "FE-01-101",
+"medio": "Mineral",
+"via": "Chute / gravedad",
+"corr": "S-101",
+"serv": "Compuerta de la tolva a la bandeja del alimentador (garganta y brida 1,4 × 1,4 m); la parrilla retiene > 300 mm para el rompedor",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "FE-01-101",
+"a": "CR-01-102",
+"medio": "Mineral",
+"via": "Chute / gravedad",
+"corr": "S-101",
+"serv": "Labio del alimentador sobre la boca de la chancadora primaria",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CR-01-102",
+"a": "CV-01-106",
+"medio": "Mineral",
+"via": "Chute / gravedad",
+"corr": "S-101",
+"serv": "Descarga primaria a la cola de CV-01-106",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CV-01-106",
+"a": "CR-01-103",
+"medio": "Mineral",
+"via": "Faja",
+"corr": "S-101 + F-102",
+"serv": "Cabeza de CV-01-106 a la secundaria (bastidor en +14,6 m), pasando bajo MG-01-109",
+"rep": "Corriente de sitio del PBO-500 (dibujada)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CV-01-106",
+"a": "MG-01-109",
+"medio": "Chatarra",
+"via": "Separación magnética sobre la banda",
+"corr": "—",
+"serv": "El separador retira la chatarra de la carga de CV-01-106",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "MG-01-109",
+"a": "F:PC-E02-06",
+"medio": "Chatarra",
+"via": "Chute",
+"corr": "—",
+"serv": "Chatarra a contenedor de 1 m³ en el terreno (FC-E01-004)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CR-01-103",
+"a": "CR-01-104",
+"medio": "Mineral",
+"via": "Chute / gravedad",
+"corr": "—",
+"serv": "Secundaria sobre el cono en la torre única",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CR-01-104",
+"a": "SC-01-105",
+"medio": "Mineral",
+"via": "Chute / gravedad",
+"corr": "F-101",
+"serv": "Cono sobre la criba; chute forrado (F-101 deja de ser correa)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "SC-01-105",
+"a": "CV-01-107",
+"medio": "Mineral",
+"via": "Chute / gravedad",
+"corr": "F-102",
+"serv": "Sobretamaño de los 2 pisos a la cola de CV-01-107",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CV-01-107",
+"a": "CV-01-106",
+"medio": "Mineral",
+"via": "Faja + chute",
+"corr": "F-102",
+"serv": "Retorno a CV-01-106 aguas arriba de MG-01-109 (circuito cerrado con el cono)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "SC-01-105",
+"a": "CV-01-108",
+"medio": "Mineral",
+"via": "Chute / gravedad",
+"corr": "S-201",
+"serv": "Pasante → bandeja → tolva → CV-01-108",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CV-01-108",
+"a": "U:PC-E01-02-U02",
+"medio": "Mineral",
+"via": "Faja",
+"corr": "S-201",
+"serv": "Cabeza de CV-01-108 al techo de la tolva de finos",
+"rep": "Corriente de sitio del PBO-500 (dibujada)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E01-02-U02",
+"a": "U:PC-E01-03-U02",
+"medio": "Mineral",
+"via": "Compuerta / gravedad",
+"corr": "S-201",
+"serv": "Compuerta de guillotina de la tolva de finos al alimentador de banda Xinhai 500 × 1000",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E01-02-U02",
+"a": "FC-E01-002",
+"medio": "Mineral",
+"via": "Chute (rebose)",
+"corr": "S-201",
+"serv": "Rebose de la tolva llena al TeleStacker: acopio de emergencia de S-201 (≈ 1 080 t)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E01-03-U02",
+"a": "ML-02-204",
+"medio": "Mineral",
+"via": "Faja",
+"corr": "S-201",
+"serv": "Correa B500 existente hasta el chute del molino 1 (24 h)",
+"rep": "Corriente de sitio del PBO-500 (dibujada)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E01-03-U02",
+"a": "WIT-02-203",
+"medio": "Medición",
+"via": "Instrumento en línea",
+"corr": "S-201",
+"serv": "Pesómetro MSI de un rodillo en la correa de alimentación al molino",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CV-01-106",
+"a": "F:PC-E01-04",
+"medio": "Medición",
+"via": "Instrumento en línea",
+"corr": "S-101",
+"serv": "Pesómetro 1 (MSI + BW500) del mineral fresco (FC-E01-003)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CV-01-107",
+"a": "F:PC-E01-04",
+"medio": "Muestra",
+"via": "Muestreador de cabeza",
+"corr": "F-102",
+"serv": "Pesómetro 2 y muestreador lineal en el chute de cabeza de CV-01-107 (FC-E01-003)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CV-01-108",
+"a": "SP-101",
+"medio": "Muestra",
+"via": "Corte transversal",
+"corr": "S-201 · SP-002",
+"serv": "Incrementos de PSD, humedad y ley a la caseta de muestras",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "SC-01-105",
+"a": "DC-101",
+"medio": "Aire con polvo",
+"via": "Ducto",
+"corr": "—",
+"serv": "Campanas de la torre de trituración y de las colas de CV-01-106/107/108",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CV-01-106",
+"a": "F:PC-E02-06",
+"medio": "Drenajes y derrames",
+"via": "Canaleta",
+"corr": "—",
+"serv": "Faldones y canaletas de derrames al sumidero de la torre (FC-E01-004)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "F:PC-E11-06",
+"a": "FE-01-101",
+"medio": "Control y datos",
+"via": "Cable / bandeja",
+"corr": "—",
+"serv": "Sala eléctrica de la etapa (CCM y gabinete TwinSAFE); tirones Schmersal en CV-01-106/107/108 (FC-E01-005)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "ML-02-204",
+"a": "BX-02-201",
+"medio": "Pulpa",
+"via": "Chute / gravedad",
+"corr": "—",
+"serv": "Descarga por trómel al cajón 1",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "ML-02-210",
+"a": "BX-02-202",
+"medio": "Pulpa",
+"via": "Chute / gravedad",
+"corr": "—",
+"serv": "Descarga por rebose al cajón 2",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "BX-02-201",
+"a": "PU-02-207",
+"medio": "Pulpa",
+"via": "Tubería (succión)",
+"corr": "—",
+"serv": "Succión de la bomba de clasificación",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "BX-02-201",
+"a": "PMP-201A",
+"medio": "Pulpa",
+"via": "Tubería (succión)",
+"corr": "—",
+"serv": "Succión de la bomba de reserva",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PU-02-207",
+"a": "CY-02-209",
+"medio": "Pulpa",
+"via": "Tubería",
+"corr": "M-211",
+"serv": "Montante bombeado al distribuidor de ciclones",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PMP-201A",
+"a": "CY-02-209",
+"medio": "Pulpa",
+"via": "Tubería",
+"corr": "M-211",
+"serv": "Reserva: te del montante con 2 válvulas de cuchilla",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PU-02-207",
+"a": "FC-E02-003",
+"medio": "Medición",
+"via": "Instrumento en línea",
+"corr": "M-211",
+"serv": "Caudal y densidad de clasificación",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "BX-02-202",
+"a": "PU-02-211",
+"medio": "Pulpa",
+"via": "Tubería (succión)",
+"corr": "—",
+"serv": "Succión de la bomba de clasificación",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "BX-02-202",
+"a": "PMP-201B",
+"medio": "Pulpa",
+"via": "Tubería (succión)",
+"corr": "—",
+"serv": "Succión de la bomba de reserva",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PU-02-211",
+"a": "CY-02-213",
+"medio": "Pulpa",
+"via": "Tubería",
+"corr": "M-221",
+"serv": "Montante bombeado al distribuidor de ciclones",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PMP-201B",
+"a": "CY-02-213",
+"medio": "Pulpa",
+"via": "Tubería",
+"corr": "M-221",
+"serv": "Reserva: te del montante con 2 válvulas de cuchilla",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PU-02-211",
+"a": "FC-E02-003",
+"medio": "Medición",
+"via": "Instrumento en línea",
+"corr": "M-221",
+"serv": "Caudal y densidad de clasificación",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CY-02-209",
+"a": "ML-02-204",
+"medio": "Pulpa",
+"via": "Tubería por gravedad",
+"corr": "M-212",
+"serv": "Descarga de ciclones 209 al molino 1 (pendiente ≥ 20 %)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CY-02-209",
+"a": "ML-02-210",
+"medio": "Pulpa",
+"via": "Tubería por gravedad",
+"corr": "M-203",
+"serv": "Rebose de ciclones 209 al molino 2",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CY-02-213",
+"a": "ML-02-210",
+"medio": "Pulpa",
+"via": "Tubería por gravedad",
+"corr": "M-222",
+"serv": "Descarga de ciclones 213 al molino 2",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CY-02-213",
+"a": "OB-213",
+"medio": "Pulpa",
+"via": "Tubería por gravedad",
+"corr": "200-SL-213A/B",
+"serv": "Rebose de ciclones 213 al cajón colector (inicio de S-203)",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1 + Gemelo CIL"
+},
+{
+"de": "OB-213",
+"a": "SC-03-301",
+"medio": "Pulpa",
+"via": "Tubería por gravedad",
+"corr": "S-203",
+"serv": "Rebose fino (P80 75 µm) a la caja de quiebre de la criba de desbaste (caída 1,0 m)",
+"rep": "Corriente de sitio del PBO-500 (dibujada)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "OB-213",
+"a": "SP-201",
+"medio": "Muestra",
+"via": "Corte de muestra",
+"corr": "S-203",
+"serv": "Muestreador de rebose fino",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CY-02-209",
+"a": "F:PC-E03-06",
+"medio": "Muestra",
+"via": "Toma de muestra",
+"corr": "M-212 · M-203",
+"serv": "Muestreo de clasificación (FC-E02-004)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E03-04-U03",
+"a": "BX-02-202",
+"medio": "Drenajes y derrames",
+"via": "Tubería DN65",
+"corr": "—",
+"serv": "Bomba vertical del sumidero de la nave de molienda al cajón 2 (FC-E02-001)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "BX-02-201",
+"a": "U:PC-E03-04-U03",
+"medio": "Drenajes y derrames",
+"via": "Tubería DN150 por gravedad",
+"corr": "—",
+"serv": "Rebose de emergencia del cajón a la canaleta de derrames → sumidero",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "BX-02-202",
+"a": "U:PC-E03-04-U03",
+"medio": "Drenajes y derrames",
+"via": "Tubería DN150 por gravedad",
+"corr": "—",
+"serv": "Rebose de emergencia del cajón a la canaleta de derrames → sumidero",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "F:PC-E11-05",
+"a": "ML-02-204",
+"medio": "Bolas de molienda",
+"via": "Puente grúa",
+"corr": "—",
+"serv": "Carga de bolas: tolva junto al portón → cubeta → tolva del molino (FC-E02-005)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "F:PC-E11-05",
+"a": "ML-02-210",
+"medio": "Bolas de molienda",
+"via": "Puente grúa",
+"corr": "—",
+"serv": "Carga de bolas del molino 2 (FC-E02-005)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "TK-08-802",
+"a": "PMP-801A",
+"medio": "Agua de proceso",
+"via": "Tubería (succión)",
+"corr": "—",
+"serv": "Succión de la bomba de agua de proceso",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "TK-08-802",
+"a": "PMP-801B",
+"medio": "Agua de proceso",
+"via": "Tubería (succión)",
+"corr": "—",
+"serv": "Succión de la bomba de reserva",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PMP-801A",
+"a": "HD-812-P",
+"medio": "Agua de proceso",
+"via": "Tubería",
+"corr": "—",
+"serv": "Descarga al colector de agua de proceso (FIT-801 en línea)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PMP-801B",
+"a": "HD-812-P",
+"medio": "Agua de proceso",
+"via": "Tubería",
+"corr": "—",
+"serv": "Descarga al colector de agua de proceso (FIT-801 en línea)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "HD-812-P",
+"a": "ML-02-204",
+"medio": "Agua de proceso",
+"via": "Tubería",
+"corr": "M-201",
+"serv": "Agua de dilución a la alimentación del molino 1",
+"rep": "Corriente de sitio del PBO-500 (dibujada)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "HD-812-P",
+"a": "BX-02-201",
+"medio": "Agua de proceso",
+"via": "Tubería",
+"corr": "M-201",
+"serv": "Agua al cajón 1",
+"rep": "Corriente de sitio del PBO-500 (dibujada)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "HD-812-P",
+"a": "BX-02-202",
+"medio": "Agua de proceso",
+"via": "Tubería",
+"corr": "M-202",
+"serv": "Agua al cajón 2",
+"rep": "Corriente de sitio del PBO-500 (dibujada)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "HD-812-P",
+"a": "F:PC-E11-07",
+"medio": "Agua de sellos",
+"via": "Tubería DN80",
+"corr": "M-201/M-202",
+"serv": "Patín de agua de sellos con filtro dúplex y booster (FC-E02-002)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "F:PC-E11-07",
+"a": "PU-02-207",
+"medio": "Agua de sellos",
+"via": "Tubería",
+"corr": "—",
+"serv": "Agua de sello del prensaestopas (FC-E02-002)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "F:PC-E11-07",
+"a": "PU-02-211",
+"medio": "Agua de sellos",
+"via": "Tubería",
+"corr": "—",
+"serv": "Agua de sello del prensaestopas (FC-E02-002)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "F:PC-E11-07",
+"a": "PMP-201A",
+"medio": "Agua de sellos",
+"via": "Tubería",
+"corr": "—",
+"serv": "Agua de sello del prensaestopas (FC-E02-002)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "F:PC-E11-07",
+"a": "PMP-201B",
+"medio": "Agua de sellos",
+"via": "Tubería",
+"corr": "—",
+"serv": "Agua de sello del prensaestopas (FC-E02-002)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "HD-812-P",
+"a": "SC-03-301",
+"medio": "Agua de proceso",
+"via": "Tubería",
+"corr": "A-301",
+"serv": "Flauta de lavado por pulsos de la criba de desbaste",
+"rep": "Corriente de sitio del PBO-500 (dibujada)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "HD-812-P",
+"a": "TK-03-300",
+"medio": "Agua de proceso",
+"via": "Tubería",
+"corr": "A-301",
+"serv": "Ajuste de densidad con FIT propio (FC-E03-002)",
+"rep": "Corriente de sitio del PBO-500 (dibujada)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "SC-03-301",
+"a": "TK-03-300",
+"medio": "Pulpa",
+"via": "Canaleta cerrada",
+"corr": "—",
+"serv": "Pasante de la criba por bandeja y canaleta (≥ 3 %) a la boca del tanque de acondicionamiento",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "SC-03-301",
+"a": "U:PC-E04-06-U02",
+"medio": "Rechazo de desbaste",
+"via": "Chute",
+"corr": "—",
+"serv": "Retenido (astillas y orgánicos) al contenedor: escurrir, pesar, caracterizar",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E04-06-U02",
+"a": "BX-301",
+"medio": "Drenajes y derrames",
+"via": "Canal + sumidero + bomba vertical",
+"corr": "—",
+"serv": "Agua escurrida al sumidero de drenajes de PRE → BX-301 (el Au en solución no se pierde)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E04-06-U02",
+"a": "TSF-718-P",
+"medio": "Rechazo de desbaste",
+"via": "Camión",
+"corr": "—",
+"serv": "Rechazo caracterizado a la celda de rechazos del depósito de relaves filtrados (Z07C)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "TK-03-300",
+"a": "BX-301",
+"medio": "Pulpa",
+"via": "Rebose por gravedad",
+"corr": "—",
+"serv": "Nivel fijo a −0,35 m del borde; rebose con caída > 1 m",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "BX-301",
+"a": "PMP-301A",
+"medio": "Pulpa",
+"via": "Tubería (succión)",
+"corr": "—",
+"serv": "Succión inundada; lazo LIT-BX-301 → VFD de la bomba de servicio",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PMP-301A",
+"a": "PRE-01",
+"medio": "Pulpa",
+"via": "Tubería",
+"corr": "P-300",
+"serv": "Alimentación al tren PRELIX",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "BX-301",
+"a": "PMP-301B",
+"medio": "Pulpa",
+"via": "Tubería (succión)",
+"corr": "—",
+"serv": "Succión inundada; lazo LIT-BX-301 → VFD de la bomba de servicio",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PMP-301B",
+"a": "PRE-01",
+"medio": "Pulpa",
+"via": "Tubería",
+"corr": "P-300",
+"serv": "Alimentación al tren PRELIX",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PMP-301A",
+"a": "U:PC-E04-02-U01",
+"medio": "Medición",
+"via": "Instrumento en línea",
+"corr": "P-300",
+"serv": "Densimetría y caudal de alimentación a PRELIX (FC-E03-002)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PRE-01",
+"a": "PRE-02",
+"medio": "Pulpa",
+"via": "Cascada por gravedad",
+"corr": "P-301",
+"serv": "≈ 3,6 h por tanque",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PRE-02",
+"a": "PRE-03",
+"medio": "Pulpa",
+"via": "Cascada por gravedad",
+"corr": "P-302",
+"serv": "≈ 3,6 h por tanque",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PRE-03",
+"a": "PRE-04",
+"medio": "Pulpa",
+"via": "Cascada por gravedad",
+"corr": "P-303",
+"serv": "≈ 3,6 h por tanque",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PRE-01",
+"a": "PRE-04",
+"medio": "Pulpa",
+"via": "Canaleta de desvío",
+"corr": "Bypass PRE",
+"serv": "Desvío por tanque con compuertas (mantenimiento)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PRE-04",
+"a": "CIL-01",
+"medio": "Pulpa",
+"via": "Canaleta por gravedad",
+"corr": "P-304",
+"serv": "Cascada PRE-04 → CIL-01 de 0,25 m",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PRE-04",
+"a": "SP-301",
+"medio": "Muestra",
+"via": "Corte transversal",
+"corr": "P-304",
+"serv": "Muestreador lineal sobre P-304 (abertura 30 mm)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PRE-04",
+"a": "F:PC-E04-05",
+"medio": "Muestra",
+"via": "Toma pareada",
+"corr": "P-304",
+"serv": "Tomas pareadas cada 2 h: Au sólido y Au en solución por separado (FC-E03-004)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PRE-01",
+"a": "BX-301",
+"medio": "Drenajes y derrames",
+"via": "Válvula de fondo + canal + sumidero",
+"corr": "—",
+"serv": "Vaciado al sumidero de drenajes de PRE → BX-301",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-11-U07",
+"a": "PRE-01",
+"medio": "Aire de proceso",
+"via": "Tubería (cabezal PRE)",
+"corr": "Aire de proceso",
+"serv": "Aire por el eje hueco del agitador",
+"rep": "Corriente de sitio del PBO-500 (dibujada)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PRE-02",
+"a": "BX-301",
+"medio": "Drenajes y derrames",
+"via": "Válvula de fondo + canal + sumidero",
+"corr": "—",
+"serv": "Vaciado al sumidero de drenajes de PRE → BX-301",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-11-U07",
+"a": "PRE-02",
+"medio": "Aire de proceso",
+"via": "Tubería (cabezal PRE)",
+"corr": "Aire de proceso",
+"serv": "Aire por el eje hueco del agitador",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PRE-03",
+"a": "BX-301",
+"medio": "Drenajes y derrames",
+"via": "Válvula de fondo + canal + sumidero",
+"corr": "—",
+"serv": "Vaciado al sumidero de drenajes de PRE → BX-301",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-11-U07",
+"a": "PRE-03",
+"medio": "Aire de proceso",
+"via": "Tubería (cabezal PRE)",
+"corr": "Aire de proceso",
+"serv": "Aire por el eje hueco del agitador",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PRE-04",
+"a": "BX-301",
+"medio": "Drenajes y derrames",
+"via": "Válvula de fondo + canal + sumidero",
+"corr": "—",
+"serv": "Vaciado al sumidero de drenajes de PRE → BX-301",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-11-U07",
+"a": "PRE-04",
+"medio": "Aire de proceso",
+"via": "Tubería (cabezal PRE)",
+"corr": "Aire de proceso",
+"serv": "Aire por el eje hueco del agitador",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E04-03-U01",
+"a": "BX-301",
+"medio": "Drenajes y derrames",
+"via": "Losa con pendiente a sumidero",
+"corr": "—",
+"serv": "Contención secundaria del tren PRELIX al sumidero de PRE",
+"rep": "Diseño paramétrico PC",
+"fuente": "Diseño PC"
+},
+{
+"de": "U:PC-E04-04-U01",
+"a": "PLC-09-902",
+"medio": "Control y datos",
+"via": "Señal",
+"corr": "—",
+"serv": "HCN, viento y polvo al sistema de control",
+"rep": "Diseño paramétrico PC",
+"fuente": "Diseño PC"
+},
+{
+"de": "U:PC-E11-09-U04",
+"a": "TK-03-300",
+"medio": "Cal (lechada)",
+"via": "Tubería (anillo NaCN/cal)",
+"corr": "NaCN/cal",
+"serv": "Cal al tanque de acondicionamiento",
+"rep": "Corriente de sitio del PBO-500 (dibujada)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "800-DB-001",
+"a": "PRE-01",
+"medio": "Reactivo",
+"via": "Tubería (anillo NaCN/cal)",
+"corr": "NaCN/cal",
+"serv": "NaCN a la caja de PRE-01",
+"rep": "Corriente de sitio del PBO-500 (dibujada)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "800-O2-001",
+"a": "U:PC-E11-11-U07",
+"medio": "O₂",
+"via": "Tubería",
+"corr": "—",
+"serv": "O₂ al 93 % (≈ 6 Nm³/h) con FCV y retención al aire de proceso de PRE (opción de ensayo D-06)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CIL-01",
+"a": "SCR-CIL-01",
+"medio": "Pulpa",
+"via": "Malla interetapa",
+"corr": "—",
+"serv": "La pulpa de CIL-01 pasa por la malla (el carbón queda en el tanque)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "SCR-CIL-01",
+"a": "CIL-02",
+"medio": "Pulpa",
+"via": "Canaleta por gravedad",
+"corr": "—",
+"serv": "Canaleta de transferencia a CIL-02",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CIL-02",
+"a": "SCR-CIL-02",
+"medio": "Pulpa",
+"via": "Malla interetapa",
+"corr": "—",
+"serv": "La pulpa de CIL-02 pasa por la malla (el carbón queda en el tanque)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "SCR-CIL-02",
+"a": "CIL-03",
+"medio": "Pulpa",
+"via": "Canaleta por gravedad",
+"corr": "—",
+"serv": "Canaleta de transferencia a CIL-03",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CIL-03",
+"a": "SCR-CIL-03",
+"medio": "Pulpa",
+"via": "Malla interetapa",
+"corr": "—",
+"serv": "La pulpa de CIL-03 pasa por la malla (el carbón queda en el tanque)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "SCR-CIL-03",
+"a": "CIL-04",
+"medio": "Pulpa",
+"via": "Canaleta por gravedad",
+"corr": "—",
+"serv": "Canaleta de transferencia a CIL-04",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CIL-04",
+"a": "SCR-CIL-04",
+"medio": "Pulpa",
+"via": "Malla interetapa",
+"corr": "—",
+"serv": "La pulpa de CIL-04 pasa por la malla (el carbón queda en el tanque)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "SCR-CIL-04",
+"a": "CIL-05",
+"medio": "Pulpa",
+"via": "Canaleta por gravedad",
+"corr": "—",
+"serv": "Canaleta de transferencia a CIL-05",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CIL-05",
+"a": "SCR-CIL-05",
+"medio": "Pulpa",
+"via": "Malla interetapa",
+"corr": "—",
+"serv": "La pulpa de CIL-05 pasa por la malla (el carbón queda en el tanque)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "SCR-CIL-05",
+"a": "CIL-06",
+"medio": "Pulpa",
+"via": "Canaleta por gravedad",
+"corr": "—",
+"serv": "Canaleta de transferencia a CIL-06",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CIL-06",
+"a": "SCR-CIL-06",
+"medio": "Pulpa",
+"via": "Malla interetapa",
+"corr": "—",
+"serv": "La pulpa de CIL-06 pasa por la malla (el carbón queda en el tanque)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "SCR-CIL-06",
+"a": "CIL-07",
+"medio": "Pulpa",
+"via": "Canaleta por gravedad",
+"corr": "—",
+"serv": "Canaleta de transferencia a CIL-07",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CIL-07",
+"a": "SCR-CIL-07",
+"medio": "Pulpa",
+"via": "Malla interetapa",
+"corr": "—",
+"serv": "La pulpa de CIL-07 pasa por la malla (el carbón queda en el tanque)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "SCR-CIL-07",
+"a": "CIL-08",
+"medio": "Pulpa",
+"via": "Canaleta por gravedad",
+"corr": "—",
+"serv": "Canaleta de transferencia a CIL-08",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "TR-CIL-02",
+"a": "CIL-01",
+"medio": "Carbón",
+"via": "Air-lift",
+"corr": "TR-CIL-02",
+"serv": "Carbón a contracorriente de CIL-02 a CIL-01",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CIL-02",
+"a": "TR-CIL-02",
+"medio": "Carbón",
+"via": "Boca de succión",
+"corr": "—",
+"serv": "Pie del air-lift en CIL-02",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "TR-CIL-03",
+"a": "CIL-02",
+"medio": "Carbón",
+"via": "Air-lift",
+"corr": "TR-CIL-03",
+"serv": "Carbón a contracorriente de CIL-03 a CIL-02",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CIL-03",
+"a": "TR-CIL-03",
+"medio": "Carbón",
+"via": "Boca de succión",
+"corr": "—",
+"serv": "Pie del air-lift en CIL-03",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "TR-CIL-04",
+"a": "CIL-03",
+"medio": "Carbón",
+"via": "Air-lift",
+"corr": "TR-CIL-04",
+"serv": "Carbón a contracorriente de CIL-04 a CIL-03",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CIL-04",
+"a": "TR-CIL-04",
+"medio": "Carbón",
+"via": "Boca de succión",
+"corr": "—",
+"serv": "Pie del air-lift en CIL-04",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "TR-CIL-05",
+"a": "CIL-04",
+"medio": "Carbón",
+"via": "Air-lift",
+"corr": "TR-CIL-05",
+"serv": "Carbón a contracorriente de CIL-05 a CIL-04",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CIL-05",
+"a": "TR-CIL-05",
+"medio": "Carbón",
+"via": "Boca de succión",
+"corr": "—",
+"serv": "Pie del air-lift en CIL-05",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "TR-CIL-06",
+"a": "CIL-05",
+"medio": "Carbón",
+"via": "Air-lift",
+"corr": "TR-CIL-06",
+"serv": "Carbón a contracorriente de CIL-06 a CIL-05",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CIL-06",
+"a": "TR-CIL-06",
+"medio": "Carbón",
+"via": "Boca de succión",
+"corr": "—",
+"serv": "Pie del air-lift en CIL-06",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "TR-CIL-07",
+"a": "CIL-06",
+"medio": "Carbón",
+"via": "Air-lift",
+"corr": "TR-CIL-07",
+"serv": "Carbón a contracorriente de CIL-07 a CIL-06",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CIL-07",
+"a": "TR-CIL-07",
+"medio": "Carbón",
+"via": "Boca de succión",
+"corr": "—",
+"serv": "Pie del air-lift en CIL-07",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "TR-CIL-08",
+"a": "CIL-07",
+"medio": "Carbón",
+"via": "Air-lift",
+"corr": "TR-CIL-08",
+"serv": "Carbón a contracorriente de CIL-08 a CIL-07",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CIL-08",
+"a": "TR-CIL-08",
+"medio": "Carbón",
+"via": "Boca de succión",
+"corr": "—",
+"serv": "Pie del air-lift en CIL-08",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CIL-01",
+"a": "TR-CIL-01",
+"medio": "Carbón",
+"via": "Boca de succión",
+"corr": "—",
+"serv": "Pie del air-lift en CIL-01",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "TR-CIL-01",
+"a": "SC-04-401",
+"medio": "Carbón",
+"via": "Air-lift",
+"corr": "TR-CIL-01",
+"serv": "Carbón cargado de CIL-01 a la criba de carbón cargado",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "SC-04-401",
+"a": "CIL-01",
+"medio": "Pulpa",
+"via": "Tubería por gravedad",
+"corr": "—",
+"serv": "Bajo tamaño (pulpa) de vuelta a CIL-01",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "SC-04-401",
+"a": "TK-CAR-101",
+"medio": "Carbón",
+"via": "Tubería",
+"corr": "S-411",
+"serv": "Carbón cargado (≈ 1 t/d) a la recepción en elución",
+"rep": "Corriente de sitio del PBO-500 (dibujada)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "P-CAR-201",
+"a": "CIL-08",
+"medio": "Carbón",
+"via": "Tubería",
+"corr": "S-412",
+"serv": "Carbón regenerado y carbón nuevo clasificado al último tanque",
+"rep": "Corriente de sitio del PBO-500 (dibujada)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CIL-08",
+"a": "SC-04-402",
+"medio": "Pulpa",
+"via": "Canaleta",
+"corr": "—",
+"serv": "Salida del último tanque a la criba de seguridad de carbón",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "SC-04-402",
+"a": "EQ-712-P",
+"medio": "Pulpa",
+"via": "Tubería",
+"corr": "S-701",
+"serv": "Colas CIL (≈ 1 441 t/d) a recepción y ecualización de detox",
+"rep": "Corriente de sitio del PBO-500 (dibujada)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "SC-04-402",
+"a": "U:PC-E05-08-U01",
+"medio": "Muestra",
+"via": "Toma de muestra",
+"corr": "S-701",
+"serv": "Muestreo de pulpa y finos del tren CIL (FC-E04-002)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E05-05-U04",
+"a": "TR-CIL-01",
+"medio": "Aire de proceso",
+"via": "Tubería (cabezal de transferencia)",
+"corr": "—",
+"serv": "Aire de transferencia al pie del air-lift",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1 + Gemelo CIL"
+},
+{
+"de": "CIL-01",
+"a": "U:PC-E05-04-U03",
+"medio": "Drenajes y derrames",
+"via": "Válvula de cuchilla DN150 + canal",
+"corr": "—",
+"serv": "Drenaje de fondo al canal de contención y sumidero",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E05-05-U04",
+"a": "TR-CIL-02",
+"medio": "Aire de proceso",
+"via": "Tubería (cabezal de transferencia)",
+"corr": "—",
+"serv": "Aire de transferencia al pie del air-lift",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1 + Gemelo CIL"
+},
+{
+"de": "CIL-02",
+"a": "U:PC-E05-04-U03",
+"medio": "Drenajes y derrames",
+"via": "Válvula de cuchilla DN150 + canal",
+"corr": "—",
+"serv": "Drenaje de fondo al canal de contención y sumidero",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E05-05-U04",
+"a": "TR-CIL-03",
+"medio": "Aire de proceso",
+"via": "Tubería (cabezal de transferencia)",
+"corr": "—",
+"serv": "Aire de transferencia al pie del air-lift",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1 + Gemelo CIL"
+},
+{
+"de": "CIL-03",
+"a": "U:PC-E05-04-U03",
+"medio": "Drenajes y derrames",
+"via": "Válvula de cuchilla DN150 + canal",
+"corr": "—",
+"serv": "Drenaje de fondo al canal de contención y sumidero",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E05-05-U04",
+"a": "TR-CIL-04",
+"medio": "Aire de proceso",
+"via": "Tubería (cabezal de transferencia)",
+"corr": "—",
+"serv": "Aire de transferencia al pie del air-lift",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1 + Gemelo CIL"
+},
+{
+"de": "CIL-04",
+"a": "U:PC-E05-04-U03",
+"medio": "Drenajes y derrames",
+"via": "Válvula de cuchilla DN150 + canal",
+"corr": "—",
+"serv": "Drenaje de fondo al canal de contención y sumidero",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E05-05-U04",
+"a": "TR-CIL-05",
+"medio": "Aire de proceso",
+"via": "Tubería (cabezal de transferencia)",
+"corr": "—",
+"serv": "Aire de transferencia al pie del air-lift",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1 + Gemelo CIL"
+},
+{
+"de": "CIL-05",
+"a": "U:PC-E05-04-U03",
+"medio": "Drenajes y derrames",
+"via": "Válvula de cuchilla DN150 + canal",
+"corr": "—",
+"serv": "Drenaje de fondo al canal de contención y sumidero",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E05-05-U04",
+"a": "TR-CIL-06",
+"medio": "Aire de proceso",
+"via": "Tubería (cabezal de transferencia)",
+"corr": "—",
+"serv": "Aire de transferencia al pie del air-lift",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1 + Gemelo CIL"
+},
+{
+"de": "CIL-06",
+"a": "U:PC-E05-04-U03",
+"medio": "Drenajes y derrames",
+"via": "Válvula de cuchilla DN150 + canal",
+"corr": "—",
+"serv": "Drenaje de fondo al canal de contención y sumidero",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E05-05-U04",
+"a": "TR-CIL-07",
+"medio": "Aire de proceso",
+"via": "Tubería (cabezal de transferencia)",
+"corr": "—",
+"serv": "Aire de transferencia al pie del air-lift",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1 + Gemelo CIL"
+},
+{
+"de": "CIL-07",
+"a": "U:PC-E05-04-U03",
+"medio": "Drenajes y derrames",
+"via": "Válvula de cuchilla DN150 + canal",
+"corr": "—",
+"serv": "Drenaje de fondo al canal de contención y sumidero",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E05-05-U04",
+"a": "TR-CIL-08",
+"medio": "Aire de proceso",
+"via": "Tubería (cabezal de transferencia)",
+"corr": "—",
+"serv": "Aire de transferencia al pie del air-lift",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1 + Gemelo CIL"
+},
+{
+"de": "CIL-08",
+"a": "U:PC-E05-04-U03",
+"medio": "Drenajes y derrames",
+"via": "Válvula de cuchilla DN150 + canal",
+"corr": "—",
+"serv": "Drenaje de fondo al canal de contención y sumidero",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E05-04-U03",
+"a": "CIL-01",
+"medio": "Drenajes y derrames",
+"via": "Tubería",
+"corr": "PMP-404",
+"serv": "Retorno de derrames de la contención a CIL-01 (30 m³/h)",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "800-O2-001",
+"a": "U:PC-E05-05-U04",
+"medio": "O₂",
+"via": "Tubería",
+"corr": "—",
+"serv": "Lazo de O₂ por tanque (FCV-341…345 y FIT-351…355)",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "Gemelo CIL"
+},
+{
+"de": "800-DB-002",
+"a": "DOS-401",
+"medio": "Reactivo",
+"via": "Tubería (anillo NaCN/cal)",
+"corr": "NaCN/cal",
+"serv": "NaCN a la distribución de CIL",
+"rep": "Corriente de sitio del PBO-500 (dibujada)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "DOS-401",
+"a": "CIL-01",
+"medio": "Reactivo",
+"via": "Tubería",
+"corr": "—",
+"serv": "NaCN de refuerzo",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "DOS-401",
+"a": "CIL-04",
+"medio": "Reactivo",
+"via": "Tubería",
+"corr": "—",
+"serv": "NaCN y cal de refuerzo",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "DOS-401",
+"a": "CIL-01",
+"medio": "Cal (lechada)",
+"via": "Tubería",
+"corr": "300-LM-001",
+"serv": "Lechada de cal (pH)",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1 + Gemelo CIL"
+},
+{
+"de": "CIL-01",
+"a": "U:PC-E05-05-U01",
+"medio": "Muestra",
+"via": "Toma de muestra",
+"corr": "—",
+"serv": "Muestra continua a la caseta de analizadores (NaCN, pH, OD)",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "Gemelo CIL"
+},
+{
+"de": "CIL-03",
+"a": "U:PC-E05-05-U02",
+"medio": "Muestra",
+"via": "Toma de muestra",
+"corr": "—",
+"serv": "Muestra continua a la caseta de analizadores (NaCN, pH, OD)",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "Gemelo CIL"
+},
+{
+"de": "CIL-05",
+"a": "U:PC-E05-05-U03",
+"medio": "Muestra",
+"via": "Toma de muestra",
+"corr": "—",
+"serv": "Muestra continua a la caseta de analizadores (NaCN, pH, OD)",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "Gemelo CIL"
+},
+{
+"de": "TK-07-702",
+"a": "700-BR-001",
+"medio": "Pulpa",
+"via": "Tubería (succión)",
+"corr": "—",
+"serv": "Pulmón de colas detoxificadas a la bomba de transferencia",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "TK-07-702",
+"a": "700-BR-002",
+"medio": "Pulpa",
+"via": "Tubería (succión)",
+"corr": "—",
+"serv": "Succión de la bomba de reserva",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "700-BR-001",
+"a": "700-PP-001",
+"medio": "Pulpa",
+"via": "Tubería",
+"corr": "S-702",
+"serv": "Colas tratadas a la zona de prensas (Z07B)",
+"rep": "Corriente de sitio del PBO-500 (dibujada)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "700-BR-002",
+"a": "700-PP-001",
+"medio": "Pulpa",
+"via": "Tubería",
+"corr": "S-702",
+"serv": "Colas tratadas a la zona de prensas (Z07B)",
+"rep": "Corriente de sitio del PBO-500 (dibujada)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "700-PP-001",
+"a": "FP-07-404A",
+"medio": "Pulpa",
+"via": "Tubería (cabezal fijo)",
+"corr": "—",
+"serv": "Alimentación de la prensa",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "FP-07-404A",
+"a": "CV-717-P",
+"medio": "Torta",
+"via": "Chute + faja",
+"corr": "S-703",
+"serv": "Torta por chutes a CV-717-C y CV-717-P",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "FP-07-404A",
+"a": "FTK-716-P",
+"medio": "Filtrado",
+"via": "Tubería",
+"corr": "—",
+"serv": "Filtrado al colector y tanque de filtrado",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "700-PP-001",
+"a": "FP-07-404B",
+"medio": "Pulpa",
+"via": "Tubería (cabezal fijo)",
+"corr": "—",
+"serv": "Alimentación de la prensa",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "FP-07-404B",
+"a": "CV-717-P",
+"medio": "Torta",
+"via": "Chute + faja",
+"corr": "S-703",
+"serv": "Torta por chutes a CV-717-C y CV-717-P",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "FP-07-404B",
+"a": "FTK-716-P",
+"medio": "Filtrado",
+"via": "Tubería",
+"corr": "—",
+"serv": "Filtrado al colector y tanque de filtrado",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CV-717-P",
+"a": "TSF-718-P",
+"medio": "Torta",
+"via": "Faja",
+"corr": "S-703",
+"serv": "Torta (≈ 625 t/d) al depósito de relaves filtrados",
+"rep": "Corriente de sitio del PBO-500 (dibujada)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CV-717-P",
+"a": "SP-703",
+"medio": "Muestra",
+"via": "Corte de muestra",
+"corr": "S-703",
+"serv": "Corte de muestra de torta",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "700-WT-001",
+"a": "TK-08-801",
+"medio": "Agua de proceso",
+"via": "Tubería",
+"corr": "S-704",
+"serv": "Agua recuperada y filtrado (≈ 816 t/d) a la recepción de filtrado de la etapa 08",
+"rep": "Corriente de sitio del PBO-500 (dibujada)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "TK-08-801",
+"a": "WT-08-803",
+"medio": "Agua de proceso",
+"via": "Tubería",
+"corr": "—",
+"serv": "Segregación y tratamiento",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "WT-08-803",
+"a": "TK-08-802",
+"medio": "Agua de proceso",
+"via": "Tubería",
+"corr": "—",
+"serv": "Agua conforme al tanque de agua de proceso",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "WT-08-803",
+"a": "SV-815-P",
+"medio": "Agua de proceso",
+"via": "Tubería",
+"corr": "—",
+"serv": "Agua no conforme a retención",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "TK-CAR-101",
+"a": "WIT-CAR-101",
+"medio": "Medición",
+"via": "Pesaje de lote",
+"corr": "—",
+"serv": "Masa seca y humedad del lote de carbón cargado",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "WSH-EW-101",
+"a": "FT-101",
+"medio": "Lodo de oro",
+"via": "Vacío",
+"corr": "S-503",
+"serv": "Ruta del producto catódico a doré (2,38 kg Au/d) con custodia en cada paso",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "FT-101",
+"a": "RG-302-P",
+"medio": "Lodo de oro",
+"via": "Bomba de titanio",
+"corr": "—",
+"serv": "Ruta del producto catódico a doré (2,38 kg Au/d) con custodia en cada paso",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "RG-302-P",
+"a": "TKS-302-P",
+"medio": "Lodo de oro",
+"via": "Tubería",
+"corr": "—",
+"serv": "Ruta del producto catódico a doré (2,38 kg Au/d) con custodia en cada paso",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "TKS-302-P",
+"a": "FT-101",
+"medio": "Lodo de oro",
+"via": "Bomba de titanio",
+"corr": "—",
+"serv": "Ruta del producto catódico a doré (2,38 kg Au/d) con custodia en cada paso",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "FT-101",
+"a": "DRY-601",
+"medio": "Lodo de oro",
+"via": "Manual",
+"corr": "—",
+"serv": "Ruta del producto catódico a doré (2,38 kg Au/d) con custodia en cada paso",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "DRY-601",
+"a": "MUF-302-P",
+"medio": "Lodo de oro",
+"via": "Manual",
+"corr": "—",
+"serv": "Ruta del producto catódico a doré (2,38 kg Au/d) con custodia en cada paso",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "MUF-302-P",
+"a": "POT-302-P",
+"medio": "Metal / doré",
+"via": "Manual",
+"corr": "—",
+"serv": "Ruta del producto catódico a doré (2,38 kg Au/d) con custodia en cada paso",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "POT-302-P",
+"a": "BAL-602",
+"medio": "Metal / doré",
+"via": "Manual",
+"corr": "—",
+"serv": "Ruta del producto catódico a doré (2,38 kg Au/d) con custodia en cada paso",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "BAL-602",
+"a": "MIX-603",
+"medio": "Metal / doré",
+"via": "Manual",
+"corr": "—",
+"serv": "Ruta del producto catódico a doré (2,38 kg Au/d) con custodia en cada paso",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "MIX-603",
+"a": "FN-06-601",
+"medio": "Metal / doré",
+"via": "Manual",
+"corr": "—",
+"serv": "Ruta del producto catódico a doré (2,38 kg Au/d) con custodia en cada paso",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "FN-06-601",
+"a": "MOL-605",
+"medio": "Metal / doré",
+"via": "Colada",
+"corr": "—",
+"serv": "Ruta del producto catódico a doré (2,38 kg Au/d) con custodia en cada paso",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "MOL-605",
+"a": "WIT-06-603",
+"medio": "Metal / doré",
+"via": "Manual",
+"corr": "—",
+"serv": "Ruta del producto catódico a doré (2,38 kg Au/d) con custodia en cada paso",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "WIT-06-603",
+"a": "VLT-101",
+"medio": "Metal / doré",
+"via": "Custodia",
+"corr": "—",
+"serv": "Ruta del producto catódico a doré (2,38 kg Au/d) con custodia en cada paso",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E05-05-U04",
+"a": "AGT-CIL-01",
+"medio": "Aire de proceso",
+"via": "Tubería",
+"corr": "—",
+"serv": "Bajada de aire al tubo de gas del eje hueco",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1 + Gemelo CIL"
+},
+{
+"de": "AGT-CIL-01",
+"a": "CIL-01",
+"medio": "Aire de proceso",
+"via": "Eje hueco",
+"corr": "—",
+"serv": "Inyección de aire bajo el impulsor",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "AGT-CIL-01",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "480 V lixiviación",
+"serv": "Fuerza al motor del agitador",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E05-05-U04",
+"a": "AGT-CIL-02",
+"medio": "Aire de proceso",
+"via": "Tubería",
+"corr": "—",
+"serv": "Bajada de aire al tubo de gas del eje hueco",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1 + Gemelo CIL"
+},
+{
+"de": "AGT-CIL-02",
+"a": "CIL-02",
+"medio": "Aire de proceso",
+"via": "Eje hueco",
+"corr": "—",
+"serv": "Inyección de aire bajo el impulsor",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "AGT-CIL-02",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "480 V lixiviación",
+"serv": "Fuerza al motor del agitador",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E05-05-U04",
+"a": "AGT-CIL-03",
+"medio": "Aire de proceso",
+"via": "Tubería",
+"corr": "—",
+"serv": "Bajada de aire al tubo de gas del eje hueco",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1 + Gemelo CIL"
+},
+{
+"de": "AGT-CIL-03",
+"a": "CIL-03",
+"medio": "Aire de proceso",
+"via": "Eje hueco",
+"corr": "—",
+"serv": "Inyección de aire bajo el impulsor",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "AGT-CIL-03",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "480 V lixiviación",
+"serv": "Fuerza al motor del agitador",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E05-05-U04",
+"a": "AGT-CIL-04",
+"medio": "Aire de proceso",
+"via": "Tubería",
+"corr": "—",
+"serv": "Bajada de aire al tubo de gas del eje hueco",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1 + Gemelo CIL"
+},
+{
+"de": "AGT-CIL-04",
+"a": "CIL-04",
+"medio": "Aire de proceso",
+"via": "Eje hueco",
+"corr": "—",
+"serv": "Inyección de aire bajo el impulsor",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "AGT-CIL-04",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "480 V lixiviación",
+"serv": "Fuerza al motor del agitador",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E05-05-U04",
+"a": "AGT-CIL-05",
+"medio": "Aire de proceso",
+"via": "Tubería",
+"corr": "—",
+"serv": "Bajada de aire al tubo de gas del eje hueco",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1 + Gemelo CIL"
+},
+{
+"de": "AGT-CIL-05",
+"a": "CIL-05",
+"medio": "Aire de proceso",
+"via": "Eje hueco",
+"corr": "—",
+"serv": "Inyección de aire bajo el impulsor",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "AGT-CIL-05",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "480 V lixiviación",
+"serv": "Fuerza al motor del agitador",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E05-05-U04",
+"a": "AGT-CIL-06",
+"medio": "Aire de proceso",
+"via": "Tubería",
+"corr": "—",
+"serv": "Bajada de aire al tubo de gas del eje hueco",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1 + Gemelo CIL"
+},
+{
+"de": "AGT-CIL-06",
+"a": "CIL-06",
+"medio": "Aire de proceso",
+"via": "Eje hueco",
+"corr": "—",
+"serv": "Inyección de aire bajo el impulsor",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "AGT-CIL-06",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "480 V lixiviación",
+"serv": "Fuerza al motor del agitador",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E05-05-U04",
+"a": "AGT-CIL-07",
+"medio": "Aire de proceso",
+"via": "Tubería",
+"corr": "—",
+"serv": "Bajada de aire al tubo de gas del eje hueco",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1 + Gemelo CIL"
+},
+{
+"de": "AGT-CIL-07",
+"a": "CIL-07",
+"medio": "Aire de proceso",
+"via": "Eje hueco",
+"corr": "—",
+"serv": "Inyección de aire bajo el impulsor",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "AGT-CIL-07",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "480 V lixiviación",
+"serv": "Fuerza al motor del agitador",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E05-05-U04",
+"a": "AGT-CIL-08",
+"medio": "Aire de proceso",
+"via": "Tubería",
+"corr": "—",
+"serv": "Bajada de aire al tubo de gas del eje hueco",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1 + Gemelo CIL"
+},
+{
+"de": "AGT-CIL-08",
+"a": "CIL-08",
+"medio": "Aire de proceso",
+"via": "Eje hueco",
+"corr": "—",
+"serv": "Inyección de aire bajo el impulsor",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "AGT-CIL-08",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "480 V lixiviación",
+"serv": "Fuerza al motor del agitador",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "PRE-01",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "480 V lixiviación",
+"serv": "Fuerza al agitador del reactor",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "PRE-02",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "480 V lixiviación",
+"serv": "Fuerza al agitador del reactor",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "PRE-03",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "480 V lixiviación",
+"serv": "Fuerza al agitador del reactor",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "PRE-04",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "480 V lixiviación",
+"serv": "Fuerza al agitador del reactor",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "AGT-301",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "480 V lixiviación",
+"serv": "Fuerza al agitador del tanque de acondicionamiento",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "AGT-301",
+"a": "TK-03-300",
+"medio": "Agitación",
+"via": "Accionamiento mecánico",
+"corr": "—",
+"serv": "Impulsor tipo paraguas con tubo de aspiración en TK-03-300",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U06",
+"a": "U:PC-E11-02-U02",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "900-CAB-001",
+"serv": "Troncal de fuerza 480 V (banco de ductos z −42)",
+"rep": "Corriente de sitio del PBO-500 (dibujada)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "ML-02-204",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "13,8 kV / 480 V molienda",
+"serv": "Alimentador de fuerza",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "ML-02-210",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "13,8 kV / 480 V molienda",
+"serv": "Alimentador de fuerza",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "F:PC-E11-06",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "Ramal etapa 01",
+"serv": "Alimentador de fuerza",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "CCM-EL-101",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "480 V elución",
+"serv": "Alimentador de fuerza",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "CCM-725-P",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "Ramal etapa 07",
+"serv": "Alimentador de fuerza",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "TD-06-601",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "Ramal etapa 06",
+"serv": "Alimentador de fuerza",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "DB-401",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "480 V elución",
+"serv": "Alimentador de fuerza",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "900-LT-001",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "Alumbrado",
+"serv": "Alimentador de fuerza",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U02",
+"a": "900-VE-001",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "Ventilación",
+"serv": "Alimentador de fuerza",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-02-U06",
+"a": "900-VFD-001",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "—",
+"serv": "Variadores de frecuencia",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "900-VFD-001",
+"a": "FE-01-101",
+"medio": "Energía eléctrica",
+"via": "Cable",
+"corr": "—",
+"serv": "Velocidad variable",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "900-VFD-001",
+"a": "PMP-301A",
+"medio": "Energía eléctrica",
+"via": "Cable",
+"corr": "—",
+"serv": "Velocidad variable",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "900-VFD-001",
+"a": "PMP-301B",
+"medio": "Energía eléctrica",
+"via": "Cable",
+"corr": "—",
+"serv": "Velocidad variable",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CCM-EL-101",
+"a": "PU-05-505",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "—",
+"serv": "Fuerza del edificio de elución",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CCM-EL-101",
+"a": "HT-05-504",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "—",
+"serv": "Fuerza del edificio de elución",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CCM-EL-101",
+"a": "RC-05-507",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "—",
+"serv": "Fuerza del edificio de elución",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CCM-EL-101",
+"a": "KL-05-508",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "—",
+"serv": "Fuerza del edificio de elución",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CCM-EL-101",
+"a": "UPS-101",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "—",
+"serv": "Fuerza del edificio de elución",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CCM-EL-101",
+"a": "CP-301",
+"medio": "Energía eléctrica",
+"via": "Cable / bandeja",
+"corr": "—",
+"serv": "Fuerza del edificio de elución",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "DB-401",
+"a": "HT-05-504",
+"medio": "Energía eléctrica",
+"via": "Cable",
+"corr": "CP-E001",
+"serv": "Tablero de calentadores del lazo de elución",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "Gemelo CIL"
+},
+{
+"de": "CP-501",
+"a": "KL-05-508",
+"medio": "Energía eléctrica",
+"via": "Cable",
+"corr": "—",
+"serv": "Fuerza y control del horno de regeneración",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "Gemelo CIL"
+},
+{
+"de": "CCM-725-P",
+"a": "700-AG-001",
+"medio": "Energía eléctrica",
+"via": "Cable",
+"corr": "—",
+"serv": "Fuerza al agitador del reactor de detox",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "700-AG-001",
+"a": "DT-07-701",
+"medio": "Agitación",
+"via": "Accionamiento mecánico",
+"corr": "—",
+"serv": "Agitador del reactor de detox",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "DT-07-701",
+"a": "SP-702",
+"medio": "Muestra",
+"via": "Canaleta de rebose",
+"corr": "—",
+"serv": "Muestra de pulpa tratada en la canaleta de rebose",
+"rep": "Modelo de etapa del PBO-500",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "SP-701",
+"a": "LAB-722-P",
+"medio": "Muestra",
+"via": "Traslado manual",
+"corr": "—",
+"serv": "Muestras de colas, pulpa tratada, torta y filtrado al laboratorio",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "SP-702",
+"a": "LAB-722-P",
+"medio": "Muestra",
+"via": "Traslado manual",
+"corr": "—",
+"serv": "Muestras de colas, pulpa tratada, torta y filtrado al laboratorio",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "SP-703",
+"a": "LAB-722-P",
+"medio": "Muestra",
+"via": "Traslado manual",
+"corr": "—",
+"serv": "Muestras de colas, pulpa tratada, torta y filtrado al laboratorio",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "SP-704",
+"a": "LAB-722-P",
+"medio": "Muestra",
+"via": "Traslado manual",
+"corr": "—",
+"serv": "Muestras de colas, pulpa tratada, torta y filtrado al laboratorio",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "LAB-722-P",
+"a": "LIMS-09-903",
+"medio": "Control y datos",
+"via": "Red",
+"corr": "—",
+"serv": "Resultados al LIMS",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "LAB-608",
+"a": "LIMS-09-903",
+"medio": "Control y datos",
+"via": "Red",
+"corr": "—",
+"serv": "Resultados del laboratorio de la sala de oro al LIMS",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "LIMS-09-903",
+"a": "HIS-09-904",
+"medio": "Control y datos",
+"via": "Red",
+"corr": "LIMS→historiador",
+"serv": "Resultados con custodia al historiador",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "HIS-09-904",
+"a": "DT-901",
+"medio": "Control y datos",
+"via": "Red",
+"corr": "—",
+"serv": "Historiador al gemelo digital (solo lectura)",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PLC-09-902",
+"a": "HIS-09-904",
+"medio": "Control y datos",
+"via": "Red",
+"corr": "—",
+"serv": "Señales de planta al historiador",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "900-NET-001",
+"a": "PLC-09-902",
+"medio": "Control y datos",
+"via": "Fibra",
+"corr": "—",
+"serv": "Red industrial de la planta",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "FIT-801",
+"a": "IA-817-P",
+"medio": "Control y datos",
+"via": "Señal",
+"corr": "—",
+"serv": "Caudal de agua por ramal",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "IA-817-P",
+"a": "PLC-09-902",
+"medio": "Control y datos",
+"via": "Red",
+"corr": "—",
+"serv": "Instrumentación de agua y reactivos al PLC de servicios",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "TSF-718-P",
+"a": "GEO-724-P",
+"medio": "Medición",
+"via": "Instrumentación de campo",
+"corr": "—",
+"serv": "Piezómetros, inclinómetros y monitoreo ambiental del depósito",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "GEO-724-P",
+"a": "PLC-09-902",
+"medio": "Control y datos",
+"via": "Red",
+"corr": "—",
+"serv": "Datos geotécnicos y ambientales",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "HOOD-607",
+"a": "GAS-609-P",
+"medio": "Medición",
+"via": "Instrumento en línea",
+"corr": "—",
+"serv": "Emisiones y exposición en la sala de oro",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "GAS-609-P",
+"a": "PLC-101",
+"medio": "Control y datos",
+"via": "Red",
+"corr": "—",
+"serv": "E/S remotas al PLC local",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "SEC-101",
+"a": "PLC-101",
+"medio": "Control y datos",
+"via": "Red",
+"corr": "—",
+"serv": "E/S remotas al PLC local",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "LAB-608",
+"a": "PLC-101",
+"medio": "Control y datos",
+"via": "Red",
+"corr": "—",
+"serv": "E/S remotas al PLC local",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "RIO-401",
+"a": "PLC-101",
+"medio": "Control y datos",
+"via": "Red",
+"corr": "—",
+"serv": "E/S remotas al PLC local",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "FN-06-601",
+"a": "BIN-606",
+"medio": "Residuos",
+"via": "Manual",
+"corr": "—",
+"serv": "Escoria y residuos segregados",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "EV-06-602",
+"a": "BIN-606",
+"medio": "Residuos",
+"via": "Manual",
+"corr": "—",
+"serv": "Polvo y residuos de la captación",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "MIX-603",
+"a": "CRU-604",
+"medio": "Metal / doré",
+"via": "Manual",
+"corr": "—",
+"serv": "Carga del crisol",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CRU-604",
+"a": "FN-06-601",
+"medio": "Metal / doré",
+"via": "Manual",
+"corr": "—",
+"serv": "Crisol en el horno de fusión",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "EW-05-506",
+"a": "CAB-EW-101",
+"medio": "Gases y venteos",
+"via": "Campana",
+"corr": "—",
+"serv": "Captación sobre la celda de electroobtención",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CAB-EW-101",
+"a": "X:Atmósfera",
+"medio": "Gases y venteos",
+"via": "Ducto + chimenea",
+"corr": "—",
+"serv": "Por el ventilador FAN-EW-101 a la chimenea sobre el techo",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "CL-05-502",
+"a": "FC-E05-004",
+"medio": "Medición",
+"via": "Instrumento en línea",
+"corr": "—",
+"serv": "Pares térmico e hidráulico de elución",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "KL-05-508",
+"a": "U:PC-E09-07-U01",
+"medio": "Medición",
+"via": "Instrumento en línea",
+"corr": "—",
+"serv": "Finos, actividad y emisiones de regeneración",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "PRE-04",
+"a": "U:PC-E04-02-U02",
+"medio": "Medición",
+"via": "Instrumento en línea",
+"corr": "—",
+"serv": "Instrumentación y protecciones de PRELIX (OD, pH, nivel)",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-09-U23",
+"a": "MR-901",
+"medio": "Carbón",
+"via": "Izaje (sacas de 1 t)",
+"corr": "—",
+"serv": "Almacén → monorriel → tolva de carbón nuevo",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "MR-901",
+"a": "HOP-101",
+"medio": "Carbón",
+"via": "Izaje (sacas de 1 t)",
+"corr": "—",
+"serv": "Sacas de carbón nuevo a la tolva",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "U:PC-E11-09-U06",
+"a": "U:PC-E06-04-U03",
+"medio": "Reactivo",
+"via": "Tubería",
+"corr": "—",
+"serv": "NaOH 50 % a la dosificadora de neutralización",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "Gemelo CIL"
+},
+{
+"de": "U:PC-E06-04-U03",
+"a": "U:PC-E06-04-U05",
+"medio": "Reactivo",
+"via": "Tubería",
+"corr": "—",
+"serv": "NaOH a la neutralización del ácido agotado (pH 7–9)",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "Gemelo CIL"
+},
+{
+"de": "U:PC-E06-04-U02",
+"a": "U:PC-E06-04-U09",
+"medio": "Ácido",
+"via": "Tubería",
+"corr": "1\"-HC-441-P1",
+"serv": "HCl 32 % de la dosificadora al tanque 400-TK-002 (tubo sumergido)",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "Gemelo CIL"
+},
+{
+"de": "U:PC-E06-05-U01",
+"a": "U:PC-E06-05-U02",
+"medio": "Drenajes y derrames",
+"via": "Canaleta",
+"corr": "—",
+"serv": "Pisos antiácidos y canaletas del lavado ácido al sumidero SU-402",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "Gemelo CIL"
+},
+{
+"de": "800-DB-003",
+"a": "PRE-01",
+"medio": "Reactivo",
+"via": "Tubería (cruce)",
+"corr": "NaCN/cal",
+"serv": "Reserva de 800-DB-001",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "800-DB-003",
+"a": "DOS-401",
+"medio": "Reactivo",
+"via": "Tubería (cruce)",
+"corr": "NaCN/cal",
+"serv": "Reserva de 800-DB-002",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "800-DB-008",
+"a": "FL-714-P",
+"medio": "Reactivo",
+"via": "Tubería",
+"corr": "—",
+"serv": "Reserva de 800-DB-007 (floculante)",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "X:Pozos de agua",
+"a": "900-SW-001",
+"medio": "Agua cruda",
+"via": "Tubería",
+"corr": "—",
+"serv": "Pozos → troncal de agua cruda",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "X:Pozos de agua",
+"a": "900-FW-001",
+"medio": "Agua cruda",
+"via": "Tubería",
+"corr": "—",
+"serv": "Troncal de agua cruda a la reserva contra incendio",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "900-SW-001",
+"a": "900-PW-001",
+"medio": "Agua de servicio",
+"via": "Tubería (succión)",
+"corr": "—",
+"serv": "Colector de succión",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "900-SW-001",
+"a": "900-PW-002",
+"medio": "Agua de servicio",
+"via": "Tubería (succión)",
+"corr": "—",
+"serv": "Colector de succión",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "900-SW-001",
+"a": "900-PW-003",
+"medio": "Agua de servicio",
+"via": "Tubería (succión)",
+"corr": "—",
+"serv": "Colector de succión",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "900-SW-001",
+"a": "900-PW-004",
+"medio": "Agua de servicio",
+"via": "Tubería (succión)",
+"corr": "—",
+"serv": "Colector de succión",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "900-PW-001",
+"a": "X:Red de agua de servicio (racks y estaciones de manguera)",
+"medio": "Agua de servicio",
+"via": "Tubería",
+"corr": "—",
+"serv": "Agua de servicio a planta (DN80)",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "900-PW-002",
+"a": "X:Red de agua de servicio (racks y estaciones de manguera)",
+"medio": "Agua de servicio",
+"via": "Tubería",
+"corr": "—",
+"serv": "Agua de servicio a planta (DN80)",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "900-PW-003",
+"a": "LAB-09-905",
+"medio": "Agua potable",
+"via": "Tubería",
+"corr": "—",
+"serv": "Agua potable a Z09C (laboratorio y oficinas)",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+},
+{
+"de": "900-PW-004",
+"a": "LAB-09-905",
+"medio": "Agua potable",
+"via": "Tubería",
+"corr": "—",
+"serv": "Agua potable a Z09C (laboratorio y oficinas)",
+"rep": "Del modelo de los equipos (sin tramo propio en el gemelo)",
+"fuente": "PBO-500 B-1"
+}
+]

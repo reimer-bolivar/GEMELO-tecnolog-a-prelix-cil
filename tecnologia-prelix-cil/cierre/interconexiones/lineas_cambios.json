@@ -1,0 +1,231 @@
+{
+ "cambios": [
+  [
+   "300-SL-001-150-A1",
+   "Corregido: PC-E03-02-U01 → PC-E03-02-U03."
+  ],
+  [
+   "300-AL-001-125-C1",
+   "Precisado: 300-AL-003 → PC-E05-05-U04."
+  ],
+  [
+   "300-AL-002-125-C1",
+   "Corregido: PC-E11-11-U07 → PC-E11-11-U08. Precisado: 300-AL-003 → PC-E05-05-U04."
+  ],
+  [
+   "300-AL-003-150-C1",
+   "Precisado: — → PC-E05-05-U04."
+  ],
+  [
+   "300-LM-002-040-A1",
+   "Precisado: — → PC-E11-09-U02."
+  ],
+  [
+   "300-PW-004-025-A1",
+   "Precisado: 300-PW-001 → PC-E11-07-U16."
+  ],
+  [
+   "300-SL-006-150-A1",
+   "Corregido: PC-E05-01-U05 → PC-E05-01-U08."
+  ],
+  [
+   "300-PW-002-025-A1",
+   "Precisado: 300-PW-001 → PC-E11-07-U16."
+  ],
+  [
+   "300-PW-003-025-A1",
+   "Precisado: 300-PW-001 → PC-E11-07-U16."
+  ],
+  [
+   "300-GW-002-025-A1",
+   "Precisado: 300-PW-001 → PC-E11-07-U16. Precisado: — → PC-E06-03-U01."
+  ],
+  [
+   "300-SL-009-050-A1",
+   "Corregido: PC-E03-03-U02 → PC-E05-04-U03. Corregido: PC-E05-01-U05 → PC-E05-01-U01."
+  ],
+  [
+   "500-CS-007-050-H1",
+   "Corregido: PC-E09-06-U01 → PC-E09-04-U02. Corregido: PC-E05-01-U05 → PC-E05-01-U08."
+  ],
+  [
+   "4\"-CS-405-R1",
+   "Corregido: PC-E06-02-U01 → PC-E06-03-U01."
+  ],
+  [
+   "3\"-CS-409-R1",
+   "Corregido: PC-E06-02-U01 → PC-E06-03-U01."
+  ],
+  [
+   "3\"-WD-445-P1",
+   "Corregido: PC-E05-05-U04 → PC-E06-04-U08."
+  ],
+  [
+   "2\"-HA-444-P1",
+   "Corregido: PC-E05-05-U04 → PC-E06-04-U08."
+  ],
+  [
+   "1\"-HC-441-P1",
+   "Precisado: PC-E12-06 / PC-E11-09 → PC-E11-09-U23. Corregido: PC-E06-04-U09 → PC-E06-04-U02."
+  ],
+  [
+   "3\"-WC-443-C1",
+   "Corregido: PC-E06-04-U09 → PC-E06-04-U08."
+  ],
+  [
+   "4\"-VG-450-P1",
+   "Corregido: PC-E06-04-U09 → PC-E06-04-U08."
+  ],
+  [
+   "400-EL-001-050-S1",
+   "Corregido: PC-E07-03-U02 → PC-E07-01-U01."
+  ],
+  [
+   "400-EL-002-050-S1",
+   "Corregido: PC-E07-03-U02 → PC-E07-01-U01."
+  ],
+  [
+   "400-EL-009-050-S1",
+   "Precisado: — → PC-E08-01-U01. Corregido: PC-E07-03-U02 → PC-E07-01-U01."
+  ],
+  [
+   "400-GV-001-050-S1",
+   "Precisado: — → Atmósfera."
+  ],
+  [
+   "400-GV-002-050-S1",
+   "Precisado: — → Atmósfera."
+  ],
+  [
+   "400-GV-003-300-P2",
+   "Corregido: PC-E06-04-U08 → PC-E12-02-U05."
+  ],
+  [
+   "400-GV-004-200-P2",
+   "Precisado: PC-E12-06 / PC-E11-09 → PC-E12-06-U05. Precisado: 400-GV-003 → PC-E12-02-U06."
+  ],
+  [
+   "400-FW-002-025-H1",
+   "Precisado: 400-FW-001 → PC-E11-07-U15."
+  ],
+  [
+   "2\"-WC-404-C1",
+   "Corregido: PC-E06-02-U01 → PC-E06-03-U01."
+  ],
+  [
+   "400-FW-003-040-H1",
+   "Precisado: 400-FW-001 → PC-E11-07-U15. Corregido: PC-E06-02-U01 → PC-E06-03-U01."
+  ],
+  [
+   "400-FW-004-025-H1",
+   "Precisado: 400-FW-001 → PC-E11-07-U15. Precisado: PC-E12-06 / PC-E11-09 → PC-E08-06-U01."
+  ],
+  [
+   "400-SL-001-040-P1",
+   "Precisado: PC-E12-06 / PC-E11-09 → PC-E08-06-U01. Precisado: PC-E12-06 / PC-E11-09 → PC-E08-05-U01."
+  ],
+  [
+   "400-SL-002-040-P1",
+   "Precisado: PC-E12-06 / PC-E11-09 → PC-E08-05-U01. Precisado: PC-E12-06 / PC-E11-09 → PC-E12-06-U04."
+  ],
+  [
+   "400-SL-003-040-P1",
+   "Precisado: PC-E12-06 / PC-E11-09 → PC-E12-06-U04. Precisado: PC-E12-06 / PC-E11-09 → PC-E12-06-U05."
+  ],
+  [
+   "400-SL-004-040-P1",
+   "Precisado: PC-E12-06 / PC-E11-09 → PC-E12-06-U05. Precisado: PC-E12-06 / PC-E11-09 → PC-E12-06-U09."
+  ],
+  [
+   "400-AC-003-025-P1",
+   "Precisado: PC-E12-06 / PC-E11-09 → PC-E12-06-U07. Precisado: PC-E12-06 / PC-E11-09 → PC-E12-06-U08."
+  ],
+  [
+   "400-AC-004-025-P1",
+   "Precisado: PC-E12-06 / PC-E11-09 → PC-E12-06-U07. Precisado: PC-E12-06 / PC-E11-09 → PC-E12-06-U08."
+  ],
+  [
+   "400-AC-005-025-P1",
+   "Precisado: PC-E12-06 / PC-E11-09 → PC-E12-06-U08. Precisado: PC-E12-06 / PC-E11-09 → PC-E12-06-U05."
+  ],
+  [
+   "400-AC-006-025-P1",
+   "Precisado: PC-E12-06 / PC-E11-09 → PC-E12-06-U08. Precisado: PC-E12-06 / PC-E11-09 → PC-E12-06-U05."
+  ],
+  [
+   "400-VC-001-050-P1",
+   "Precisado: PC-E12-06 / PC-E11-09 → PC-E12-06-U05."
+  ],
+  [
+   "500-GV-001-300-S1",
+   "Precisado: — → Atmósfera."
+  ],
+  [
+   "500-PW-001-025-H1",
+   "Precisado: 300-PW-001 → PC-E11-07-U16."
+  ],
+  [
+   "500-PW-003-025-H1",
+   "Precisado: 300-PW-001 → PC-E11-07-U16."
+  ],
+  [
+   "500-PW-002-025-H1",
+   "Precisado: 300-PW-001 → PC-E11-07-U16."
+  ],
+  [
+   "500-CS-013-050-H1",
+   "Corregido: PC-E06-04-U08 → PC-E09-03-U02."
+  ],
+  [
+   "500-CS-014-050-R1",
+   "Precisado: — → PC-E09-06-U01."
+  ],
+  [
+   "1\"-CN-704-D1",
+   "Precisado: 300-CN-001 → PC-E11-09-U08."
+  ],
+  [
+   "1/2\"-CN-705-D1",
+   "Precisado: 1\"-CN-704-D1 → PC-E11-09-U08."
+  ],
+  [
+   "2\"-FW-701-A1",
+   "Corregido: PC-E11-06-U11 → PC-E11-09-U07."
+  ],
+  [
+   "1-1/2\"-FW-702-A1",
+   "Precisado: 2\"-FW-701-A1 → PC-E11-07-U15."
+  ],
+  [
+   "1\"-FW-710-A1",
+   "Precisado: 2\"-FW-701-A1 → PC-E11-07-U15."
+  ],
+  [
+   "1-1/4\"-FW-712-A1",
+   "Precisado: 2\"-FW-701-A1 → PC-E11-07-U15."
+  ],
+  [
+   "1-1/4\"-FW-713-A1",
+   "Precisado: 2\"-FW-701-A1 → PC-E11-07-U15."
+  ],
+  [
+   "600-SL-003-200-H1",
+   "Corregido: PC-E05-05-U04 → PC-E10-06-U10. Corregido: PC-E11-07-U16 → PC-E10-03-U05."
+  ],
+  [
+   "600-AL-001-100-C1",
+   "Corregido: PC-E10-06-U09 → PC-E10-06-U05."
+  ]
+ ],
+ "retiradas": [
+  "300-SL-002-150-A1",
+  "300-SL-003-100-B1",
+  "300-SL-004-080-B1",
+  "300-OF-001-150-A1",
+  "300-FL-001-025-E1",
+  "300-GW-001-025-A1",
+  "300-SL-011-050-A1",
+  "300-SL-010-150-A1",
+  "1\"-FW-711-A1"
+ ]
+}

@@ -1,0 +1,1142 @@
+[
+{
+"tag": "300-SL-001-150-A1",
+"f": "pulp",
+"dn": 150,
+"srv": "Rebose de hidrociclones (S11) a criba de astillas",
+"fr": "Baterías de ciclones 209/213 (área 200)",
+"to": "216-1 · cajón de alimentación",
+"a": "209",
+"b": "216-1"
+},
+{
+"tag": "300-SL-002-150-A1",
+"f": "pulp",
+"dn": 150,
+"srv": "Bajo tamaño de 216-1 a feedwell del espesador",
+"fr": "216-1 · tolva de bajo tamaño",
+"to": "217 · feedwell",
+"a": "216-1",
+"b": "217"
+},
+{
+"tag": "300-SL-003-100-B1",
+"f": "pulp",
+"dn": 100,
+"srv": "Descarga del espesador a succión de bombas 220",
+"fr": "217 · cono de descarga",
+"to": "220A/B · succión",
+"a": "217",
+"b": "220"
+},
+{
+"tag": "300-SL-004-080-B1",
+"f": "pulp",
+"dn": 80,
+"srv": "Descarga de bombas 220 al tanque CIL 1 (S12/S13)",
+"fr": "220A/B · descarga",
+"to": "221-1 · cajón de alimentación",
+"a": "220",
+"b": "221-1"
+},
+{
+"tag": "300-OF-001-150-A1",
+"f": "water",
+"dn": 150,
+"srv": "Rebose del espesador al tanque de agua de proceso",
+"fr": "217 · canaleta de rebose",
+"to": "TK-AP · agua de proceso (área 800)",
+"a": "217",
+"b": "TK-PW"
+},
+{
+"tag": "300-FL-001-025-E1",
+"f": "reag",
+"dn": 25,
+"srv": "Floculante diluido de bombas 219 al feedwell",
+"fr": "219A/B · descarga (área 700)",
+"to": "217 · feedwell",
+"a": "219",
+"b": "217"
+},
+{
+"tag": "300-CN-001-025-D1",
+"f": "reag",
+"dn": 25,
+"srv": "Solución de NaCN 20 % a tanques CIL 1 y 2",
+"fr": "226A/B · descarga (área 700)",
+"to": "221-1 y 221-2 · puntos de dosificación",
+"a": "226",
+"b": "221-1"
+},
+{
+"tag": "300-AL-001-125-C1",
+"f": "air",
+"dn": 125,
+"srv": "Descarga del soplador 222A al colector",
+"fr": "222A · silenciador de descarga",
+"to": "300-AL-003",
+"a": "222",
+"b": null
+},
+{
+"tag": "300-AL-002-125-C1",
+"f": "air",
+"dn": 125,
+"srv": "Descarga del soplador 222B (respaldo) al colector",
+"fr": "222B · silenciador de descarga",
+"to": "300-AL-003",
+"a": "222",
+"b": null
+},
+{
+"tag": "300-AL-003-150-C1",
+"f": "air",
+"dn": 150,
+"srv": "Colector de aire de lixiviación a los 5 tanques y airlifts",
+"fr": "222A/B",
+"to": "Bajadas 300-AL-011…025",
+"a": "222",
+"b": null
+},
+{
+"tag": "300-LM-001-025-A1",
+"f": "lime",
+"dn": 25,
+"srv": "Lechada de cal de LS-301 al tanque CIL 1",
+"fr": "LS-301 · bombas dosificadoras",
+"to": "221-1",
+"a": "LS-301",
+"b": "221-1"
+},
+{
+"tag": "300-LM-002-040-A1",
+"f": "lime",
+"dn": 40,
+"srv": "Succión de las bombas peristálticas desde el tanque LS-301",
+"fr": "LS-301 · boquilla inferior",
+"to": "Bombas de lechada A/B · succión",
+"a": "LS-301",
+"b": null
+},
+{
+"tag": "300-PW-004-025-A1",
+"f": "water",
+"dn": 25,
+"srv": "Agua de preparación de la lechada de cal LS-301",
+"fr": "300-PW-001 (E 187,9)",
+"to": "LS-301 · tapa",
+"a": null,
+"b": "LS-301"
+},
+{
+"tag": "300-SL-005-100-A1",
+"f": "pulp",
+"dn": 100,
+"srv": "Bajo tamaño de 216-3 de vuelta al tanque 1",
+"fr": "216-3 · bandeja de bajo tamaño",
+"to": "221-1",
+"a": "216-3",
+"b": "221-1"
+},
+{
+"tag": "300-CS-015-100-B1",
+"f": "carbon",
+"dn": 100,
+"srv": "Succión inundada de la bomba P-216 desde la tolva de carbón de 216-3",
+"fr": "216-3 · fondo de la tolva",
+"to": "P-216 · succión axial",
+"a": "216-3",
+"b": "P-216"
+},
+{
+"tag": "300-CS-006-080-B1",
+"f": "carbon",
+"dn": 80,
+"srv": "Carbón cargado de 216-3 a recepción del XH-1000 (bombeado · DTI-001 Rev. B)",
+"fr": "300-P-216 · bomba de carbón bajo 216-3 (impulsor retraído)",
+"to": "400-DS-401 · criba deshidratadora sobre TK-001 (área 400)",
+"a": "P-216",
+"b": "TK-001"
+},
+{
+"tag": "300-SL-006-150-A1",
+"f": "pulp",
+"dn": 150,
+"srv": "Salida del tanque 5 a criba de seguridad 216-2",
+"fr": "221-5 · malla SY500 / caja de salida",
+"to": "216-2",
+"a": "221-5",
+"b": "216-2"
+},
+{
+"tag": "300-SL-007-150-A1",
+"f": "pulp",
+"dn": 150,
+"srv": "Bajo tamaño de 216-2 al tanque de colas 401",
+"fr": "216-2 · tolva",
+"to": "401 (área 600)",
+"a": "216-2",
+"b": "401"
+},
+{
+"tag": "300-PW-001-050-A1",
+"f": "water",
+"dn": 50,
+"srv": "Agua de proceso a rociadores de 216-1",
+"fr": "504A/B · red de agua de proceso (área 800)",
+"to": "216-1 · barra de rociado",
+"a": "504",
+"b": "216-1"
+},
+{
+"tag": "300-PW-002-025-A1",
+"f": "water",
+"dn": 25,
+"srv": "Agua de proceso a rociadores de 216-3",
+"fr": "300-PW-001",
+"to": "216-3 · barra de rociado",
+"a": null,
+"b": "216-3"
+},
+{
+"tag": "300-PW-003-025-A1",
+"f": "water",
+"dn": 25,
+"srv": "Agua de proceso a rociadores de 216-2 y manguera del dique",
+"fr": "300-PW-001",
+"to": "216-2 · barra de rociado",
+"a": null,
+"b": "216-2"
+},
+{
+"tag": "300-GW-001-025-A1",
+"f": "water",
+"dn": 25,
+"srv": "Agua de sello a bombas 220A/B",
+"fr": "300-PW-001",
+"to": "220A/B · prensaestopas",
+"a": null,
+"b": "220"
+},
+{
+"tag": "300-GW-002-025-A1",
+"f": "water",
+"dn": 25,
+"srv": "Agua de sello a bomba de carbón de 216-3",
+"fr": "300-PW-001",
+"to": "Bomba de carbón · prensaestopas",
+"a": null,
+"b": null
+},
+{
+"tag": "300-SL-009-050-A1",
+"f": "pulp",
+"dn": 50,
+"srv": "Retorno del sumidero del dique al tanque 5",
+"fr": "227 · bomba sumergible del dique",
+"to": "221-5",
+"a": "211",
+"b": "221-5"
+},
+{
+"tag": "500-CS-007-050-H1",
+"f": "carbon",
+"dn": 50,
+"srv": "Carbón regenerado de RC-501 al tanque CIL 5",
+"fr": "RC-501 · bomba de retorno (área 500)",
+"to": "221-5",
+"a": "RC-501",
+"b": "221-5"
+},
+{
+"tag": "300-CS-001-100-B1",
+"f": "carbon",
+"dn": 100,
+"srv": "Airlift KT-100: carbón cargado del tanque 1 a la criba 216-3",
+"fr": "221-1 · fondo",
+"to": "216-3 · cajón de alimentación",
+"a": "221-1",
+"b": "216-3"
+},
+{
+"tag": "300-SL-011-050-A1",
+"f": "pulp",
+"dn": 50,
+"srv": "Retorno del agua escurrida del contenedor de astillas al feedwell",
+"fr": "Sumidero de SK-301 · bomba sumergible",
+"to": "300-SL-002 (feedwell del espesador)",
+"a": "SK-301",
+"b": null
+},
+{
+"tag": "4\"-CS-405-R1",
+"f": "carbon",
+"dn": 100,
+"srv": "Carbón cargado de la descarga de TK-001 a la cámara de succión del eyector EJ-001 (R-038: DN100 como el DTI-001)",
+"fr": "TK-001 · cono de descarga",
+"to": "EJ-001 · succión",
+"a": "TK-001",
+"b": "TK-001"
+},
+{
+"tag": "3\"-CS-409-R1",
+"f": "carbon",
+"dn": 80,
+"srv": "Carbón en pulpa del eyector EJ-001 a la columna de lavado ácido C-002 (DTI-002: todo el carbón pasa primero por el lavado ácido · R-116)",
+"fr": "EJ-001 · difusor",
+"to": "C-002 · N1 carga superior",
+"a": "TK-001",
+"b": "C-002"
+},
+{
+"tag": "3\"-CS-447-R1",
+"f": "carbon",
+"dn": 80,
+"srv": "Carbón lavado y enjuagado de C-002 a la columna de elución C-001 por N1 (con agua de transferencia de WC-443 · R-116)",
+"fr": "C-002 · N7 fondo (XV-426)",
+"to": "C-001 · N1 de carga",
+"a": "C-002",
+"b": null
+},
+{
+"tag": "400-CS-002-080-R1",
+"f": "carbon",
+"dn": 80,
+"srv": "Descarga de carbón eluido de C-001 a TK-004",
+"fr": "C-001 · válvula de fondo",
+"to": "TK-004 · criba deshidratadora",
+"a": null,
+"b": "TK-004"
+},
+{
+"tag": "400-CS-003-080-H1",
+"f": "carbon",
+"dn": 80,
+"srv": "Carbón eluido de TK-004 a la criba del horno de regeneración",
+"fr": "TK-004 · cono de descarga",
+"to": "DS-501 (área 500)",
+"a": "TK-004",
+"b": "DS-501"
+},
+{
+"tag": "2\"-HA-440-P1",
+"f": "acid",
+"dn": 50,
+"srv": "HCl al 3 % (y agua de enjuague) de 400-P-002A/B a la columna C-002 en flujo ascendente",
+"fr": "400-P-002A/B · cabezal de descarga",
+"to": "C-002 · N5 cono (+1,85)",
+"a": "400-P-002",
+"b": "C-002"
+},
+{
+"tag": "3\"-WD-446-P1",
+"f": "acid",
+"dn": 80,
+"srv": "Drenaje del ácido agotado de C-002 por gravedad al tanque de neutralización 400-TK-003",
+"fr": "C-002 · N6 cono (+1,45)",
+"to": "400-TK-003 · N2 techo",
+"a": "C-002",
+"b": "400-TK-003"
+},
+{
+"tag": "3\"-WD-445-P1",
+"f": "acid",
+"dn": 80,
+"srv": "Salida de ácido y de enjuague por arriba de C-002 al tanque de neutralización 400-TK-003",
+"fr": "C-002 · N4 (+5,35, N)",
+"to": "400-TK-003 · N1 techo",
+"a": "PA-301",
+"b": "400-TK-003"
+},
+{
+"tag": "2\"-HA-444-P1",
+"f": "acid",
+"dn": 50,
+"srv": "Retorno de HCl 3 % por arriba de C-002 al tanque 400-TK-002 (circulación)",
+"fr": "C-002 · N3 (+5,35, O)",
+"to": "400-TK-002 · N1 techo",
+"a": "PA-301",
+"b": "TK-002"
+},
+{
+"tag": "1\"-HC-441-P1",
+"f": "acid",
+"dn": 25,
+"srv": "HCl 32 % del área 700 a la dosificadora 400-P-003 y de ella al tanque 400-TK-002 (tubo sumergido)",
+"fr": "Área 700 · almacenamiento de HCl 32 % (AU500-700-PRO-DTI-003) por el rack N 34,3",
+"to": "400-TK-002 · N2 techo",
+"a": null,
+"b": "TK-002"
+},
+{
+"tag": "3\"-WC-443-C1",
+"f": "water",
+"dn": 80,
+"srv": "Agua clarificada de enjuague (a C-002 por HA-440), de transferencia (a CS-447) y de dilución (a TK-002)",
+"fr": "2\"-WC-404-C1 · derivación (descarga de 400-P-001A/B)",
+"to": "C-002 (por HA-440) · CS-447 · TK-002 N3 · C-001 N11 (R-054)",
+"a": "P-001",
+"b": "TK-002"
+},
+{
+"tag": "2\"-WN-448-H1",
+"f": "water",
+"dn": 50,
+"srv": "Agua neutralizada (pH 7–9) de 400-TK-003 al tanque de colas 401",
+"fr": "400-P-005 · descarga",
+"to": "401 · entrada por arriba (O)",
+"a": "400-P-005",
+"b": "401"
+},
+{
+"tag": "1-1/2\"-WD-451-P1",
+"f": "acid",
+"dn": 40,
+"srv": "Derrames y lavado de piso de las salas de cátodos y tratamiento químico, del sumidero SU-402 al tanque de neutralización 400-TK-003",
+"fr": "SU-402 · bomba vertical",
+"to": "400-TK-003 · N3 techo (4\")",
+"a": "SU-402",
+"b": "400-TK-003"
+},
+{
+"tag": "4\"-VG-450-P1",
+"f": "gas",
+"dn": 100,
+"srv": "Vapores de HCl de C-002 y de 400-TK-002 al lavador SCR-401",
+"fr": "C-002 · N2 tapa · 400-TK-002 · N4",
+"to": "SCR-401 · entrada lateral (+4,2)",
+"a": "TK-002",
+"b": "SCR-401"
+},
+{
+"tag": "400-EL-001-050-S1",
+"f": "sol",
+"dn": 50,
+"srv": "Succión de las bombas P-401A/B desde 400-TK-005",
+"fr": "400-TK-005 · boquilla de fondo",
+"to": "P-401A/B · succión",
+"a": "400-TK-005",
+"b": "HE-001"
+},
+{
+"tag": "400-EL-002-050-S1",
+"f": "sol",
+"dn": 50,
+"srv": "Descarga de P-401A/B al filtro de bolsa F-001",
+"fr": "P-401A/B · descarga",
+"to": "F-001 · entrada",
+"a": "HE-001",
+"b": "F-001"
+},
+{
+"tag": "400-EL-003-050-S1",
+"f": "sol",
+"dn": 50,
+"srv": "Salida de F-001 al lado frío del intercambiador HE-001",
+"fr": "F-001 · salida",
+"to": "HE-001 · entrada fría",
+"a": "F-001",
+"b": "HE-001"
+},
+{
+"tag": "400-EL-004-050-S2",
+"f": "sol",
+"dn": 50,
+"srv": "Eluyente precalentado de HE-001 al colector de los calentadores E-001",
+"fr": "HE-001 · salida fría",
+"to": "E-001 · colector de entrada",
+"a": "HE-001",
+"b": "E-001"
+},
+{
+"tag": "400-EL-005-050-S2",
+"f": "sol",
+"dn": 50,
+"srv": "Eluyente a 145 °C de E-001 al fondo de la columna C-001",
+"fr": "E-001 · colector de salida",
+"to": "C-001 · N3 (270°, +1,70) · distribuidor",
+"a": "E-001",
+"b": null
+},
+{
+"tag": "400-EL-006-050-S2",
+"f": "sol",
+"dn": 50,
+"srv": "Solución rica de C-001 al lado caliente de HE-001",
+"fr": "C-001 · salida superior",
+"to": "HE-001 · entrada caliente",
+"a": null,
+"b": "HE-001"
+},
+{
+"tag": "400-EL-007-050-S1",
+"f": "sol",
+"dn": 50,
+"srv": "Solución rica enfriada de HE-001 a la celda EW-001",
+"fr": "HE-001 · salida caliente",
+"to": "EW-001 · C1 (fondo)",
+"a": "HE-001",
+"b": "EW-001"
+},
+{
+"tag": "400-EL-008-050-S1",
+"f": "sol",
+"dn": 50,
+"srv": "Solución pobre de EW-001 (C2) · PCV-447 baja la presión y XV-400 la devuelve a 400-TK-005 (lazo abierto) · alternativa por 400-EL-009 directo a P-401 (lazo cerrado del DET-001) · decisión X-25 con Xinhai (R-062)",
+"fr": "EW-001 · C2 (90°, +2,20)",
+"to": "400-TK-005 · retorno superior (XV-400) · o 400-EL-009",
+"a": "EW-001",
+"b": "400-TK-005"
+},
+{
+"tag": "400-EL-009-050-S1",
+"f": "sol",
+"dn": 50,
+"srv": "Retorno directo de la solución pobre a la succión de P-401A/B (lazo cerrado según DET-001 · C2 «a calentador»): XV-440 abierta y XV-400 cerrada; 400-TK-005 queda como tanque pulmón y de reposición (R-062, X-25)",
+"fr": "400-EL-008 · te aguas abajo de PCV-447",
+"to": "400-EL-001 · succión de P-401A/B",
+"a": null,
+"b": "HE-001"
+},
+{
+"tag": "1\"-CN-453-S1",
+"f": "reag",
+"dn": 25,
+"srv": "Solución de NaCN (≈ 25 %) del área 700 al tanque de eluyente 400-TK-005 (R-048: solo NaCN; el NaOH entra por 1\"-NA-452-S1)",
+"fr": "Área 700 · tanque 225 de NaCN preparado · bomba dosificadora",
+"to": "400-TK-005 · N4 (tubo sumergido)",
+"a": "225",
+"b": "400-TK-005"
+},
+{
+"tag": "1\"-NA-452-S1",
+"f": "reag",
+"dn": 25,
+"srv": "NaOH 50 % del IBC de la estación NA-401 al tanque de eluyente 400-TK-005 (R-048)",
+"fr": "NA-401 · IBC de NaOH 50 % · bomba 400-P-006",
+"to": "400-TK-005 · N9 (tubo sumergido)",
+"a": "NA-401",
+"b": "400-TK-005"
+},
+{
+"tag": "400-GV-001-050-S1",
+"f": "gas",
+"dn": 50,
+"srv": "Venteo de hidrógeno de la celda EW-001 sobre la cubierta",
+"fr": "EW-001 · domo",
+"to": "Atmósfera (+11 m) con arrestallamas",
+"a": "EW-001",
+"b": null
+},
+{
+"tag": "400-GV-002-050-S1",
+"f": "gas",
+"dn": 80,
+"srv": "Descarga de la válvula de alivio PSV-493 de C-001 (3\", al O y vertical sobre la cubierta, con drenaje en el punto bajo)",
+"fr": "C-001 · N5 · PSV-493",
+"to": "Atmósfera sobre la cubierta",
+"a": null,
+"b": null
+},
+{
+"tag": "400-GV-003-300-P2",
+"f": "gas",
+"dn": 300,
+"srv": "Humos de la campana de fundición al lavador SCR-401",
+"fr": "Campana de la mufla (ventilador GD30K2-12)",
+"to": "SCR-401 · entrada",
+"a": "C-002",
+"b": "SCR-401"
+},
+{
+"tag": "400-GV-004-200-P2",
+"f": "gas",
+"dn": 200,
+"srv": "Gases ácidos del reactor de titanio al conducto del lavador",
+"fr": "Reactor Ti · soplador 4-72",
+"to": "400-GV-003",
+"a": null,
+"b": null
+},
+{
+"tag": "400-FW-001-050-H1",
+"f": "fresh",
+"dn": 50,
+"srv": "Colector de agua fresca del edificio de elución",
+"fr": "TK-AF (área 800)",
+"to": "400-TK-005 · sala de oro · eyectores",
+"a": "TK-FW",
+"b": "400-TK-005"
+},
+{
+"tag": "400-FW-002-025-H1",
+"f": "fresh",
+"dn": 25,
+"srv": "Agua de reposición al tanque de eluyente 400-TK-005 (R-047: XV-448 + FQI-448)",
+"fr": "400-FW-001",
+"to": "400-TK-005 · boquilla superior",
+"a": null,
+"b": "400-TK-005"
+},
+{
+"tag": "3\"-WC-415-C1",
+"f": "water",
+"dn": 80,
+"srv": "Succión de 400-P-001A/B desde el tanque de agua de proceso TK-AP",
+"fr": "TK-AP · boquilla lateral este (+0,6)",
+"to": "400-P-001A/B · succión",
+"a": "TK-PW",
+"b": "P-001"
+},
+{
+"tag": "2\"-WC-404-C1",
+"f": "water",
+"dn": 50,
+"srv": "Agua motriz (agua clarificada) de 400-P-001A/B al eyector EJ-001",
+"fr": "400-P-001A/B · descarga",
+"to": "EJ-001 · entrada de agua motriz",
+"a": "P-001",
+"b": "TK-001"
+},
+{
+"tag": "1\"-AS-403-G1",
+"f": "air",
+"dn": 25,
+"srv": "Aire de fluidización al cono de TK-001 (abre XV-404 al transferir)",
+"fr": "CA-801 · pulmón de aire de servicio",
+"to": "TK-001 · anillo de fluidización del cono",
+"a": "CA-801",
+"b": "TK-001"
+},
+{
+"tag": "3\"-WD-402-H1",
+"f": "water",
+"dn": 80,
+"srv": "Drenaje del tanque de carbón cargado TK-001 al sumidero SU-401 (abre XV-403 al recibir)",
+"fr": "TK-001 · boquilla de drenaje bajo la malla (+1,75)",
+"to": "SU-401",
+"a": "TK-001",
+"b": "SU-401"
+},
+{
+"tag": "3\"-WD-414-H1",
+"f": "water",
+"dn": 80,
+"srv": "Agua de transporte de la criba deshidratadora 400-DS-401 al sumidero SU-401",
+"fr": "400-DS-401 · bandeja de bajo tamaño",
+"to": "SU-401",
+"a": null,
+"b": "SU-401"
+},
+{
+"tag": "2\"-WD-480-H1",
+"f": "water",
+"dn": 50,
+"srv": "Descarga de la bomba del sumidero SU-401 al tanque de agua de proceso TK-AP",
+"fr": "SU-401 · bomba sumergible",
+"to": "TK-AP · boquilla superior",
+"a": "SU-401",
+"b": "TK-PW"
+},
+{
+"tag": "400-FW-003-040-H1",
+"f": "fresh",
+"dn": 40,
+"srv": "Agua fresca de lavado de línea y respaldo al eyector EJ-001 (R-035: la motriz normal es 2\"-WC-404-C1)",
+"fr": "400-FW-001",
+"to": "EJ-001 / EJ-002",
+"a": null,
+"b": "TK-001"
+},
+{
+"tag": "400-FW-004-025-H1",
+"f": "fresh",
+"dn": 25,
+"srv": "Agua de lavado de cátodos (sala de oro)",
+"fr": "400-FW-001",
+"to": "Mesa de lavado de cátodos",
+"a": null,
+"b": null
+},
+{
+"tag": "400-SL-001-040-P1",
+"f": "sludge",
+"dn": 40,
+"srv": "Lodo de cátodos de la mesa de lavado al tanque filtrante",
+"fr": "Mesa de lavado de cátodos",
+"to": "Tanque filtrante PPR 1 000 L",
+"a": null,
+"b": null
+},
+{
+"tag": "400-SL-002-040-P1",
+"f": "sludge",
+"dn": 40,
+"srv": "Lodo filtrado a la bomba de titanio TYB6-15",
+"fr": "Tanque filtrante · fondo",
+"to": "Bomba Ti · succión",
+"a": null,
+"b": null
+},
+{
+"tag": "400-SL-003-040-P1",
+"f": "sludge",
+"dn": 40,
+"srv": "Lodo de la bomba de titanio al reactor de titanio",
+"fr": "Bomba Ti · descarga",
+"to": "Reactor Ti 1 000 L · carga superior",
+"a": null,
+"b": null
+},
+{
+"tag": "400-SL-004-040-P1",
+"f": "sludge",
+"dn": 40,
+"srv": "Descarga del reactor al tanque PPR 500 L",
+"fr": "Reactor Ti · fondo",
+"to": "Tanque PPR 500 L",
+"a": null,
+"b": null
+},
+{
+"tag": "400-AC-003-025-P1",
+"f": "acid",
+"dn": 25,
+"srv": "HNO₃ del tanque de 10 t al tanque elevado PPR 2 000 L (norte)",
+"fr": "Tanque HNO₃ · bomba 40FM-16 A",
+"to": "Tanque elevado PPR N.° 1",
+"a": null,
+"b": null
+},
+{
+"tag": "400-AC-004-025-P1",
+"f": "acid",
+"dn": 25,
+"srv": "H₂SO₄ del tanque de 10 t al tanque elevado PPR 2 000 L (sur)",
+"fr": "Tanque H₂SO₄ · bomba 40FM-16 B",
+"to": "Tanque elevado PPR N.° 2",
+"a": null,
+"b": null
+},
+{
+"tag": "400-AC-005-025-P1",
+"f": "acid",
+"dn": 25,
+"srv": "Alimentación por gravedad del tanque elevado N.° 1 al reactor",
+"fr": "Tanque elevado PPR N.° 1",
+"to": "Reactor Ti",
+"a": null,
+"b": null
+},
+{
+"tag": "400-AC-006-025-P1",
+"f": "acid",
+"dn": 25,
+"srv": "Alimentación por gravedad del tanque elevado N.° 2 al reactor",
+"fr": "Tanque elevado PPR N.° 2",
+"to": "Reactor Ti",
+"a": null,
+"b": null
+},
+{
+"tag": "400-VC-001-050-P1",
+"f": "gas",
+"dn": 50,
+"srv": "Vacío: grupo φ150 → tanque pulmón 316L → reactor (filtración al vacío)",
+"fr": "Grupo de vacío φ150",
+"to": "Reactor Ti · tanque pulmón de gas",
+"a": null,
+"b": null
+},
+{
+"tag": "500-GV-001-300-S1",
+"f": "gas",
+"dn": 300,
+"srv": "Chimenea de gases y vapor del horno (extremo de alimentación)",
+"fr": "K-501 · campana de alimentación",
+"to": "Atmósfera (+11,2 m)",
+"a": "K-501",
+"b": null
+},
+{
+"tag": "500-ST-001-025-S2",
+"f": "steam",
+"dn": 25,
+"srv": "Vapor de activación de SG-501 al extremo de descarga del horno",
+"fr": "SG-501",
+"to": "K-501 · campana de descarga",
+"a": "SG-501",
+"b": "K-501"
+},
+{
+"tag": "500-WD-001-050-H1",
+"f": "water",
+"dn": 50,
+"srv": "Agua de deshidratación de DS-501 al sumidero",
+"fr": "DS-501 · bandeja de bajo tamaño",
+"to": "SU-501",
+"a": "DS-501",
+"b": "SU-501"
+},
+{
+"tag": "500-WD-002-050-H1",
+"f": "water",
+"dn": 50,
+"srv": "Retorno del sumidero SU-501 al tanque de agua de proceso",
+"fr": "SU-501 · bomba sumergible",
+"to": "TK-AP (área 800)",
+"a": "SU-501",
+"b": "TK-PW"
+},
+{
+"tag": "500-WD-003-050-H1",
+"f": "water",
+"dn": 50,
+"srv": "Rebose del tanque de temple al sumidero",
+"fr": "QT-501 · rebose",
+"to": "SU-501",
+"a": "QT-501",
+"b": "SU-501"
+},
+{
+"tag": "500-PW-001-025-H1",
+"f": "water",
+"dn": 25,
+"srv": "Agua de reposición del tanque de temple",
+"fr": "300-PW-001 (rack N 34,7)",
+"to": "QT-501",
+"a": null,
+"b": "QT-501"
+},
+{
+"tag": "500-CS-008-050-R1",
+"f": "carbon",
+"dn": 50,
+"srv": "Carbón nuevo atricionado de AT-901 a la criba de finos FS-501",
+"fr": "P-902 · descarga",
+"to": "FS-501 · alimentación",
+"a": null,
+"b": "FS-501"
+},
+{
+"tag": "500-PW-003-025-H1",
+"f": "water",
+"dn": 25,
+"srv": "Agua de atrición al tanque AT-901",
+"fr": "300-PW-001 (rack N 34,7)",
+"to": "AT-901 · tapa",
+"a": null,
+"b": "AT-901"
+},
+{
+"tag": "500-PW-002-025-H1",
+"f": "water",
+"dn": 25,
+"srv": "Agua de rociado de la criba de finos FS-501",
+"fr": "300-PW-001 (rack N 34,7)",
+"to": "FS-501 · barra de rociado",
+"a": null,
+"b": "FS-501"
+},
+{
+"tag": "500-CS-011-050-R1",
+"f": "carbon",
+"dn": 50,
+"srv": "Carbón templado de QT-501 a la criba de finos (eyector EJ-501)",
+"fr": "QT-501 · fondo",
+"to": "FS-501 · alimentación (extremo alto)",
+"a": "QT-501",
+"b": "FS-501"
+},
+{
+"tag": "500-CS-012-080-H1",
+"f": "carbon",
+"dn": 80,
+"srv": "Carbón regenerado (sobretamaño) de FS-501 a RC-501",
+"fr": "FS-501 · descarga",
+"to": "RC-501 · tapa",
+"a": "FS-501",
+"b": "RC-501"
+},
+{
+"tag": "500-CS-013-050-H1",
+"f": "carbon",
+"dn": 50,
+"srv": "Finos de carbón (bajo tamaño) de FS-501 al saco de finos",
+"fr": "FS-501 · bandeja inferior",
+"to": "Contenedor de finos",
+"a": "FS-501",
+"b": "C-002"
+},
+{
+"tag": "500-CS-014-050-R1",
+"f": "carbon",
+"dn": 50,
+"srv": "Succión de la bomba de retorno desde RC-501",
+"fr": "RC-501 · fondo",
+"to": "Bomba de retorno · succión",
+"a": "RC-501",
+"b": null
+},
+{
+"tag": "200-SL-213A-100-A1",
+"f": "pulp",
+"dn": 100,
+"srv": "Rebose del ciclón 213-1 al cajón colector",
+"fr": "213-1 · vortex finder",
+"to": "OB-213",
+"a": "213",
+"b": "OB-213"
+},
+{
+"tag": "200-SL-213B-100-A1",
+"f": "pulp",
+"dn": 100,
+"srv": "Rebose del ciclón 213-2 al cajón colector",
+"fr": "213-2 · vortex finder",
+"to": "OB-213",
+"a": "213",
+"b": "OB-213"
+},
+{
+"tag": "300-SL-010-150-A1",
+"f": "pulp",
+"dn": 150,
+"srv": "Bypass de la criba 216-1 directo al feedwell (normalmente cerrado)",
+"fr": "216-1 · cajón de alimentación",
+"to": "300-SL-002",
+"a": "216-1",
+"b": null
+},
+{
+"tag": "1\"-CN-703-D1",
+"f": "reag",
+"dn": 25,
+"srv": "Succión de las bombas 226A/B desde el tanque de NaCN 225",
+"fr": "225 · boquilla inferior",
+"to": "226A/B · succión",
+"a": "225",
+"b": "226"
+},
+{
+"tag": "1\"-CN-704-D1",
+"f": "reag",
+"dn": 25,
+"srv": "Colector de descarga de 226A/B (alimenta 300-CN-001 y 400-CN-002)",
+"fr": "226A/B · descarga",
+"to": "300-CN-001 · 400-CN-002",
+"a": "226",
+"b": null
+},
+{
+"tag": "1/2\"-CN-705-D1",
+"f": "reag",
+"dn": 15,
+"srv": "Recirculación de caudal mínimo al tanque 225",
+"fr": "1\"-CN-704-D1",
+"to": "225 · tapa",
+"a": null,
+"b": "225"
+},
+{
+"tag": "1/2\"-NA-706-D1",
+"f": "reag",
+"dn": 15,
+"srv": "NaOH de NA-701 al tanque 225 (pH > 11, evita HCN)",
+"fr": "NA-701 · bomba dosificadora",
+"to": "225 · tapa",
+"a": "NA-701",
+"b": "225"
+},
+{
+"tag": "2\"-DR-707-A1",
+"f": "reag",
+"dn": 50,
+"srv": "Drenaje del tanque 225 al sumidero del dique",
+"fr": "225 · drenaje",
+"to": "SU-701",
+"a": "225",
+"b": "SU-701"
+},
+{
+"tag": "1\"-DR-708-A1",
+"f": "reag",
+"dn": 25,
+"srv": "Retorno de derrames del sumidero SU-701 al tanque 225",
+"fr": "SU-701 · bomba sumergible",
+"to": "225 · tapa",
+"a": "SU-701",
+"b": "225"
+},
+{
+"tag": "1-1/2\"-FL-709-E1",
+"f": "reag",
+"dn": 40,
+"srv": "Succión de las bombas 219A/B desde el tanque de floculante 218",
+"fr": "218 · boquilla inferior",
+"to": "219A/B · succión",
+"a": "218",
+"b": "219"
+},
+{
+"tag": "2\"-FW-701-A1",
+"f": "fresh",
+"dn": 50,
+"srv": "Colector de agua fresca del área de reactivos y ducha de emergencia",
+"fr": "TK-AF (área 800)",
+"to": "225 · 218 · dilución · SIS-701",
+"a": "TK-FW",
+"b": "SIS-701"
+},
+{
+"tag": "1-1/2\"-FW-702-A1",
+"f": "fresh",
+"dn": 40,
+"srv": "Agua de disolución al tanque de NaCN 225",
+"fr": "2\"-FW-701-A1",
+"to": "225 · tapa",
+"a": null,
+"b": "225"
+},
+{
+"tag": "1\"-FW-710-A1",
+"f": "fresh",
+"dn": 25,
+"srv": "Agua de preparación al tanque de floculante 218",
+"fr": "2\"-FW-701-A1",
+"to": "218 · tapa",
+"a": null,
+"b": "218"
+},
+{
+"tag": "1-1/4\"-FW-712-A1",
+"f": "fresh",
+"dn": 32,
+"srv": "Agua a la ducha y lavaojos SIS-702",
+"fr": "2\"-FW-701-A1",
+"to": "SIS-702",
+"a": null,
+"b": "SIS-702"
+},
+{
+"tag": "1-1/4\"-FW-713-A1",
+"f": "fresh",
+"dn": 32,
+"srv": "Agua a la ducha y lavaojos SIS-703",
+"fr": "2\"-FW-701-A1",
+"to": "SIS-703",
+"a": null,
+"b": "SIS-703"
+},
+{
+"tag": "1\"-FW-711-A1",
+"f": "fresh",
+"dn": 25,
+"srv": "Agua de dilución secundaria del floculante (en línea)",
+"fr": "2\"-FW-701-A1",
+"to": "300-FL-001",
+"a": null,
+"b": null
+},
+{
+"tag": "600-SL-003-200-H1",
+"f": "pulp",
+"dn": 200,
+"srv": "Rebose de emergencia del tanque de colas 401 al pulmón de derrames 501-2 (por gravedad)",
+"fr": "401 · N5 rebose (+5,05)",
+"to": "501-2 · boquilla lateral N (+4,88)",
+"a": "PA-301",
+"b": "504"
+},
+{
+"tag": "600-SL-001-150-R1",
+"f": "pulp",
+"dn": 150,
+"srv": "Succión de las bombas 402A/B/C desde el tanque de alimentación a filtros TK-601 (colas detoxificadas · R-118)",
+"fr": "TK-601 · N2 boquilla inferior",
+"to": "402A/B/C · succión",
+"a": "TK-601",
+"b": "402"
+},
+{
+"tag": "600-SL-002-100-R1",
+"f": "pulp",
+"dn": 100,
+"srv": "Descarga de 402A/B/C a los filtros prensa 404-1 y 404-2",
+"fr": "402A/B/C · descarga",
+"to": "404-1 / 404-2 · alimentación",
+"a": "402",
+"b": "404-1"
+},
+{
+"tag": "600-SL-004-200-H1",
+"f": "pulp",
+"dn": 200,
+"srv": "Colas del 401 por rebose de operación (N7) al reactor DTX-1",
+"fr": "401 · N7 (+4,80, O)",
+"to": "DTX-1 · entrada E (+4,45)",
+"a": "401",
+"b": "DTX-1"
+},
+{
+"tag": "600-SL-005-200-H1",
+"f": "pulp",
+"dn": 200,
+"srv": "Rebose de DTX-1 al reactor DTX-2",
+"fr": "DTX-1 · salida O (+4,25)",
+"to": "DTX-2 · entrada E (+4,20)",
+"a": "DTX-1",
+"b": "DTX-2"
+},
+{
+"tag": "600-SL-006-200-H1",
+"f": "pulp",
+"dn": 200,
+"srv": "Rebose de DTX-2 (colas detoxificadas) al tanque de alimentación a filtros TK-601",
+"fr": "DTX-2 · salida O (+4,00)",
+"to": "TK-601 · entrada E (+3,95)",
+"a": "DTX-2",
+"b": "TK-601"
+},
+{
+"tag": "600-SB-001-025-P1",
+"f": "reag",
+"dn": 25,
+"srv": "SMBS 20 % de RS-601 a DTX-1 (y ramal de ajuste a DTX-2)",
+"fr": "RS-601 · bombas de SMBS",
+"to": "DTX-1 · superficie · DTX-2 (ramal)",
+"a": "RS-601",
+"b": "DTX-1"
+},
+{
+"tag": "600-CU-001-015-P1",
+"f": "reag",
+"dn": 15,
+"srv": "CuSO₄ 10 % de RS-601 a DTX-1",
+"fr": "RS-601 · bomba de CuSO₄",
+"to": "DTX-1 · superficie",
+"a": "RS-601",
+"b": "DTX-1"
+},
+{
+"tag": "600-LM-001-025-H1",
+"f": "lime",
+"dn": 25,
+"srv": "Lechada de cal 10 % de RS-601 a DTX-1 (y ramal a DTX-2) para pH 8–9",
+"fr": "RS-601 · bombas peristálticas de cal",
+"to": "DTX-1 · superficie · DTX-2 (ramal)",
+"a": "RS-601",
+"b": "DTX-1"
+},
+{
+"tag": "600-AL-001-100-C1",
+"f": "air",
+"dn": 100,
+"srv": "Aire de B-601A/B a los difusores de DTX-1 y DTX-2",
+"fr": "B-601A/B · descarga",
+"to": "DTX-1 · difusor del fondo · DTX-2 (ramal)",
+"a": null,
+"b": "DTX-1"
+}
+]

@@ -16,9 +16,13 @@ lab = re.findall(r'^- (LAB-PC-E\d\d-\d\d) ', open(R+'PC_LAB_R00.md').read(), re.
 cnt = dict(ACT=len(act), INF=len(inf), PL=len(pl), BAL=len(bal), LAB=len(lab))
 dup = {k: len(v) - len(set(v)) for k, v in dict(ACT=act, INF=inf, PL=pl, BAL=bal, LAB=lab).items()}
 t('T-01', cnt == dict(ACT=79, INF=139, PL=266, BAL=60, LAB=18) and not any(dup.values()), f'conteos {cnt} · duplicados {dup}')
-U = list(csv.DictReader(open('tecnologia-prelix-cil/PC_GD_UNIDADES_R03.csv', encoding='utf-8-sig'), delimiter=';'))
+U = list(csv.DictReader(open('tecnologia-prelix-cil/PC_GD_UNIDADES_R04.csv', encoding='utf-8-sig'), delimiter=';'))
 huer = [u['Unidad del gemelo'] for u in U if u['Posición PC'] not in act and u['Vínculo'] != 'Propuesta D-09']
 t('T-01b', not huer and len({u['EQ-UUID'] for u in U}) == len(U), f'{len(U)} unidades · sin posición válida: {len(huer)} · EQ-UUID únicos')
+IC = list(csv.DictReader(open('tecnologia-prelix-cil/PC_INTERCONEXIONES_R00.csv', encoding='utf-8-sig'), delimiter=';'))
+cods = {u['Unidad del gemelo'] for u in U}
+inval = [r['ID'] for r in IC for k in ('Desde (unidad)', 'Hacia (unidad)') if re.match(r'PC-E\d\d-\d\d-U\d\d', r[k]) and r[k].split(' · ')[0] not in cods]
+t('T-01c', not inval and len({r['ID'] for r in IC}) == len(IC), f'{len(IC)} interconexiones · IDs únicos · extremos fuera del registro: {len(inval)}')
 # T-03
 r00 = [l for l in subprocess.run(['git', 'ls-files'], capture_output=True, text=True).stdout.split('\n') if re.search(r'_R00\.(md|csv)$', l)]
 mod = []
