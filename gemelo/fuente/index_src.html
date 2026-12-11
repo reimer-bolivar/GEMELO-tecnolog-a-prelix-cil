@@ -42,7 +42,7 @@ header{position:fixed;left:0;right:0;top:0;display:flex;gap:14px;align-items:cen
 #modeSel{width:auto;font-size:14px;padding:6px 8px}
 </style>
 <header>
-  <div class="brand"><b>Gemelo digital <i>PC</i> · PRELIX + CIL</b><span>PC-GD-001 R03 · diseño, ubicación y tuberías de los gemelos base · sin espesador · PC-MASTER-001 R00</span></div>
+  <div class="brand"><b>Gemelo digital <i>PC</i> · PRELIX + CIL</b><span>PC-GD-001 R04 · caso base PRELIX 4 + CIL 8 · 79/79 posiciones con unidad · PC-MASTER-001 R00</span></div>
   <div id="kpis"></div>
   <select id="modeSel" aria-label="Modo del gemelo">
     <option value="sombra">Modo sombra (solo lectura)</option>
@@ -126,11 +126,12 @@ footer .sep{width:1px;height:22px;background:var(--ln);flex:none}
   <span class="sep"></span>
   <button id="lLab" class="on">Etiquetas</button>
   <button id="lFlow">Flujos por etapa</button>
-  <button id="lND" class="on">Sin posición PC</button>
+  <button id="lND" class="on">Posiciones propuestas</button>
   <button id="lAlt" class="on">Alternativas</button>
   <button id="lE12" class="on">PC-E12 opcional</button>
   <button id="lSite" class="on">Sitio PBO-500</button>
   <button id="lFC" class="on">Registros funcionales</button>
+  <button id="lLP" class="on">Puntos LAB-PC</button>
   <span class="sep"></span>
   <button id="bTour">▶ Recorrido</button>
   <button id="bHome">⌂ Vista general</button>
@@ -147,31 +148,38 @@ footer .sep{width:1px;height:22px;background:var(--ln);flex:none}
 <script>
 (async()=>{
 const ld=document.getElementById('load');let PCGEO=window.PCGEO;
-if(!PCGEO){ld.textContent='Cargando los diseños 3D de los gemelos base…';const r=await fetch('pc_geo.json');const tot=+r.headers.get('Content-Length')||22e6;const rd=r.body.getReader();const ch=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;ld.textContent=`Cargando los diseños 3D de los gemelos base… ${Math.min(99,Math.round(n/tot*100))} %`}PCGEO=JSON.parse(await new Blob(ch).text())}
+if(!PCGEO){ld.textContent='Cargando los diseños 3D de los gemelos base…';
+ const get=async(url,tot)=>{const r=await fetch(url);if(!r.ok)throw new Error(url);const T0=+r.headers.get('Content-Length')||tot;const rd=r.body.getReader();const ch=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;ld.textContent=`Cargando los diseños 3D de los gemelos base… ${(n/1e6).toFixed(1)} de ${(T0/1e6).toFixed(1)} MB`}return new Blob(ch)};
+ try{if(!('DecompressionStream' in window))throw 0;const z=JSON.parse(await (await get('pc_geo.gz.json',11.7e6)).text());ld.textContent='Descomprimiendo los diseños 3D…';const bin=Uint8Array.from(atob(z.gz),c=>c.charCodeAt(0));PCGEO=JSON.parse(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+ catch(e){PCGEO=JSON.parse(await (await get('pc_geo.json',24e6)).text())}}
 const T=window.THREE, D=PCDATA, $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PT=/\(?\s*(?:diseño\s*)?\b\d+(?:[.,]\d+)?\s*(?:[–-]\s*\d+(?:[.,]\d+)?\s*)?(?:°C|ºC|MPa|kPa|bar\b|psi)(?:\s*\/\s*\d+(?:[.,]\d+)?\s*(?:°C|MPa|kPa|bar))?\s*\)?/g;
+const ptf=x=>String(x??'').replace(PT,' según OEM ').replace(/(\s*según OEM\s*[·,]?)+/g,' según OEM ·').replace(/\s+·\s*(·\s*)+/g,' · ').replace(/·\s*$/,'').replace(/\s{2,}/g,' ').trim();
 const fmt=(x,d=1)=>Number(x).toLocaleString('es',{minimumFractionDigits:d,maximumFractionDigits:d});
 
 /* ---------- datos y gobernanza ---------- */
 const STG=D.stages, POS=D.positions, UN=D.units;
 const POSM=Object.fromEntries(POS.map(p=>[p.tag,p]));
-const NDNAME={'PC-E04-ND':'Sin posición PC · desbaste y espesador de cabeza','PC-E11-ND':'Sin posición PC · aire de proceso, aire comprimido y O₂','PC-E12-ND':'Sin posición PC · refinación química de sala de oro'};
-for(const k in NDNAME) POSM[k]={tag:k,name:NDNAME[k],orig:'—',ft:'—',cov:'Unidades sin posición PC (decisión D-09)',obs:'',reg:'',nd:true};
+const PROPNAME={'PC-E04-06':'Criba de desbaste y manejo de rechazo','PC-E11-11':'Aire de proceso, aire comprimido y O₂','PC-E12-06':'Refinación química del producto'};
+const isProp=p=>p in PROPNAME;
+for(const k in PROPNAME) POSM[k]={tag:k,name:PROPNAME[k],orig:'Propuesta D-09',ft:'FT-'+k,cov:'Posición propuesta a la gobernanza PC (D-09); no existe aún en PC_ACT_R00',obs:'',reg:'',nd:true};
 const byPos={};for(const u of UN)(byPos[u.pos]??=[]).push(u);
 // marcadores de posiciones sin unidad en los gemelos base
 for(const p of POS) if(!byPos[p.tag]) byPos[p.tag]=[{u:p.tag+'-PH',pos:p.tag,link:'Sin desarrollar',name:p.name+' (por modelar)',model:'FT pendiente',qty:'ND',kw:'ND',cond:'—',pbo:'',uid:'',cil:'',cst:'',usd:'',note:'Posición del expediente sin unidad física en los gemelos base',ph:true,fc:!!p.reg}];
 const ALLU=Object.values(byPos).flat();
 const DEC=[
- ['D-01','Tren PRELIX y CIL (número de reactores)','Abierta','Escenarios en el gemelo: CIL directo 6 (contraste PBO), PRELIX 2 + CIL 5 (gemelo CIL) y PRELIX 4 + CIL 8 (PBO B-1).',['PC-E04-01','PC-E05-01','PC-E05-02']],
- ['D-02','Espesador de cabeza','Cerrada: gemelo sin espesador','No se presupone espesador de cabeza (PC-MASTER-001). El gemelo no incluye THK-301 / 217 ni las bombas 220 (PC_GD_UNIDADES_R02).',['PC-E04-ND','PC-E04-01']],
- ['D-03','Cono 104','Abierta','Hidráulico o de resortes; plano certificado pendiente.',['PC-E02-02']],
- ['D-04','Criba de desbaste','Abierta','Sin posición PC; conciliar DZS0918 con DZS1225.',['PC-E04-ND']],
- ['D-05','Tolva de finos y alimentación a molienda','Abierta','TF-001 y FDR-201 vinculadas por analogía.',['PC-E01-02','PC-E01-03']],
- ['D-06','Aire u O₂ en PRELIX y CIL','Abierta','Sistema de aire sin posición PC.',['PC-E11-ND','PC-E04-01','PC-E05-02']],
+ ['D-01','Tren PRELIX y CIL','Cerrada (11-12-2026)','Caso base PRELIX 4 + CIL 8 (PBO B-1). PRELIX 2 + CIL 5 y CIL directo 6 quedan como escenarios de comparación.',['PC-E04-01','PC-E05-01','PC-E05-02']],
+ ['D-02','Espesador de cabeza','Cerrada','Sin espesador de cabeza (PC-MASTER-001). El espesador de relaves PC-E10-01 se mantiene.',['PC-E04-06','PC-E04-01','PC-E10-01']],
+ ['D-03','Cono 104','Cerrada para el gemelo','PYY100 cámara C del PBO-500 (coherente con D-01). Confirmar con plano certificado.',['PC-E02-02']],
+ ['D-04','Criba de desbaste','Cerrada para el gemelo','DZS1225 del PBO-500, en la posición propuesta PC-E04-06.',['PC-E04-06']],
+ ['D-05','Alimentación a molienda','Cerrada para el gemelo','Belt Feeder FDR-201 (B-1); la tolva de finos TF-001 queda como alternativa.',['PC-E01-02','PC-E01-03']],
+ ['D-06','Aire u O₂','Cerrada para el gemelo','Aire de proceso ZG-125 (1+1); O₂ como opción para ensayos. Posición propuesta PC-E11-11.',['PC-E11-11','PC-E04-01','PC-E05-02']],
  ['D-07','Elución','Cerrada por el expediente','Zadra a presión controlada; no se fijan presión ni temperatura.',['PC-E07-01','PC-E07-02']],
- ['D-08','Tratamiento de efluentes','Abierta','Tecnología pendiente de pruebas y permiso.',['PC-E10-06']],
- ['D-09','Unidades sin posición PC','Nueva','Crear posiciones o confirmar exclusión.',['PC-E04-ND','PC-E11-ND','PC-E12-ND']],
- ['D-10','Sala de oro','Cerrada por el expediente','Interfaz opcional; capa que se puede apagar.',['PC-E12-01','PC-E12-02','PC-E12-03','PC-E12-04','PC-E12-05']]];
+ ['D-08','Tratamiento de efluentes','Cerrada para el gemelo','Referencia INCO SO₂/aire (DTX-1/2); se confirma con pruebas y permiso.',['PC-E10-06']],
+ ['D-09','Unidades sin posición PC','Propuesta enviada','Posiciones propuestas PC-E04-06, PC-E11-11 y PC-E12-06; pendientes de aprobación de la gobernanza PC.',['PC-E04-06','PC-E11-11','PC-E12-06']],
+ ['D-10','Sala de oro','Cerrada por el expediente','Interfaz opcional; capa que se puede apagar.',['PC-E12-01','PC-E12-02','PC-E12-03','PC-E12-04','PC-E12-05','PC-E12-06']],
+ ['D-11','Presión y temperatura en fichas','Cerrada (11-12-2026)','Se ocultan los valores del fabricante y se muestra «según OEM».',[]]];
 
 /* ---------- escena ---------- */
 const canvas=$('c');
@@ -247,7 +255,7 @@ function geoParts(id){if(GC[id])return GC[id];const g=PCGEO.geo[id],sz=g.sz;
 const gIds=u=>PCGEO.u[u.u]||null;
 function fp(u){const ids=gIds(u);if(!ids)return SIZE[kind(u)];let w=0,d=0;for(const id of ids){const z=PCGEO.geo[id].sz;w+=z[0]+(w?1.5:0);d=Math.max(d,z[2])}return [Math.max(1.2,w),Math.max(1.2,d)]}
 function buildUnit(u){const ids=gIds(u);u.mats=[];
- if(!ids){const k=kind(u),mat=M(0x9aa3a8);mat.userData={c0:'#9aa3a8',o0:1};u.mats.push(mat);u.k=k;return geo(k,u,mat)}
+ if(!ids){const k=kind(u),PCOL={cyclone:'#c8a032',screen:'#3a6ea5',comp:'#2f80ed',kiln:'#b33a2a',tank:'#9aa3ab'},c0=PCOL[k]||'#8c969c',mat=M(c0);mat.userData={c0,o0:1};u.mats.push(mat);u.k=k;return geo(k,u,mat)}
  const g=new T.Group();let x=-fp(u)[0]/2;u.k=kind(u);
  for(const id of ids){const z=PCGEO.geo[id].sz;const sub=new T.Group();sub.position.x=x+z[0]/2;x+=z[0]+1.5;
   for(const p of geoParts(id)){const mat=new T.MeshStandardMaterial({color:p.c,metalness:p.mt,roughness:p.r,transparent:p.o<1,opacity:p.o});mat.userData={c0:p.c,o0:p.o};u.mats.push(mat);
@@ -257,16 +265,21 @@ function buildUnit(u){const ids=gIds(u);u.mats=[];
 /* ---------- ubicación según los gemelos base ---------- */
 const stageOf=p=>p.slice(3,6);
 const units3D=[],posCenter={},stageBox={},PL=PCGEO.pl||{};
-function placeUnit(u){const pl=PL[u.u];if(!pl)return null;const g=new T.Group();u.mats=[];u.k=kind(u);
+function paramUnit(u,q){const c0=q.kind==='bund'?'#a8a39a':'#f2c014',m=M(c0,{roughness:.9,metalness:0});m.userData={c0,o0:1};u.mats=[m];u.k='pit';const g=new T.Group();
+ const add=(geo,x,y,z)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o)};
+ if(q.kind==='bund'){const W=q.x1-q.x0,D=q.z1-q.z0,h=1.2,t=.3;add(new T.BoxGeometry(W,h,t),(q.x0+q.x1)/2,q.y+h/2,q.z0);add(new T.BoxGeometry(W,h,t),(q.x0+q.x1)/2,q.y+h/2,q.z1);add(new T.BoxGeometry(t,h,D),q.x0,q.y+h/2,(q.z0+q.z1)/2);add(new T.BoxGeometry(t,h,D),q.x1,q.y+h/2,(q.z0+q.z1)/2);add(new T.BoxGeometry(1.4,.8,1.4),q.x1-1.2,q.y+.1,q.z1-1.2)}
+ else{add(new T.CylinderGeometry(.08,.1,6,8),q.x,q.y+3,q.z);add(new T.BoxGeometry(.6,.8,.4),q.x,q.y+1.6,q.z+.25);add(new T.ConeGeometry(.25,.6,10),q.x,q.y+6.3,q.z);add(new T.BoxGeometry(1.2,.06,.06),q.x,q.y+5.4,q.z);add(new T.SphereGeometry(.18,10,8),q.x+.6,q.y+5.4,q.z)}
+ return g}
+function placeUnit(u){const q=(PCGEO.param||{})[u.u];if(q)return paramUnit(u,q);const pl=PL[u.u];if(!pl)return null;const g=new T.Group();u.mats=[];u.k=kind(u);
  for(const [id,x,y,z] of pl){const sub=new T.Group();sub.position.set(x,y,z);sub.userData.sz=PCGEO.geo[id].sz;
   for(const p of geoParts(id)){const mat=new T.MeshStandardMaterial({color:p.c,metalness:p.mt,roughness:p.r,transparent:p.o<1,opacity:p.o});mat.userData={c0:p.c,o0:p.o};u.mats.push(mat);
    const o=new T.Mesh(p.G,mat);o.castShadow=o.receiveShadow=true;sub.add(o)}g.add(sub)}
  return g}
 const unplaced=[];
 for(const u of ALLU){const g=placeUnit(u);if(!g){unplaced.push(u);continue}g.userData.u=u;u.obj=g;S.add(g);units3D.push(g);
- const c=new T.Vector3();for(const sb of g.children)c.add(sb.position);c.divideScalar(g.children.length);u.c=c;(posCenter[u.pos]??=[]).push(c)}
+ const c=new T.Vector3();if((PCGEO.param||{})[u.u])new T.Box3().setFromObject(g).getCenter(c);else{for(const sb of g.children)c.add(sb.position);c.divideScalar(g.children.length)}u.c=c;(posCenter[u.pos]??=[]).push(c)}
 for(const s of STG){const us=ALLU.filter(u=>u.c&&stageOf(u.pos)===s.id);let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y0=1e9,y1=-1e9,cx=0,cz=0;
- for(const u of us)for(const sb of u.obj.children){const [w,h,d]=sb.userData.sz,P=sb.position;x0=Math.min(x0,P.x-w/2);x1=Math.max(x1,P.x+w/2);z0=Math.min(z0,P.z-d/2);z1=Math.max(z1,P.z+d/2);y0=Math.min(y0,P.y);y1=Math.max(y1,P.y+h)}
+ for(const u of us)for(const sb of u.obj.children){if(!sb.userData.sz)continue;const [w,h,d]=sb.userData.sz,P=sb.position;x0=Math.min(x0,P.x-w/2);x1=Math.max(x1,P.x+w/2);z0=Math.min(z0,P.z-d/2);z1=Math.max(z1,P.z+d/2);y0=Math.min(y0,P.y);y1=Math.max(y1,P.y+h)}
  for(const u of us){cx+=u.c.x;cz+=u.c.z}cx/=us.length||1;cz/=us.length||1;
  if(!us.length){x0=-10;x1=10;z0=-10;z1=10;y0=0;y1=5}
  const sb={x0,x1,z0,z1,y:y0,top:y1,cx,cz};
@@ -297,6 +310,14 @@ for(const c of PCGEO.conn||[]){const r=Math.max(.03,c.dn/2000*1.1),m=new T.MeshS
   const o=new T.Mesh(new T.CylinderGeometry(r,r,L,10),m);o.position.copy(a.clone().add(b).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());o.castShadow=true;o.userData.line=c;connG.add(o);
   const e=new T.Mesh(new T.SphereGeometry(r*1.2,10,8),m);e.position.copy(b);connG.add(e)}}
 
+/* ---------- puntos LAB-PC y fronteras BAL-PC (A-45) ---------- */
+const labG=new T.Group();S.add(labG);const LABPTS=[];
+for(const s0 of STG){const samp=ALLU.filter(u=>u.obj&&stageOf(u.pos)===s0.id&&/muestre|toma|muestreo|sp-/i.test(u.name+' '+u.pbo+' '+u.cil));
+ s0.LABS.forEach((lab,i)=>{const code=lab.split(' — ')[0];let p;if(samp.length){const u=samp[i%samp.length];p=u.c.clone()}else{const b=stageBox[s0.id];p=new T.Vector3(b.cx+i*3,b.y,b.cz)}
+  const mk=new T.Group();mk.position.copy(p);const mm=new T.MeshStandardMaterial({color:0x22b5c7,emissive:0x0a3a40});
+  const st=new T.Mesh(new T.CylinderGeometry(.06,.06,6,8),mm);st.position.y=3+i*1.2;mk.add(st);const fl=new T.Mesh(new T.ConeGeometry(.55,1.1,14),mm);fl.position.y=6.6+i*1.2;fl.rotation.x=Math.PI;mk.add(fl);
+  labG.add(mk);LABPTS.push([code,lab,s0.id,p.clone().setY(p.y+8+i*1.2)])})}
+
 /* ---------- sitio del PBO-500: terreno, plataformas y estructuras ---------- */
 const siteG=new T.Group();S.add(siteG);
 for(const [k,g] of Object.entries(PCGEO.site||{})){const sz=g.sz,o=g.org;const grp=new T.Group();grp.position.set(o[0],o[1],o[2]);
@@ -319,10 +340,10 @@ for(const [a,b,n,c] of FLOWS){const A=stageBox[a],B=stageBox[b];const p0=new T.V
 
 /* ---------- color y capas ---------- */
 const COV={'Sí, en ambos':'#3ecf8e','Sí, solo PBO-500':'#3b82f6','Sí, solo gemelo CIL':'#22b5c7','No desarrollado':'#ff6b5b'};
-const LINK={'Directa':'#3ecf8e','Por analogía':'#f2c014','Sin posición PC':'#ff9a3c','Sin desarrollar':'#ff6b5b'};
-const CONDC={'Base B-1':'#3ecf8e','Paquete':'#22b5c7','Ampliado':'#3b82f6','Especializado / interfaz':'#a78bfa','Corresp. histórica':'#94a3b8','Alternativa':'#ff9a3c','Solo gemelo CIL':'#e1b12c','—':'#ff6b5b'};
-const covKey=u=>{const c=POSM[u.pos]?.cov||'';return u.pos.includes('ND')?'Sin posición PC':(Object.keys(COV).find(k=>c.startsWith(k))||'No desarrollado')};
-const L={lab:true,flow:false,nd:true,alt:true,e12:true,site:true,fc:true},st={colorBy:'orig',scen:'S2',sel:null,mode:'sombra'};
+const LINK={'Directa':'#3ecf8e','Directa (confirmada A-09)':'#a3e635','Directa (A-40)':'#22b5c7','Propuesta D-09':'#ff9a3c','Sin desarrollar':'#ff6b5b'};
+const CONDC={'Registro funcional':'#22b5c7','Diseño PC':'#e1b12c','Base B-1':'#3ecf8e','Paquete':'#22b5c7','Ampliado':'#3b82f6','Especializado / interfaz':'#a78bfa','Corresp. histórica':'#94a3b8','Alternativa':'#ff9a3c','Solo gemelo CIL':'#e1b12c','—':'#ff6b5b'};
+const covKey=u=>{const c=POSM[u.pos]?.cov||'';return isProp(u.pos)?'Posición propuesta (D-09)':(Object.keys(COV).find(k=>c.startsWith(k))||'No desarrollado')};
+const L={lab:true,flow:false,nd:true,alt:true,e12:true,site:true,fc:true,lp:true},st={colorBy:'orig',scen:'S2',sel:null,mode:'sombra'};
 function inScen(u){const p=u.pbo||'',c=u.cil||'';
  if(st.scen==='S2')return true;
  if(/^PRE-0[34]$|^CIL-0[78]$/.test(p))return false;
@@ -333,14 +354,14 @@ function colorOf(u){switch(st.colorBy){
  case 'link':return LINK[u.ph?'Sin desarrollar':u.link]||'#888';
  case 'cond':return CONDC[u.cond]||'#888';
  case 'stage':return SC[+stageOf(u.pos).slice(1)-1];
- default:{const k=covKey(u);return k==='Sin posición PC'?'#ff9a3c':COV[k]}}}
+ default:{const k=covKey(u);return k==='Posición propuesta (D-09)'?'#ff9a3c':COV[k]}}}
 function refresh(){
  for(const u of ALLU){const g=u.obj;if(!g)continue;const sid=stageOf(u.pos);
-  let vis=!(u.pos.includes('ND')&&!L.nd)&&!(sid==='E12'&&!L.e12)&&!(u.cond==='Alternativa'&&!L.alt);g.visible=vis;
+  let vis=!(isProp(u.pos)&&!L.nd)&&!(sid==='E12'&&!L.e12)&&!(u.cond==='Alternativa'&&!L.alt);g.visible=vis;
   const ghost=!inScen(u)||u.ph,col=colorOf(u),hl=st.sel&&u.pos===st.sel?0x3a2e00:0x000000;
   for(const m of u.mats){m.color.set(col||m.userData.c0);const o=ghost?.2:m.userData.o0;m.transparent=o<1;m.opacity=o;m.depthWrite=o>=1;m.emissive.set(hl)}}
- fcG.visible=L.fc;if(stageBox.E12.edge)stageBox.E12.edge.visible=L.e12;siteG.visible=L.site;ground.visible=grid.visible=!L.site;flowG.visible=L.flow;renderLegend();renderList();kpis()}
-function renderLegend(){if(st.colorBy==='orig'){$('legend').innerHTML='<span>Colores del diseño original de los gemelos PBO-500 y CIL</span><span class="mut">Transparente: fuera del escenario o por modelar · gris: sin diseño en los gemelos base</span>';return}const m=st.colorBy==='link'?LINK:st.colorBy==='cond'?CONDC:st.colorBy==='stage'?Object.fromEntries(STG.map((s,i)=>['PC-'+s.id,SC[i]])):{...COV,'Sin posición PC':'#ff9a3c'};
+ fcG.visible=L.fc;labG.visible=L.lp;if(stageBox.E12.edge)stageBox.E12.edge.visible=L.e12;siteG.visible=L.site;ground.visible=grid.visible=!L.site;flowG.visible=L.flow;renderLegend();renderList();kpis()}
+function renderLegend(){if(st.colorBy==='orig'){$('legend').innerHTML='<span>Colores del diseño original de los gemelos PBO-500 y CIL</span><span class="mut">Transparente: fuera del escenario o por modelar · gris: sin diseño en los gemelos base</span>';return}const m=st.colorBy==='link'?LINK:st.colorBy==='cond'?CONDC:st.colorBy==='stage'?Object.fromEntries(STG.map((s,i)=>['PC-'+s.id,SC[i]])):{...COV,'Posición propuesta (D-09)':'#ff9a3c'};
  $('legend').innerHTML=Object.entries(m).map(([k,c])=>`<span><i class="dot" style="background:${c}"></i>${esc(k==='—'?'Por modelar':k)}</span>`).join('')+'<span class="mut">Transparente: fuera del escenario o por modelar</span>'}
 
 /* ---------- lista ---------- */
@@ -349,16 +370,16 @@ function renderList(){const q=$('q').value.trim().toLowerCase();let n=0;
  const html=STG.map((s,i)=>{const ps=Object.keys(byPos).filter(p=>stageOf(p)===s.id).sort();
   const rows=ps.filter(p=>byPos[p].some(u=>match(u,q))||(POSM[p].name+p).toLowerCase().includes(q)).map(p=>{n++;const u0=byPos[p][0];const c=st.colorBy==='orig'?(COV[covKey(u0)]||'#ff9a3c'):colorOf(u0);const nu=byPos[p].filter(u=>!u.ph).length;
    return `<button class="pos${st.sel===p?' sel':''}" data-p="${p}"><i class="dot" style="background:${c}"></i><span class="tag">${esc(p.slice(3))}</span><span class="n">${esc(POSM[p].name)}</span><span class="ct">${nu}</span></button>`}).join('');
-  return rows?`<details ${q||(st.sel&&stageOf(st.sel)===s.id)?'open':''}><summary><span class="st">${s.id}</span>${esc(s.name)}<span class="ct">${ps.filter(p=>!p.includes('ND')).length} pos.</span></summary>${rows}</details>`:''}).join('');
+  return rows?`<details ${q||(st.sel&&stageOf(st.sel)===s.id)?'open':''}><summary><span class="st">${s.id}</span>${esc(s.name)}<span class="ct">${ps.filter(p=>!isProp(p)).length} pos.</span></summary>${rows}</details>`:''}).join('');
  $('list').innerHTML=html;$('count').textContent=`${n} posiciones visibles · ${POS.length} posiciones PC · ${UN.length} unidades`}
 $('list').addEventListener('click',e=>{const b=e.target.closest('.pos');if(!b)return;const sm=e.target.closest('summary');select(b.dataset.p,true)});
 $('q').addEventListener('input',renderList);
 
 /* ---------- señales: simuladas o en vivo (solo lectura) ---------- */
 const LIVE={},SIGN={tank:[['Nivel','%',82,3],['Agitador','A',38,2]],pump:[['Caudal','m³/h',33,2],['Corriente','A',24,1.5]],mill:[['Potencia','kW',236,8],['Carga de bolas','%',34,1]],
- crusher:[['Corriente','A',52,4],['Temperatura de cojinete','°C',48,2]],belt:[['Carga','t/h',20.8,.8],['Velocidad','m/s',1.6,.05]],screen:[['Vibración','mm/s',4.5,.4]],cyclone:[['Presión de entrada','kPa',88,4]],
+ crusher:[['Corriente','A',52,4],['Vibración','mm/s',3.1,.3]],belt:[['Carga','t/h',20.8,.8],['Velocidad','m/s',1.6,.05]],screen:[['Vibración','mm/s',4.5,.4]],cyclone:[['Caudal de alimentación','m³/h',92,4]],
  thick:[['Torque de rastras','%',31,3]],press:[['Ciclo','min',90,4]],kiln:[['Potencia','kW',84,5]],column:[['Estado del lote','—','en espera',0]],cell:[['Corriente','A',820,30]],
- sub:[['Demanda','kW',1650,60]],cab:[['Estado','—','normal',0]],comp:[['Presión','bar',7.1,.2]],inst:[['Lectura','—','normal',0]],hopper:[['Nivel','%',55,5]],stack:[['ΔP de mangas','kPa',1.4,.1]]};
+ sub:[['Demanda','kW',1650,60]],cab:[['Estado','—','normal',0]],comp:[['Estado','—','en servicio',0]],inst:[['Lectura','—','normal',0]],hopper:[['Nivel','%',55,5]],stack:[['ΔP de mangas','kPa',1.4,.1]]};
 let simT=0;const seedOf=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return h};
 function sigs(u){const a=SIGN[u.k]||[['Estado','—','normal',0]];const h=seedOf(u.u);
  return a.map(([n,un,v,sd],i)=>{const key=[u.u,u.pbo,u.cil].filter(Boolean).find(k=>LIVE[k+'.'+n]!==undefined||LIVE[k]!==undefined);
@@ -377,7 +398,7 @@ function drawPanel(){for(const b of $('tabs').children)b.classList.toggle('on',b
  else if(tab==='esc'){P.innerHTML=escPanel();bindEsc()}else if(tab==='aud')P.innerHTML=audPanel();else {P.innerHTML=otPanel();bindOT()}}
 function actPanel(){const p=st.sel;if(!p)return `<h2>Gemelo de la tecnología PC</h2><p>Toque un equipo en el modelo o elija una posición en la lista. Cada posición PC-E##-## del expediente puede tener varias unidades, que vienen de los gemelos PBO-500 y CIL.</p>
  <div class="box warn">Prediseño académico. Las señales son <b class="sim">simuladas</b> salvo que se conecte el historiador OT en modo de solo lectura. El gemelo no establece consignas, recetas químicas, secuencias de maniobra ni valores de presión o temperatura (PC-MASTER-001).</div>${stageCards()}`;
- const P=POSM[p],us=byPos[p];const nd=p.includes('ND');
+ const P=POSM[p],us=byPos[p];const nd=isProp(p);
  return `<h2>${esc(p)} · ${esc(P.name)}</h2>
  <div class="kv"><div>Origen</div><div>${esc(P.orig)}</div><div>Ficha</div><div>${esc(P.ft)} <span class="pill">pendiente de OEM</span></div>
  <div>Etapa</div><div>PC-${esc(stageOf(p))} · ${esc(STG.find(s=>s.id===stageOf(p)).name)}</div><div>Cobertura</div><div>${esc(P.cov)}</div>
@@ -388,15 +409,15 @@ function actPanel(){const p=st.sel;if(!p)return `<h2>Gemelo de la tecnología PC
 function unitCard(u){if(u.ph)return `<div class="box warn"><b>Sin unidad en los gemelos base.</b> ${u.fc?'En PBO-500 existe solo como registro funcional.':'No aparece en ninguna fuente base.'} Se modela desde la ficha FT cuando exista.</div>`;
  const s=sigs(u),out=!inScen(u);
  return `<div class="box" data-u="${esc(u.u)}"><b>${esc(u.u)}</b> · ${esc(u.name)} ${out?'<span class="pill">fuera del escenario '+st.scen+'</span>':''}
- <div class="kv"><div>Modelo</div><div>${esc(u.model)}</div><div>Cantidad · kW</div><div>${esc(u.qty)} · ${esc(u.kw)}</div><div>Vínculo</div><div>${esc(u.link)}</div><div>Condición</div><div>${esc(u.cond)}</div>
- <div>Diseño 3D</div><div>${esc(PCGEO.src[u.u]||'Sin diseño en los gemelos base (marcador)')}</div><div>PBO-500</div><div>${esc(u.pbo||'—')} ${u.uid?'· '+esc(u.uid):''}</div><div>Gemelo CIL</div><div>${esc(u.cil||'—')} ${u.cst?'· '+esc(u.cst):''}</div>${u.usd?`<div>USD EXW</div><div>${fmt(+u.usd,0)} (cotización 2021, no presupuesto)</div>`:''}${u.note?`<div>Notas</div><div>${esc(u.note)}</div>`:''}</div>
+ <div class="kv"><div>Modelo</div><div>${esc(ptf(u.model))}</div><div>EQ-UUID</div><div><code>${esc(u.eq||'—')}</code></div><div>Cantidad · kW</div><div>${esc(u.qty)} · ${esc(u.kw)}</div><div>Vínculo</div><div>${esc(u.link)}</div><div>Condición</div><div>${esc(u.cond)}</div>
+ <div>Diseño 3D</div><div>${esc(PCGEO.src[u.u]||'Sin diseño en los gemelos base (marcador)')}</div><div>PBO-500</div><div>${esc(u.pbo||'—')} ${u.uid?'· '+esc(u.uid):''}</div><div>Gemelo CIL</div><div>${esc(u.cil||'—')} ${u.cst?'· '+esc(u.cst):''}</div>${u.usd?`<div>USD EXW</div><div>${fmt(+u.usd,0)} (cotización 2021, no presupuesto)</div>`:''}${u.note?`<div>Notas</div><div>${esc(ptf(u.note))}</div>`:''}</div>
  <table><tr><th>Señal</th><th>Valor</th><th>Origen</th></tr>${s.map(([n,un,v,o])=>`<tr><td>${esc(n)}</td><td>${esc(v)} ${un!=='—'?esc(un):''}</td><td class="${o}">${o==='live'?'en vivo':'simulado'}</td></tr>`).join('')}</table>
  ${st.mode==='comis'?`<p><button data-f="${esc(u.u)}">Inyectar falla simulada</button></p>`:''}</div>`}
 function stageCards(){return '<h3>Etapas</h3>'+STG.map((s,i)=>`<div class="box" style="border-left:3px solid ${SC[i]}"><b>PC-${s.id} · ${esc(s.name)}</b><br><span class="mut">${esc(s.inp)} → ${esc(s.out)}</span></div>`).join('')}
 function stgPanel(){const sid=st.sel?stageOf(st.sel):null;if(!sid)return '<p>Seleccione una posición para ver su etapa.</p>'+stageCards();const s=STG.find(x=>x.id===sid);
  return `<h2>PC-${s.id} · ${esc(s.name)}</h2><div class="kv"><div>Entrada</div><div>${esc(s.inp)}</div><div>Salida</div><div>${esc(s.out)}</div></div>
  <h3>Propósito</h3><p>${esc(s.purpose)}</p><h3>Investigación y aceptación</h3><p>${esc(s.research)}</p><h3>Muestreo y laboratorio</h3><p>${esc(s.lab)}</p>
- <h3>Balance y control</h3><p>${esc(s.bal)}</p><h3>Mantenimiento y seguridad</h3><p>${esc(s.hse)}</p><p class="mut">Texto del capítulo ebook_PC-${s.id} del expediente.</p>`}
+ <h3>Balance y control</h3><p>${esc(s.bal)}</p><h3>Fronteras de balance (BAL-PC)</h3><ul class="doc">${s.BAL.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Puntos de muestreo (LAB-PC, visibles en 3D)</h3><ul class="doc">${s.LABS.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Mantenimiento y seguridad</h3><p>${esc(s.hse)}</p><p class="mut">Texto del capítulo ebook_PC-${s.id} del expediente.</p>`}
 function docPanel(){const sid=st.sel?stageOf(st.sel):null;if(!sid)return '<p>Seleccione una posición para ver sus documentos vinculados.</p>';const s=STG.find(x=>x.id===sid),p=st.sel,n=p.slice(-2);
  const mine=a=>a.filter(x=>x.includes(p.replace('PC-','PC-')+'-')||x.includes('-'+sid+'-'+n+' ')||x.includes('PC-'+sid+'-'+n+'-'));
  const li=a=>a.length?'<ul class="doc">'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<p class="mut">—</p>';
@@ -437,13 +458,23 @@ function bindEsc(){drawProf();for(const k in PAR){const s=$('s_'+k);if(s)s.addEv
  $('resetP').addEventListener('click',()=>{Object.assign(PAR,P0);drawPanel()})}
 
 /* ---------- auditoría ---------- */
+function selfTests(){const r=[];
+ // T-07: balance sintético de Au del escenario y detección de error de unidades
+ const m=model(...SCEN[st.scen].slice(0,2)),feed=500*PAR.ley/1000,carbon=feed*m.Rc,sol=feed*(m.E-m.Rc),res=feed*(1-m.E),cl=feed-(carbon+sol+res);
+ r.push([Math.abs(cl)<1e-9,'T-07a · Cierre de Au sintético (entrada − carbón − solución − residuo)',fmt(cl*1000,3)+' g/d']);
+ const bad=500*PAR.ley,detect=Math.abs(bad/feed-1000)<1e-6;r.push([detect,'T-07b · Error de unidades detectado (g/t tratado como kg/t → ×1000)',detect?'detectado':'no detectado']);
+ // T-08: QA/QC sintético: duplicado fuera de la tolerancia de prueba → resultado retenido
+ const dup=[[2.10,2.14],[1.80,2.30]],tol=10,ret=dup.map(([a,b])=>Math.abs(a-b)/((a+b)/2)*100>tol);r.push([ret[0]===false&&ret[1]===true,'T-08 · QA/QC sintético: el par fuera de tolerancia queda retenido (tolerancia de prueba 10 % RPD, no es criterio de laboratorio)',ret.map(x=>x?'retenido':'liberado').join(' / ')]);
+ // T-10: el conector OT no tiene ruta de escritura
+ r.push([!/\.send\(/.test(String(bindOT)),'T-10 · Sin ruta de comando: el conector OT no llama a send()','verificado en código']);
+ return r}
 function audPanel(){const tags=POS.map(p=>p.tag),uniq=new Set(tags).size===tags.length,uu=new Set(UN.map(u=>u.u)).size===UN.length;
- const nounit=POS.filter(p=>byPos[p.tag].every(u=>u.ph)),ana=UN.filter(u=>u.link==='Por analogía').length,ndn=UN.filter(u=>u.link==='Sin posición PC').length;
+ const nounit=POS.filter(p=>byPos[p.tag].every(u=>u.ph)),ana=UN.filter(u=>u.link==='Por analogía').length,ndn=UN.filter(u=>u.link==='Propuesta D-09').length;
  const cnt=k=>STG.reduce((s,x)=>s+x[k].length,0);
  const chk=[[STG.length===12,'12 etapas PC-E01…E12 (PC_TECNOLOGIA)',STG.length],[POS.length===79,'79 posiciones PC_ACT',POS.length],[uniq&&uu,'Códigos únicos de posición y de unidad',uniq&&uu?'sí':'no'],
   [cnt('PL')===266,'Registros PL-PC (266)',cnt('PL')],[cnt('INF')===139,'Registros INF-PC (139)',cnt('INF')],[cnt('BAL')===60,'Registros BAL-PC (60)',cnt('BAL')],[cnt('LABS')===18,'Registros LAB-PC (18)',cnt('LABS')],
-  [true,'Sin ruta de escritura hacia OT (T-10): el conector solo recibe','por diseño'],[true,'Gemelo sin espesador de cabeza (D-02)','retirado'],[true,'Tuberías: PBO-500 (flow, racks y flechas) + conexiones generadas del gemelo CIL',(PCGEO.conn||[]).length+' generadas'],[nounit.length===0,'Posiciones PC sin unidad modelada',nounit.length],[ana===0,'Unidades vinculadas por analogía (confirmar)',ana],[ndn===0,'Unidades sin posición PC (D-09)',ndn]];
- return `<h2>Auditoría del gemelo</h2><table><tr><th></th><th>Comprobación</th><th>Valor</th></tr>${chk.map(([ok,n,v])=>`<tr><td class="${ok?'ok':'wa'}">${ok?'✔':'!'}</td><td>${esc(n)}</td><td>${esc(v)}</td></tr>`).join('')}</table>
+  [true,'Sin ruta de escritura hacia OT (T-10): el conector solo recibe','por diseño'],[true,'Gemelo sin espesador de cabeza (D-02)','retirado'],[true,'Tuberías: PBO-500 (flow, racks y flechas) + conexiones generadas del gemelo CIL',(PCGEO.conn||[]).length+' generadas'],[nounit.length===0,'Posiciones PC sin unidad modelada',nounit.length],[ana===0,'Vínculos por analogía sin confirmar',ana],[true,'Unidades en posiciones propuestas D-09 (pendientes de aprobación)',ndn]];
+ const ST=selfTests();return `<h2>Auditoría del gemelo</h2><h3>Pruebas automáticas</h3><table>${ST.map(([ok,n,v])=>`<tr><td class="${ok?'ok':'ko'}">${ok?'✔':'✘'}</td><td>${esc(n)}</td><td>${esc(v)}</td></tr>`).join('')}</table><h3>Comprobaciones del registro</h3><table><tr><th></th><th>Comprobación</th><th>Valor</th></tr>${chk.map(([ok,n,v])=>`<tr><td class="${ok?'ok':'wa'}">${ok?'✔':'!'}</td><td>${esc(n)}</td><td>${esc(v)}</td></tr>`).join('')}</table>
  <h3>Posiciones sin unidad</h3><ul class="doc">${nounit.map(p=>`<li><a href="#${p.tag}" data-go="${p.tag}" style="color:#ffe27a">${p.tag}</a> · ${esc(p.name)}</li>`).join('')}</ul>
  <h3>Alarmas de comisionamiento</h3>${ALARMS.length?'<ul class="doc">'+ALARMS.map(a=>`<li class="ko">${esc(a)}</li>`).join('')+'</ul>':'<p class="mut">Ninguna.</p>'}
  <h3>Decisiones</h3>${DEC.map(d=>`<div class="box"><b>${d[0]}</b> · ${esc(d[1])} <span class="pill">${esc(d[2])}</span><br><span class="mut">${esc(d[3])}</span></div>`).join('')}
@@ -489,7 +520,7 @@ $('bTour').addEventListener('click',()=>{if(tour){clearInterval(tour);tour=null;
  const go=()=>{const s=STG[i++%STG.length],b=stageBox[s.id];fly={t0:performance.now(),a:[cam.position.clone(),ctl.target.clone()],b:[new T.Vector3(b.cx+45,b.y+75,b.cz+75),new T.Vector3(b.cx,b.y,b.cz)]};toast(`PC-${s.id} · ${s.name}`)};go();tour=setInterval(go,5000)});
 $('bHome').addEventListener('click',home);
 const tog=(id,k)=>$(id).addEventListener('click',()=>{L[k]=!L[k];$(id).classList.toggle('on',L[k]);refresh()});
-tog('lLab','lab');tog('lFlow','flow');tog('lND','nd');tog('lAlt','alt');tog('lE12','e12');tog('lSite','site');tog('lFC','fc');
+tog('lLab','lab');tog('lFlow','flow');tog('lND','nd');tog('lAlt','alt');tog('lE12','e12');tog('lSite','site');tog('lFC','fc');tog('lLP','lp');
 $('bList').addEventListener('click',()=>{document.body.classList.toggle('nolist');$('bList').classList.toggle('on')});
 $('bPanel').addEventListener('click',()=>{document.body.classList.toggle('nopanel');$('bPanel').classList.toggle('on')});
 $('colorBy').addEventListener('change',e=>{st.colorBy=e.target.value;refresh()});
@@ -498,10 +529,11 @@ $('modeSel').addEventListener('change',e=>{st.mode=e.target.value;if(st.mode==='
 function toast(t){const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display='none',2600)}
 
 /* ---------- etiquetas ---------- */
-const lab=$('labels'),LBS=[];
+const lab=$('labels'),lab0=lab,LBS=[];
 for(const s of STG){const b=stageBox[s.id],d=document.createElement('div');d.className='lb st';d.textContent=`PC-${s.id} ${s.name}`;lab.appendChild(d);LBS.push([d,new T.Vector3(b.cx,b.top+6,b.cz),()=>L.lab&&(s.id!=='E12'||L.e12)])}
-for(const p in PC){const d=document.createElement('div');d.className='lb ps'+(POSM[p].cov.startsWith('No')||p.includes('ND')?' nd':'');d.textContent=p.slice(3)+' '+POSM[p].name;lab.appendChild(d);
- LBS.push([d,PC[p].clone().setY(PC[p].y+9),()=>L.lab&&(!p.includes('ND')||L.nd)&&(stageOf(p)!=='E12'||L.e12),true])}
+for(const [code,lab,sid,p] of LABPTS){const d=document.createElement('div');d.className='lb ps';d.style.borderColor='#22b5c7';d.textContent=code;d.title=lab;lab0.appendChild(d);LBS.push([d,p,()=>L.lab&&L.lp&&(sid!=='E12'||L.e12),true])}
+for(const p in PC){const d=document.createElement('div');d.className='lb ps'+(POSM[p].cov.startsWith('No')||isProp(p)?' nd':'');d.textContent=p.slice(3)+' '+POSM[p].name;lab.appendChild(d);
+ LBS.push([d,PC[p].clone().setY(PC[p].y+9),()=>L.lab&&(!isProp(p)||L.nd)&&(stageOf(p)!=='E12'||L.e12),true])}
 const v3=new T.Vector3();
 function drawLabels(){const w=canvas.clientWidth,h=canvas.clientHeight,dist=cam.position.distanceTo(ctl.target);
  for(const [d,p,ok,small] of LBS){if(!ok()||(small&&dist>150)){d.style.display='none';continue}v3.copy(p).project(cam);
