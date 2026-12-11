@@ -4,7 +4,7 @@ Repositorio de documentación técnica compartida.
 
 ## Contenido
 
-### [`gemelo/`](gemelo/) — Gemelo digital PC · PRELIX + CIL (PC-GD-001 R05)
+### [`gemelo/`](gemelo/) — Gemelo digital PC · PRELIX + CIL (PC-GD-001 R06)
 
 Gemelo 3D autónomo ([gemelo/index.html](gemelo/index.html)) con las 12 etapas, 79 posiciones, 312 unidades y 501 interconexiones, cada una con el diseño 3D real, la ubicación y las tuberías de los gemelos base, sobre el sitio del PBO-500 y sin espesador, escenarios D-01, auditoría y conexión OT de solo lectura. Se regenera desde los registros con `python3 gemelo/fuente/build.py`.
 
