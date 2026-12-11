@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemelo digital PC · PRELIX + CIL</title>
+<meta name="claude:search" content="Gemelo digital 3D de una planta de oro PRELIX + CIL de 500 t/d con 12 etapas, 79 posiciones de activo y 297 unidades. Se recorre la planta en 3D, se abre la ficha de cada activo con su trazabilidad y documentos, se comparan escenarios de prelixiviación frente a CIL directo y se audita la cobertura. Consola oscura tipo sala de control con señalética amarilla.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1316;--pn:rgba(14,20,24,.93);--pn2:#121b20;--ln:#24323b;--ink:#e6ecef;--mut:#93a3ad;--y:#f2c014;--au:#e1b12c;--cy:#22b5c7;--ok:#3ecf8e;--ko:#ff6b5b;--or:#ff9a3c;--f:Barlow,system-ui,sans-serif;--fc:'Barlow Condensed','Arial Narrow',Barlow,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.45 var(--f);overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+button{background:#18232a;border:1px solid var(--ln);border-radius:6px;padding:6px 10px;cursor:pointer;min-height:34px}
+button:hover{border-color:#3b5260}button.on{background:#2c2610;border-color:var(--y);color:#ffe27a}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--y);outline-offset:1px}
+select,input[type=text],input[type=search]{background:#0a0f12;border:1px solid var(--ln);border-radius:6px;padding:7px 9px;font-size:16px;width:100%}
+h2,h3{font-family:var(--fc);margin:.2em 0 .3em;font-weight:600;letter-spacing:.2px}h2{font-size:22px}h3{font-size:17px;color:var(--y)}
+table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px solid #1d2930;padding:5px 6px;text-align:left;vertical-align:top}th{color:var(--mut);font-weight:500}
+.mut{color:var(--mut)}.tag{font:600 12px var(--fc);padding:1px 6px;border-radius:4px;background:#1d2a31;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;padding:1px 7px;border-radius:10px;border:1px solid var(--ln);white-space:nowrap}
+.sim{color:#ffb86b}.live{color:var(--ok)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;z-index:0}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.lb{position:absolute;transform:translate(-50%,-100%);white-space:nowrap;pointer-events:none}
+.lb.st{font:700 15px var(--fc);color:#111;background:var(--y);padding:2px 8px;border-radius:4px}
+.lb.ps{font:600 11.5px var(--fc);color:#dfe8ec;background:#0d1418d9;border:1px solid #33464f;padding:0 5px;border-radius:3px}
+.lb.ps.nd{border-color:var(--ko);color:#ffc2bb;border-style:dashed}
+.lb.sel{font:600 12px var(--fc);background:#2c2610;border:1px solid var(--y);color:#ffe27a;padding:1px 6px;border-radius:3px}
+header{position:fixed;left:0;right:0;top:0;display:flex;gap:14px;align-items:center;padding:8px 12px;background:linear-gradient(#0d1316f5,#0d1316d0);border-bottom:1px solid var(--ln);z-index:5}
+.brand{display:flex;flex-direction:column;line-height:1.1;flex:none}
+.brand b{font:700 21px var(--fc)}.brand b i{font-style:normal;color:var(--y)}.brand span{color:var(--mut);font-size:12.5px}
+#kpis{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.kpi{flex:none;padding:2px 10px;border-left:2px solid var(--ln);display:flex;flex-direction:column;min-width:92px}
+.kpi span{font-size:12px;color:var(--mut)}.kpi b{font:600 18px var(--fc);white-space:nowrap}
+#modeSel{width:auto;font-size:14px;padding:6px 8px}
+</style>
+<header>
+  <div class="brand"><b>Gemelo digital <i>PC</i> · PRELIX + CIL</b><span>PC-GD-001 R00 · gobernado por PC-MASTER-001 R00 · 500 t/d de referencia</span></div>
+  <div id="kpis"></div>
+  <select id="modeSel" aria-label="Modo del gemelo">
+    <option value="sombra">Modo sombra (solo lectura)</option>
+    <option value="comis">Comisionamiento virtual</option>
+    <option value="asesor">Asesor (escenarios)</option>
+    <option value="super" disabled>Supervisión autorizada (bloqueado)</option>
+  </select>
+</header>
+
+<style>
+aside{position:fixed;top:62px;bottom:58px;background:var(--pn);border:1px solid var(--ln);border-radius:8px;z-index:4;display:flex;flex-direction:column;backdrop-filter:blur(6px)}
+#left{left:10px;width:320px}#right{right:10px;width:420px}
+.nolist #left{display:none}.nopanel #right{display:none}
+.lh{padding:10px;border-bottom:1px solid var(--ln);display:grid;gap:8px}
+#count{font-size:12px;color:var(--mut)}
+#list{overflow:auto;flex:1;padding:4px 6px 10px}
+details{border-bottom:1px solid #1a252b}summary{cursor:pointer;padding:8px 4px;display:flex;gap:8px;align-items:center;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+.st{font:700 13px var(--fc);background:var(--y);color:#111;border-radius:4px;padding:1px 6px;flex:none}.ct{margin-left:auto;color:var(--mut);font-weight:400;font-size:12px}
+.pos{display:grid;grid-template-columns:10px auto 1fr auto;gap:7px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:6px;padding:5px 6px;min-height:32px}
+.pos:hover{background:#ffffff0a}.pos.sel{background:#2c2610}
+.dot{width:10px;height:10px;border-radius:50%}
+.pos .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+<aside id="left" aria-label="Activos por etapa">
+  <div class="lh">
+    <input id="q" type="search" placeholder="Buscar TAG PC, unidad, AU500-ACT, TAG CIL o nombre" aria-label="Buscar">
+    <div id="count"></div>
+  </div>
+  <div id="list"></div>
+</aside>
+
+<style>
+.tabs{display:flex;gap:4px;padding:8px;border-bottom:1px solid var(--ln);flex-wrap:wrap}
+.tabs button{padding:5px 9px;min-height:32px;font-size:13px}
+#panel{overflow:auto;flex:1;padding:10px 12px 16px}
+.kv{display:grid;grid-template-columns:118px 1fr;gap:3px 10px;font-size:13px;margin:6px 0 10px}.kv div:nth-child(odd){color:var(--mut)}
+.box{border:1px solid var(--ln);border-radius:6px;padding:8px 10px;margin:8px 0;background:#0f171b}
+.warn{border-color:#5a4a12;background:#1d1808}
+.bars .r{display:grid;grid-template-columns:150px 1fr 54px;gap:8px;align-items:center;margin:5px 0;font-size:13px}
+.bars .t{height:16px;background:#1a252b;border-radius:3px;position:relative;overflow:hidden}
+.bars .f{position:absolute;inset:0 auto 0 0;background:var(--cy)}
+.bars .band{position:absolute;top:0;bottom:0;background:#ffffff26;border-left:1px solid #fff8;border-right:1px solid #fff8}
+.sl{display:grid;grid-template-columns:1fr 64px;gap:2px 8px;align-items:center;margin:6px 0;font-size:13px}.sl input{grid-column:1/3;width:100%}
+.ok{color:var(--ok)}.ko{color:var(--ko)}.wa{color:var(--y)}
+ul.doc{margin:4px 0 8px;padding-left:18px;font-size:13px}ul.doc li{margin:2px 0}
+svg text{font-family:var(--f)}
+</style>
+<aside id="right" aria-label="Ficha">
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="panel"></div>
+</aside>
+
+<style>
+footer{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;align-items:center;padding:8px 10px;background:linear-gradient(#0d1316c0,#0d1316f5);border-top:1px solid var(--ln);z-index:5;overflow-x:auto;scrollbar-width:none}
+footer button{flex:none;font-size:13px}footer select{width:auto;flex:none;font-size:14px;padding:6px 8px}
+footer .sep{width:1px;height:22px;background:var(--ln);flex:none}
+#legend{position:fixed;left:342px;bottom:66px;z-index:4;background:var(--pn);border:1px solid var(--ln);border-radius:8px;padding:6px 10px;font-size:12.5px;display:flex;gap:10px;flex-wrap:wrap;max-width:calc(100vw - 790px)}
+.nolist #legend{left:10px}
+#legend span{display:flex;align-items:center;gap:5px}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#2c2610;border:1px solid var(--y);color:#ffe27a;padding:6px 12px;border-radius:6px;z-index:9;display:none;font-size:13px}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:var(--bg);z-index:20;font:600 18px var(--fc);color:var(--mut)}
+@media(max-width:900px){#left{width:min(320px,calc(100vw - 20px))}#right{width:calc(100vw - 20px);top:auto;height:46vh}#legend{display:none}}
+</style>
+<footer>
+  <button id="bList" class="on">☰ Activos</button>
+  <button id="bPanel" class="on">▤ Ficha</button>
+  <span class="sep"></span>
+  <select id="colorBy" aria-label="Colorear por">
+    <option value="cov">Color: cobertura en gemelos</option>
+    <option value="link">Color: vínculo con posición PC</option>
+    <option value="cond">Color: condición en gemelo base</option>
+    <option value="stage">Color: etapa</option>
+  </select>
+  <select id="scen" aria-label="Escenario D-01">
+    <option value="S2">D-01: PRELIX 4 + CIL 8 (PBO B-1)</option>
+    <option value="S1">D-01: PRELIX 2 + CIL 6 (gemelo CIL R-018)</option>
+    <option value="S0">D-01: CIL directo 6</option>
+  </select>
+  <span class="sep"></span>
+  <button id="lLab" class="on">Etiquetas</button>
+  <button id="lFlow" class="on">Flujos</button>
+  <button id="lND" class="on">Sin posición PC</button>
+  <button id="lAlt" class="on">Alternativas</button>
+  <button id="lE12" class="on">PC-E12 opcional</button>
+  <span class="sep"></span>
+  <button id="bTour">▶ Recorrido</button>
+  <button id="bHome">⌂ Vista general</button>
+</footer>
+<div id="legend"></div>
+<div id="toast" role="status"></div>
+<div id="labels"></div>
+<canvas id="c" aria-label="Modelo 3D de la planta"></canvas>
+<div id="load">Construyendo el gemelo PC…</div>
+
+<script>/*__THREE__*/</script>
+<script>const PCDATA=/*__DATA__*/;</script>
+<script>
+{
+const T=window.THREE, D=PCDATA, $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(x,d=1)=>Number(x).toLocaleString('es',{minimumFractionDigits:d,maximumFractionDigits:d});
+
+/* ---------- datos y gobernanza ---------- */
+const STG=D.stages, POS=D.positions, UN=D.units;
+const POSM=Object.fromEntries(POS.map(p=>[p.tag,p]));
+const NDNAME={'PC-E04-ND':'Sin posición PC · desbaste y espesador de cabeza','PC-E11-ND':'Sin posición PC · aire de proceso, aire comprimido y O₂','PC-E12-ND':'Sin posición PC · refinación química de sala de oro'};
+for(const k in NDNAME) POSM[k]={tag:k,name:NDNAME[k],orig:'—',ft:'—',cov:'Unidades sin posición PC (decisión D-09)',obs:'',reg:'',nd:true};
+const byPos={};for(const u of UN)(byPos[u.pos]??=[]).push(u);
+// marcadores de posiciones sin unidad en los gemelos base
+for(const p of POS) if(!byPos[p.tag]) byPos[p.tag]=[{u:p.tag+'-PH',pos:p.tag,link:'Sin desarrollar',name:p.name+' (por modelar)',model:'FT pendiente',qty:'ND',kw:'ND',cond:'—',pbo:'',uid:'',cil:'',cst:'',usd:'',note:'Posición del expediente sin unidad física en los gemelos base',ph:true,fc:!!p.reg}];
+const ALLU=Object.values(byPos).flat();
+const DEC=[
+ ['D-01','Tren PRELIX y CIL (número de reactores)','Abierta','Escenarios en el gemelo: CIL directo 6, PRELIX 2 + CIL 6 y PRELIX 4 + CIL 8.',['PC-E04-01','PC-E05-01','PC-E05-02']],
+ ['D-02','Espesador de cabeza','Cerrada por el expediente','No se presupone espesador de cabeza; THK-301 y 217 quedan como alternativa.',['PC-E04-ND']],
+ ['D-03','Cono 104','Abierta','Hidráulico o de resortes; plano certificado pendiente.',['PC-E02-02']],
+ ['D-04','Criba de desbaste','Abierta','Sin posición PC; conciliar DZS0918 con DZS1225.',['PC-E04-ND']],
+ ['D-05','Tolva de finos y alimentación a molienda','Abierta','TF-001 y FDR-201 vinculadas por analogía.',['PC-E01-02','PC-E01-03']],
+ ['D-06','Aire u O₂ en PRELIX y CIL','Abierta','Sistema de aire sin posición PC.',['PC-E11-ND','PC-E04-01','PC-E05-02']],
+ ['D-07','Elución','Cerrada por el expediente','Zadra a presión controlada; no se fijan presión ni temperatura.',['PC-E07-01','PC-E07-02']],
+ ['D-08','Tratamiento de efluentes','Abierta','Tecnología pendiente de pruebas y permiso.',['PC-E10-06']],
+ ['D-09','Unidades sin posición PC','Nueva','Crear posiciones o confirmar exclusión.',['PC-E04-ND','PC-E11-ND','PC-E12-ND']],
+ ['D-10','Sala de oro','Cerrada por el expediente','Interfaz opcional; capa que se puede apagar.',['PC-E12-01','PC-E12-02','PC-E12-03','PC-E12-04','PC-E12-05']]];
+
+/* ---------- escena ---------- */
+const canvas=$('c');
+const R=new T.WebGLRenderer({canvas,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+const S=new T.Scene();S.background=new T.Color(0x0d1316);S.fog=new T.Fog(0x0d1316,420,900);
+const cam=new T.PerspectiveCamera(45,1,0.5,2500);
+const ctl=new window.THREE_OrbitControls(cam,canvas);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*0.47;ctl.minDistance=8;ctl.maxDistance=700;
+S.add(new T.HemisphereLight(0xcfe3ff,0x2a2a22,0.9));
+const sun=new T.DirectionalLight(0xfff1d6,1.6);sun.position.set(160,240,120);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-320,right:320,top:220,bottom:-220,far:700});S.add(sun);
+const ground=new T.Mesh(new T.PlaneGeometry(1600,1200),new T.MeshStandardMaterial({color:0x2b2f2a,roughness:1}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;S.add(ground);
+const grid=new T.GridHelper(1600,160,0x3a4036,0x30352f);grid.position.y=0.02;S.add(grid);
+
+const M=(c,o={})=>new T.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:.35},o));
+const MAT={steel:M(0x8c969c,{metalness:.6}),dark:M(0x3c454b),yel:M(0xf2c014,{roughness:.5}),conc:M(0x9a9a92,{roughness:.95,metalness:0}),rub:M(0x1c1c1c,{roughness:.9})};
+const SC=['#f59e0b','#fb7185','#a3e635','#22b5c7','#3b82f6','#a78bfa','#f97316','#eab308','#ef4444','#94a3b8','#c084fc','#e1b12c'];
+
+/* tipos de geometría por nombre */
+function kind(u){const n=(u.name+' '+(POSM[u.pos]?.name||'')).toLowerCase();
+ const t=[['patio rom|acopio','pile'],['tolva','hopper'],['trituradora|chancadora','crusher'],['correa|faja|transportador|banda','belt'],['molino','mill'],['hidrocicl','cyclone'],
+ ['espesador|clarificaci','thick'],['prensa','press'],['filtro','filter'],['horno|mufla|crisol','kiln'],['columna|zadra','column'],['celda|ánodo|cátodo','cell'],['criba|malla|clasificador','screen'],
+ ['reactor|tanque|pulmón|agitad|recipiente|depósito|acondicionamiento|lavado|temple|columna de lavado','tank'],
+ ['bomba|airlift|air-lift|eductor|transferencia','pump'],['subestación|transformador|celdas de media|compensación','sub'],
+ ['rectificador|tablero|ccm|mcc|plc|hmi|ups|variador|baterías|gabinete|e/s|control','cab'],['compresor|soplador|secador|aire','comp'],
+ ['laboratorio|taller|almacén|bóveda|sala|custodia|trazabilidad|lims|historiador|gemelo','bldg'],
+ ['colector de polvo|depurador|extracción|extractor|ventila|campana|captación|lavador','stack'],['sumidero|cubeto|drenaje|contención|piso','pit'],
+ ['muestre|instrument|medición|analizador|detección|monitoreo|densidad|aforo|pesaje|báscula|balanza|toma','inst'],
+ ['separador|detector de metales','mag'],['moldes|pinzas|utillaje|placas|equipo auxiliar','tool']];
+ for(const [r,k] of t) if(new RegExp(r).test(n)) return k; return 'box';}
+const SIZE={pile:[14,10],hopper:[7,7],crusher:[6,5],belt:[18,2.4],mill:[12,6],cyclone:[4,4],thick:[16,16],press:[10,5],filter:[4,4],kiln:[12,4],column:[3,3],cell:[5,3],screen:[6,3.5],
+ tank:[6,6],pump:[3,2.5],sub:[8,6],cab:[4,1.6],comp:[5,3],bldg:[12,9],stack:[3,3],pit:[3.5,3.5],inst:[1.8,1.8],mag:[3,3],tool:[2.5,2.5],box:[4,3]};
+function bigTank(u){return /^(PRE|CIL)-0/.test(u.pbo)||/^(PL-|221-)/.test(u.cil)}
+function geo(k,u,m){const g=new T.Group();const add=(geom,mat,x,y,z,rx=0,rz=0)=>{const o=new T.Mesh(geom,mat);o.position.set(x,y,z);o.rotation.x=rx;o.rotation.z=rz;o.castShadow=o.receiveShadow=true;g.add(o);return o};
+ const cyl=(r,h,seg=28,rt)=>new T.CylinderGeometry(rt??r,r,h,seg),box=(a,b,c)=>new T.BoxGeometry(a,b,c);
+ switch(k){
+ case 'pile':add(new T.ConeGeometry(6,5,20),M(0x7b6a55,{roughness:1,metalness:0}),0,2.5,0);add(new T.ConeGeometry(4,3.4,18),M(0x86745d,{roughness:1,metalness:0}),4.5,1.7,2);break;
+ case 'hopper':for(const [x,z] of [[-2.2,-2.2],[2.2,-2.2],[-2.2,2.2],[2.2,2.2]])add(box(.3,5,.3),MAT.steel,x,2.5,z);add(new T.CylinderGeometry(3.4,1,4,4,1,true),m,0,6.5,0).rotation.y=Math.PI/4;break;
+ case 'crusher':add(box(4,3,3),m,0,2,0);add(box(4.6,.6,3.6),MAT.dark,0,.3,0);for(const s of [-1,1])add(cyl(1.4,.35,24),MAT.dark,0,2.6,s*1.9,Math.PI/2);break;
+ case 'belt':{const L=16,o=add(box(L,.35,1.4),m,0,3.2,0,0,Math.atan2(4,L));add(box(L,.08,1.1),MAT.rub,0,3.45,0,0,Math.atan2(4,L));for(const x of [-6,-2,2,6])add(box(.25,1.5+(x+8)*.25,.25),MAT.steel,x,(1.5+(x+8)*.25)/2,0);break}
+ case 'mill':add(cyl(2.4,7.5,32),m,0,3.4,0,0,Math.PI/2);for(const x of [-3,3])add(box(1.2,2.2,3),MAT.conc,x*1.15,1.1,0);add(box(2.4,2,2),MAT.dark,5.4,1.2,0);break;
+ case 'cyclone':for(let i=0;i<3;i++){const a=i*2.1;add(cyl(.45,1.4,16),m,Math.cos(a)*.9,4.6,Math.sin(a)*.9);add(new T.ConeGeometry(.45,1.8,16),m,Math.cos(a)*.9,3,Math.sin(a)*.9,Math.PI)}add(box(3,.3,3),MAT.yel,0,3.6,0);for(const [x,z] of [[-1.2,-1.2],[1.2,1.2],[-1.2,1.2],[1.2,-1.2]])add(box(.2,3.6,.2),MAT.steel,x,1.8,z);break;
+ case 'thick':add(cyl(7.5,3.5,48),m,0,1.75,0);add(new T.ConeGeometry(7.5,1.5,48),MAT.dark,0,-.2,0,Math.PI);add(box(15,.4,1),MAT.yel,0,4,0);add(cyl(.6,1.4,16),MAT.dark,0,4.8,0);break;
+ case 'press':add(box(8,2.6,2.6),m,0,2.3,0);for(let i=-3.5;i<=3.5;i+=.5)add(box(.08,2.4,2.5),MAT.dark,i,2.3,0);add(box(9,.5,3.4),MAT.steel,0,.6,0);break;
+ case 'filter':add(cyl(1.2,2.6,20),m,0,1.3,0);break;
+ case 'kiln':add(cyl(1.3,10,28),m,0,2.6,0,0,Math.PI/2+.05);for(const x of [-3.5,3.5])add(box(1.2,1.6,2.4),MAT.conc,x,.8,0);break;
+ case 'column':add(cyl(.9,7,24),m,0,3.8,0);add(new T.SphereGeometry(.9,20,10,0,Math.PI*2,0,Math.PI/2),m,0,7.3,0);add(box(2.4,.3,2.4),MAT.steel,0,.15,0);break;
+ case 'cell':add(box(4,1.8,2.2),m,0,1.4,0);add(box(4.2,.15,2.4),MAT.dark,0,2.35,0);break;
+ case 'screen':add(box(4.6,.8,2.4),m,0,2.6,0,0,-.25);for(const x of [-1.8,1.8])add(box(.25,2.2+x*.2,2),MAT.steel,x,(2.2+x*.2)/2,0);break;
+ case 'tank':{const big=bigTank(u),r=big?3.25:1.6,h=big?7:3.2;add(cyl(r,h,40),m,0,h/2+.3,0);add(cyl(r+.15,.3,40),MAT.conc,0,.15,0);
+   if(big){add(box(2*r+.6,.3,.9),MAT.yel,0,h+.6,0);add(box(1.1,1.1,1.1),MAT.dark,0,h+1.3,0);}else add(box(.8,.8,.8),MAT.dark,0,h+.7,0);break}
+ case 'pump':add(box(1.8,.9,1),m,0,.75,0);add(cyl(.5,.7,16),MAT.dark,1.2,.75,0,Math.PI/2);add(box(2.6,.3,1.3),MAT.conc,.3,.15,0);break;
+ case 'sub':add(box(6,3,4),m,0,1.5,0);for(let i=-2.5;i<=2.5;i+=.5)add(box(.06,2.4,4.3),MAT.dark,i,1.5,0);break;
+ case 'cab':add(box(3.2,2.2,.9),m,0,1.1,0);add(box(3.2,.1,.95),MAT.dark,0,1.6,.0);break;
+ case 'comp':add(box(3.6,1.8,2),m,0,.9,0);add(cyl(.6,2.2,16),MAT.dark,1.4,2,0,0,Math.PI/2);break;
+ case 'bldg':add(box(11,5,8),m,0,2.5,0);add(box(11.6,.4,8.6),MAT.dark,0,5.2,0);add(box(2,2.6,.1),MAT.dark,0,1.3,4.05);break;
+ case 'stack':add(box(2.2,2.2,2.2),m,0,1.1,0);add(cyl(.4,5,14),MAT.steel,0,4.6,0);break;
+ case 'pit':add(box(3,.4,3),MAT.conc,0,.2,0);add(box(2.2,.45,2.2),m,0,.25,0);break;
+ case 'inst':add(box(.15,1.6,.15),MAT.steel,0,.8,0);add(new T.SphereGeometry(.45,16,12),m,0,1.9,0);break;
+ case 'mag':add(box(2.4,.6,1.8),m,0,4,0);add(box(.2,4,.2),MAT.steel,-1,2,0);add(box(.2,4,.2),MAT.steel,1,2,0);break;
+ case 'tool':add(box(2,.9,1.2),m,0,.45,0);break;
+ default:add(box(3,1.8,2.2),m,0,.9,0);}
+ return g;}
+
+/* ---------- distribución en planta ---------- */
+const ROWS=[['E01','E02','E03','E04','E05'],['E10','E06','E07','E08','E09','E12'],['E11']];
+const stageOf=p=>p.slice(3,6);
+const units3D=[],posCenter={},stageBox={};
+let zc=-150;
+for(const row of ROWS){let x=-260,rowD=0;const pads=[];
+ for(const sid of row){
+  const us=ALLU.filter(u=>stageOf(u.pos)===sid).sort((a,b)=>a.pos.localeCompare(b.pos)||a.u.localeCompare(b.u));
+  const area=us.reduce((s,u)=>{const [w,d]=SIZE[kind(u)];return s+(w+3)*(d+3)},0);
+  const W=Math.max(34,Math.sqrt(area*1.6));let cx=0,cz=0,rowH=0;const place=[];
+  for(const u of us){const [w,d]=SIZE[kind(u)];if(cx+w>W&&cx>0){cx=0;cz+=rowH+3;rowH=0}place.push([u,cx+w/2,cz+d/2]);cx+=w+3;rowH=Math.max(rowH,d)}
+  const Dp=cz+rowH;pads.push({sid,x,W,Dp,place});x+=W+22;rowD=Math.max(rowD,Dp)}
+ {const sh=-(x-22+260)/2-(-260);for(const p of pads)p.x+=sh}
+ for(const p of pads){const ox=p.x+6,oz=zc+6;
+  const pad=new T.Mesh(new T.BoxGeometry(p.W+12,.3,p.Dp+12),M(0x5f625d,{roughness:.95,metalness:0}));pad.position.set(p.x+(p.W+12)/2,.15,zc+(p.Dp+12)/2);pad.receiveShadow=true;S.add(pad);
+  const edge=new T.LineSegments(new T.EdgesGeometry(pad.geometry),new T.LineBasicMaterial({color:new T.Color(SC[+p.sid.slice(1)-1])}));edge.position.copy(pad.position);edge.position.y+=.02;S.add(edge);
+  stageBox[p.sid]={x0:p.x,x1:p.x+p.W+12,z0:zc,z1:zc+p.Dp+12,cx:p.x+(p.W+12)/2,cz:zc+(p.Dp+12)/2,pad,edge};
+  for(const [u,px,pz] of p.place){const k=kind(u),mat=M(0x888888);const g=geo(k,u,mat);g.position.set(ox+px,.3,oz+pz);
+   if(k==='belt'||k==='mill'||k==='kiln'||k==='press')g.rotation.y=0;g.userData.u=u;u.obj=g;u.mat=mat;u.k=k;
+   if(u.ph){const bb=new T.Box3().setFromObject(g),sz=bb.getSize(new T.Vector3());const e=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(sz.x+1,sz.y+1,sz.z+1)),new T.LineDashedMaterial({color:0xff6b5b,dashSize:.6,gapSize:.4}));e.computeLineDistances();e.position.y=sz.y/2;g.add(e)}
+   S.add(g);units3D.push(g);(posCenter[u.pos]??=[]).push(g.position)}}
+ zc+=rowD+40;}
+const PC=Object.fromEntries(Object.entries(posCenter).map(([k,a])=>{const v=new T.Vector3();a.forEach(p=>v.add(p));v.divideScalar(a.length);return [k,v]}));
+
+/* ---------- flujos entre etapas ---------- */
+const FLOWS=[['E01','E02','Mineral dosificado',0x8d7b66],['E02','E03','Mineral triturado',0x8d7b66],['E03','E04','Pulpa clasificada',0xd8842f],['E04','E05','Pulpa acondicionada',0xd8842f],
+ ['E05','E06','Carbón cargado',0xd946ef],['E06','E07','Carbón preparado',0xd946ef],['E07','E08','Eluato',0x10d9a0],['E08','E12','Producto',0xe1b12c],['E07','E09','Carbón descargado',0xd946ef],
+ ['E09','E05','Carbón regenerado',0xd946ef],['E05','E10','Pulpa residual',0xa3a3a3],['E10','E03','Agua según calidad y permisos',0x2f80ed],['E11','E05','Servicios',0xa78bfa],['E11','E07','Servicios',0xa78bfa],['E11','E01','Servicios',0xa78bfa],['E11','E10','Servicios',0xa78bfa]];
+const flowG=new T.Group();S.add(flowG);const parts=[];
+for(const [a,b,n,c] of FLOWS){const A=stageBox[a],B=stageBox[b];const p0=new T.Vector3(A.cx,1,A.cz),p3=new T.Vector3(B.cx,1,B.cz);
+ const mid=p0.clone().lerp(p3,.5);mid.y=18+p0.distanceTo(p3)*.08;const cur=new T.QuadraticBezierCurve3(p0,mid,p3);
+ const tube=new T.Mesh(new T.TubeGeometry(cur,48,.35,8),new T.MeshBasicMaterial({color:c,transparent:true,opacity:.45}));flowG.add(tube);
+ for(let i=0;i<6;i++){const s=new T.Mesh(new T.SphereGeometry(.9,10,8),new T.MeshBasicMaterial({color:c}));s.userData={cur,t:i/6};flowG.add(s);parts.push(s)}}
+
+/* ---------- color y capas ---------- */
+const COV={'Sí, en ambos':'#3ecf8e','Sí, solo PBO-500':'#3b82f6','Sí, solo gemelo CIL':'#22b5c7','No desarrollado':'#ff6b5b'};
+const LINK={'Directa':'#3ecf8e','Por analogía':'#f2c014','Sin posición PC':'#ff9a3c','Sin desarrollar':'#ff6b5b'};
+const CONDC={'Base B-1':'#3ecf8e','Paquete':'#22b5c7','Ampliado':'#3b82f6','Especializado / interfaz':'#a78bfa','Corresp. histórica':'#94a3b8','Alternativa':'#ff9a3c','Solo gemelo CIL':'#e1b12c','—':'#ff6b5b'};
+const covKey=u=>{const c=POSM[u.pos]?.cov||'';return u.pos.includes('ND')?'Sin posición PC':(Object.keys(COV).find(k=>c.startsWith(k))||'No desarrollado')};
+const L={lab:true,flow:true,nd:true,alt:true,e12:true},st={colorBy:'cov',scen:'S2',sel:null,mode:'sombra'};
+function inScen(u){const p=u.pbo||'',c=u.cil||'';
+ if(st.scen==='S2')return true;
+ if(/^PRE-0[34]$|^CIL-0[78]$/.test(p))return false;
+ if(st.scen==='S0'&&(/^PRE-0[12]$/.test(p)||/^PL-/.test(c)))return false;return true}
+function colorOf(u){switch(st.colorBy){
+ case 'link':return LINK[u.ph?'Sin desarrollar':u.link]||'#888';
+ case 'cond':return CONDC[u.cond]||'#888';
+ case 'stage':return SC[+stageOf(u.pos).slice(1)-1];
+ default:{const k=covKey(u);return k==='Sin posición PC'?'#ff9a3c':COV[k]}}}
+function refresh(){
+ for(const u of ALLU){const g=u.obj;if(!g)continue;const sid=stageOf(u.pos);
+  let vis=!(u.pos.includes('ND')&&!L.nd)&&!(sid==='E12'&&!L.e12)&&!(u.cond==='Alternativa'&&!L.alt);g.visible=vis;
+  const ghost=!inScen(u)||u.ph;u.mat.color.set(colorOf(u));u.mat.transparent=ghost;u.mat.opacity=ghost?.22:1;u.mat.depthWrite=!ghost;
+  u.mat.emissive.set(st.sel&&u.pos===st.sel?0x4a3a00:0x000000)}
+ stageBox.E12.pad.visible=stageBox.E12.edge.visible=L.e12;flowG.visible=L.flow;renderLegend();renderList();kpis()}
+function renderLegend(){const m=st.colorBy==='link'?LINK:st.colorBy==='cond'?CONDC:st.colorBy==='stage'?Object.fromEntries(STG.map((s,i)=>['PC-'+s.id,SC[i]])):{...COV,'Sin posición PC':'#ff9a3c'};
+ $('legend').innerHTML=Object.entries(m).map(([k,c])=>`<span><i class="dot" style="background:${c}"></i>${esc(k==='—'?'Por modelar':k)}</span>`).join('')+'<span class="mut">Transparente: fuera del escenario o por modelar</span>'}
+
+/* ---------- lista ---------- */
+function match(u,q){return !q||[u.u,u.pos,u.name,u.pbo,u.uid,u.cil,POSM[u.pos]?.name].join(' ').toLowerCase().includes(q)}
+function renderList(){const q=$('q').value.trim().toLowerCase();let n=0;
+ const html=STG.map((s,i)=>{const ps=Object.keys(byPos).filter(p=>stageOf(p)===s.id).sort();
+  const rows=ps.filter(p=>byPos[p].some(u=>match(u,q))||(POSM[p].name+p).toLowerCase().includes(q)).map(p=>{n++;const u0=byPos[p][0];const c=colorOf(u0);const nu=byPos[p].filter(u=>!u.ph).length;
+   return `<button class="pos${st.sel===p?' sel':''}" data-p="${p}"><i class="dot" style="background:${c}"></i><span class="tag">${esc(p.slice(3))}</span><span class="n">${esc(POSM[p].name)}</span><span class="ct">${nu}</span></button>`}).join('');
+  return rows?`<details ${q||(st.sel&&stageOf(st.sel)===s.id)?'open':''}><summary><span class="st">${s.id}</span>${esc(s.name)}<span class="ct">${ps.filter(p=>!p.includes('ND')).length} pos.</span></summary>${rows}</details>`:''}).join('');
+ $('list').innerHTML=html;$('count').textContent=`${n} posiciones visibles · ${POS.length} posiciones PC · ${UN.length} unidades`}
+$('list').addEventListener('click',e=>{const b=e.target.closest('.pos');if(!b)return;const sm=e.target.closest('summary');select(b.dataset.p,true)});
+$('q').addEventListener('input',renderList);
+
+/* ---------- señales: simuladas o en vivo (solo lectura) ---------- */
+const LIVE={},SIGN={tank:[['Nivel','%',82,3],['Agitador','A',38,2]],pump:[['Caudal','m³/h',33,2],['Corriente','A',24,1.5]],mill:[['Potencia','kW',236,8],['Carga de bolas','%',34,1]],
+ crusher:[['Corriente','A',52,4],['Temperatura de cojinete','°C',48,2]],belt:[['Carga','t/h',20.8,.8],['Velocidad','m/s',1.6,.05]],screen:[['Vibración','mm/s',4.5,.4]],cyclone:[['Presión de entrada','kPa',88,4]],
+ thick:[['Torque de rastras','%',31,3]],press:[['Ciclo','min',90,4]],kiln:[['Potencia','kW',84,5]],column:[['Estado del lote','—','en espera',0]],cell:[['Corriente','A',820,30]],
+ sub:[['Demanda','kW',1650,60]],cab:[['Estado','—','normal',0]],comp:[['Presión','bar',7.1,.2]],inst:[['Lectura','—','normal',0]],hopper:[['Nivel','%',55,5]],stack:[['ΔP de mangas','kPa',1.4,.1]]};
+let simT=0;const seedOf=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return h};
+function sigs(u){const a=SIGN[u.k]||[['Estado','—','normal',0]];const h=seedOf(u.u);
+ return a.map(([n,un,v,sd],i)=>{const key=[u.u,u.pbo,u.cil].filter(Boolean).find(k=>LIVE[k+'.'+n]!==undefined||LIVE[k]!==undefined);
+  if(key!==undefined){const val=LIVE[key+'.'+n]??LIVE[key];return [n,un,val,'live']}
+  if(typeof v!=='number')return [n,un,v,'sim'];const x=v+sd*Math.sin(simT/7+h%13+i)+sd*.5*Math.sin(simT/2.3+h%7);
+  return [n,un,inScen(u)&&!u.ph?fmt(x,v<10?2:1):'—','sim']})}
+
+/* ---------- ficha ---------- */
+const TABS=[['act','Activo'],['stg','Etapa'],['doc','Documentos'],['esc','Escenarios'],['aud','Auditoría'],['ot','Conexión OT']];
+let tab='act';
+$('tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" data-t="${k}">${n}</button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;drawPanel()}});
+function decFor(p){return DEC.filter(d=>d[4].includes(p))}
+function drawPanel(){for(const b of $('tabs').children)b.classList.toggle('on',b.dataset.t===tab);const P=$('panel');
+ if(tab==='act')P.innerHTML=actPanel();else if(tab==='stg')P.innerHTML=stgPanel();else if(tab==='doc')P.innerHTML=docPanel();
+ else if(tab==='esc'){P.innerHTML=escPanel();bindEsc()}else if(tab==='aud')P.innerHTML=audPanel();else {P.innerHTML=otPanel();bindOT()}}
+function actPanel(){const p=st.sel;if(!p)return `<h2>Gemelo de la tecnología PC</h2><p>Toque un equipo en el modelo o elija una posición en la lista. Cada posición PC-E##-## del expediente puede tener varias unidades, que vienen de los gemelos PBO-500 y CIL.</p>
+ <div class="box warn">Prediseño académico. Las señales son <b class="sim">simuladas</b> salvo que se conecte el historiador OT en modo de solo lectura. El gemelo no establece consignas, recetas químicas, secuencias de maniobra ni valores de presión o temperatura (PC-MASTER-001).</div>${stageCards()}`;
+ const P=POSM[p],us=byPos[p];const nd=p.includes('ND');
+ return `<h2>${esc(p)} · ${esc(P.name)}</h2>
+ <div class="kv"><div>Origen</div><div>${esc(P.orig)}</div><div>Ficha</div><div>${esc(P.ft)} <span class="pill">pendiente de OEM</span></div>
+ <div>Etapa</div><div>PC-${esc(stageOf(p))} · ${esc(STG.find(s=>s.id===stageOf(p)).name)}</div><div>Cobertura</div><div>${esc(P.cov)}</div>
+ ${P.reg?`<div>Registros</div><div>${esc(P.reg)}</div>`:''}${P.obs?`<div>Observaciones</div><div>${esc(P.obs)}</div>`:''}</div>
+ ${nd?'<div class="box warn">Estas unidades están modeladas en los gemelos base, pero ninguna posición del expediente PC las cubre. Hay que decidir si se crea una posición o si quedan fuera del alcance (D-09).</div>':''}
+ ${decFor(p).map(d=>`<div class="box"><b>${d[0]}</b> · ${esc(d[1])} <span class="pill">${esc(d[2])}</span><br><span class="mut">${esc(d[3])}</span></div>`).join('')}
+ <h3>Unidades (${us.filter(u=>!u.ph).length})</h3>${us.map(unitCard).join('')}`}
+function unitCard(u){if(u.ph)return `<div class="box warn"><b>Sin unidad en los gemelos base.</b> ${u.fc?'En PBO-500 existe solo como registro funcional.':'No aparece en ninguna fuente base.'} Se modela desde la ficha FT cuando exista.</div>`;
+ const s=sigs(u),out=!inScen(u);
+ return `<div class="box" data-u="${esc(u.u)}"><b>${esc(u.u)}</b> · ${esc(u.name)} ${out?'<span class="pill">fuera del escenario '+st.scen+'</span>':''}
+ <div class="kv"><div>Modelo</div><div>${esc(u.model)}</div><div>Cantidad · kW</div><div>${esc(u.qty)} · ${esc(u.kw)}</div><div>Vínculo</div><div>${esc(u.link)}</div><div>Condición</div><div>${esc(u.cond)}</div>
+ <div>PBO-500</div><div>${esc(u.pbo||'—')} ${u.uid?'· '+esc(u.uid):''}</div><div>Gemelo CIL</div><div>${esc(u.cil||'—')} ${u.cst?'· '+esc(u.cst):''}</div>${u.usd?`<div>USD EXW</div><div>${fmt(+u.usd,0)} (cotización 2021, no presupuesto)</div>`:''}${u.note?`<div>Notas</div><div>${esc(u.note)}</div>`:''}</div>
+ <table><tr><th>Señal</th><th>Valor</th><th>Origen</th></tr>${s.map(([n,un,v,o])=>`<tr><td>${esc(n)}</td><td>${esc(v)} ${un!=='—'?esc(un):''}</td><td class="${o}">${o==='live'?'en vivo':'simulado'}</td></tr>`).join('')}</table>
+ ${st.mode==='comis'?`<p><button data-f="${esc(u.u)}">Inyectar falla simulada</button></p>`:''}</div>`}
+function stageCards(){return '<h3>Etapas</h3>'+STG.map((s,i)=>`<div class="box" style="border-left:3px solid ${SC[i]}"><b>PC-${s.id} · ${esc(s.name)}</b><br><span class="mut">${esc(s.inp)} → ${esc(s.out)}</span></div>`).join('')}
+function stgPanel(){const sid=st.sel?stageOf(st.sel):null;if(!sid)return '<p>Seleccione una posición para ver su etapa.</p>'+stageCards();const s=STG.find(x=>x.id===sid);
+ return `<h2>PC-${s.id} · ${esc(s.name)}</h2><div class="kv"><div>Entrada</div><div>${esc(s.inp)}</div><div>Salida</div><div>${esc(s.out)}</div></div>
+ <h3>Propósito</h3><p>${esc(s.purpose)}</p><h3>Investigación y aceptación</h3><p>${esc(s.research)}</p><h3>Muestreo y laboratorio</h3><p>${esc(s.lab)}</p>
+ <h3>Balance y control</h3><p>${esc(s.bal)}</p><h3>Mantenimiento y seguridad</h3><p>${esc(s.hse)}</p><p class="mut">Texto del capítulo ebook_PC-${s.id} del expediente.</p>`}
+function docPanel(){const sid=st.sel?stageOf(st.sel):null;if(!sid)return '<p>Seleccione una posición para ver sus documentos vinculados.</p>';const s=STG.find(x=>x.id===sid),p=st.sel,n=p.slice(-2);
+ const mine=a=>a.filter(x=>x.includes(p.replace('PC-','PC-')+'-')||x.includes('-'+sid+'-'+n+' ')||x.includes('PC-'+sid+'-'+n+'-'));
+ const li=a=>a.length?'<ul class="doc">'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'<p class="mut">—</p>';
+ const pl=s.PL.filter(x=>x.startsWith('PL-'+p+'-')),inf=s.INF.filter(x=>x.startsWith('INF-A-'+p+' '));
+ return `<h2>Documentos de ${esc(p)}</h2><div class="box">Son registros del expediente. Un registro no equivale a un archivo real (PL) ni a un resultado (BAL). Estado: <b>registro sin archivo</b>.</div>
+ <h3>Planos de la posición</h3>${li(pl)}<h3>Infografía de la posición</h3>${li(inf)}
+ <h3>Planos de la etapa</h3>${li(s.PL.filter(x=>/^PL-PC-E\d\d-[A-Z]{3} /.test(x)))}<h3>Infografías de la etapa</h3>${li(s.INF.filter(x=>x.startsWith('INF-PC-')))}
+ <h3>Balances</h3>${li(s.BAL)}<h3>Laboratorio</h3>${li(s.LABS)}`}
+
+/* ---------- escenarios D-01: tanques en serie ---------- */
+const PAR={p80:75,kp:0.0456,kc:0.077,eta:0.985,ley:5,sol:45,V:209,cv:25};
+const SCEN={S0:[0,6,'CIL directo 6'],S1:[2,6,'PRELIX 2 + CIL 6'],S2:[4,8,'PRELIX 4 + CIL 8']};
+function model(nP,nC,p=PAR,rnd=null){const r=rnd||(()=>0);const Ei=Math.min(.999,(0.975-0.0012*(p.p80-75))*(1+.02*r()));
+ const sol=20.833,wat=sol*(100-p.sol)/p.sol,Q=sol/2.7+wat,tau=p.V/Q;const kp=p.kp*(1+p.cv/100*r()),kc=p.kc*(1+p.cv/100*r()),eta=Math.min(1,p.eta*(1+.01*r()));
+ let rem=1;const prof=[];for(let i=0;i<nP;i++){rem/=1+Math.max(0,kp)*tau;prof.push(['PRE-'+(i+1),Ei*(1-rem)])}
+ for(let i=0;i<nC;i++){rem/=1+Math.max(0,kc)*tau;prof.push(['CIL-'+(i+1),Ei*(1-rem)])}
+ const E=Ei*(1-rem),Rc=E*eta;return {E,Rc,tau,tt:tau*(nP+nC),Q,prof,au:500*p.ley/1000*Rc}}
+function gauss(){let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function mc(nP,nC){const a=[];for(let i=0;i<400;i++)a.push(model(nP,nC,PAR,gauss).Rc);a.sort((x,y)=>x-y);return [a[40],a[360]]}
+function escPanel(){const rows=Object.entries(SCEN).map(([k,[np,nc,n]])=>{const m=model(np,nc),b=mc(np,nc);return {k,n,m,b}});const base=rows[0].m.Rc;
+ const sl=(id,lab,min,max,step,u)=>`<label class="sl"><span>${lab}</span><b id="v_${id}">${PAR[id]} ${u}</b><input type="range" id="s_${id}" min="${min}" max="${max}" step="${step}" value="${PAR[id]}"></label>`;
+ return `<h2>Escenarios D-01: PRELIX frente a CIL directo</h2>
+ <div class="box warn">Hipótesis de prediseño para la pregunta doctoral. Modelo de tanques agitados en serie (PBO-500), con E∞ = 0,975 − 0,0012·(P80 − 75) y constantes calibradas en otro proyecto (PRE 62 %, CIL 96 %). <b>No es un resultado ni una consigna.</b> Banda P10–P90 de 400 simulaciones con la incertidumbre indicada.</div>
+ <div class="bars">${rows.map(r=>`<div class="r"><span>${esc(r.n)}</span><div class="t"><div class="f" style="width:${r.m.Rc*100}%;background:${r.k===st.scen?'var(--y)':'var(--cy)'}"></div><div class="band" style="left:${r.b[0]*100}%;width:${(r.b[1]-r.b[0])*100}%"></div></div><b>${fmt(r.m.Rc*100)} %</b></div>`).join('')}</div>
+ <table><tr><th>Escenario</th><th>Tanques</th><th>τ total</th><th>Au a carbón</th><th>Δ vs CIL directo</th></tr>${rows.map(r=>`<tr><td>${esc(r.n)}</td><td>${SCEN[r.k][0]+SCEN[r.k][1]}</td><td>${fmt(r.m.tt,0)} h</td><td>${fmt(r.m.au,2)} kg/d</td><td>${r.k==='S0'?'—':(r.m.Rc>=base?'+':'')+fmt((r.m.Rc-base)*100)+' pp'}</td></tr>`).join('')}</table>
+ <p class="mut">Caudal de pulpa ${fmt(rows[0].m.Q)} m³/h · τ por tanque ${fmt(rows[0].m.tau)} h · ley hipotética ${PAR.ley} g/t · 500 t/d secas.</p>
+ <h3>Perfil de extracción · ${esc(SCEN[st.scen][2])}</h3><svg id="prof" width="100%" height="170" role="img" aria-label="Extracción acumulada por tanque"></svg>
+ <h3>Parámetros (hipótesis)</h3>
+ ${sl('p80','P80 de alimentación',40,150,1,'µm')}${sl('kp','k PRELIX',0.005,0.15,0.0005,'h⁻¹')}${sl('kc','k CIL',0.01,0.2,0.0005,'h⁻¹')}
+ ${sl('eta','Eficiencia de adsorción',0.9,1,0.001,'')}${sl('sol','Sólidos en pulpa',35,55,1,'%')}${sl('V','Volumen útil por tanque',150,240,1,'m³')}${sl('ley','Ley de cabeza hipotética',1,15,.1,'g/t')}${sl('cv','Incertidumbre de k (CV)',0,60,1,'%')}
+ <p><button id="resetP">Restablecer valores de PBO-500</button></p>`}
+function drawProf(){const svg=$('prof');if(!svg)return;const W=svg.clientWidth||380,H=170,m=model(...SCEN[st.scen].slice(0,2)),n=m.prof.length;
+ const x=i=>30+i*(W-40)/Math.max(1,n),y=v=>H-22-v*(H-36);
+ svg.innerHTML=`<line x1="30" y1="${y(0)}" x2="${W-6}" y2="${y(0)}" stroke="#33464f"/><text x="2" y="${y(1)+4}" fill="#93a3ad" font-size="11">100%</text><text x="8" y="${y(.5)+4}" fill="#93a3ad" font-size="11">50%</text>`+
+ m.prof.map(([n_,v],i)=>`<rect x="${x(i)+2}" y="${y(v)}" width="${Math.max(4,(W-40)/n-4)}" height="${y(0)-y(v)}" fill="${n_.startsWith('PRE')?'#22b5c7':'#e1b12c'}"><title>${n_}: ${fmt(v*100)} %</title></rect>`+(n<=12?`<text x="${x(i)+(W-40)/n/2}" y="${H-6}" fill="#93a3ad" font-size="10" text-anchor="middle">${n_.replace('PRE-','P').replace('CIL-','C')}</text>`:'')).join('')}
+const P0={...PAR};
+function bindEsc(){drawProf();for(const k in PAR){const s=$('s_'+k);if(s)s.addEventListener('input',()=>{PAR[k]=+s.value;const y=$('panel').scrollTop;drawPanel();$('panel').scrollTop=y})}
+ $('resetP').addEventListener('click',()=>{Object.assign(PAR,P0);drawPanel()})}
+
+/* ---------- auditoría ---------- */
+function audPanel(){const tags=POS.map(p=>p.tag),uniq=new Set(tags).size===tags.length,uu=new Set(UN.map(u=>u.u)).size===UN.length;
+ const nounit=POS.filter(p=>byPos[p.tag].every(u=>u.ph)),ana=UN.filter(u=>u.link==='Por analogía').length,ndn=UN.filter(u=>u.link==='Sin posición PC').length;
+ const cnt=k=>STG.reduce((s,x)=>s+x[k].length,0);
+ const chk=[[STG.length===12,'12 etapas PC-E01…E12 (PC_TECNOLOGIA)',STG.length],[POS.length===79,'79 posiciones PC_ACT',POS.length],[uniq&&uu,'Códigos únicos de posición y de unidad',uniq&&uu?'sí':'no'],
+  [cnt('PL')===266,'Registros PL-PC (266)',cnt('PL')],[cnt('INF')===139,'Registros INF-PC (139)',cnt('INF')],[cnt('BAL')===60,'Registros BAL-PC (60)',cnt('BAL')],[cnt('LABS')===18,'Registros LAB-PC (18)',cnt('LABS')],
+  [true,'Sin ruta de escritura hacia OT (T-10): el conector solo recibe','por diseño'],[nounit.length===0,'Posiciones PC sin unidad modelada',nounit.length],[ana===0,'Unidades vinculadas por analogía (confirmar)',ana],[ndn===0,'Unidades sin posición PC (D-09)',ndn]];
+ return `<h2>Auditoría del gemelo</h2><table><tr><th></th><th>Comprobación</th><th>Valor</th></tr>${chk.map(([ok,n,v])=>`<tr><td class="${ok?'ok':'wa'}">${ok?'✔':'!'}</td><td>${esc(n)}</td><td>${esc(v)}</td></tr>`).join('')}</table>
+ <h3>Posiciones sin unidad</h3><ul class="doc">${nounit.map(p=>`<li><a href="#${p.tag}" data-go="${p.tag}" style="color:#ffe27a">${p.tag}</a> · ${esc(p.name)}</li>`).join('')}</ul>
+ <h3>Alarmas de comisionamiento</h3>${ALARMS.length?'<ul class="doc">'+ALARMS.map(a=>`<li class="ko">${esc(a)}</li>`).join('')+'</ul>':'<p class="mut">Ninguna.</p>'}
+ <h3>Decisiones</h3>${DEC.map(d=>`<div class="box"><b>${d[0]}</b> · ${esc(d[1])} <span class="pill">${esc(d[2])}</span><br><span class="mut">${esc(d[3])}</span></div>`).join('')}
+ <p><button id="cpy">Copiar CSV de unidades</button></p>`}
+const ALARMS=[];
+$('panel').addEventListener('click',e=>{const f=e.target.closest('[data-f]');if(f){ALARMS.push(`${new Date().toLocaleTimeString('es')} · ${f.dataset.f}: señal congelada (falla simulada) detectada`);toast('Falla simulada inyectada; ver Auditoría');}
+ const g=e.target.closest('[data-go]');if(g){e.preventDefault();select(g.dataset.go,true)}
+ if(e.target.id==='cpy'){const h=['unidad','posicion','nombre','modelo','cantidad','kw','vinculo','condicion','pbo','uid','cil'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const csv=[h.join(';')].concat(UN.map(u=>[u.u,u.pos,u.name,u.model,u.qty,u.kw,u.link,u.cond,u.pbo,u.uid,u.cil].map(q).join(';'))).join('\n');
+  navigator.clipboard.writeText(csv).then(()=>toast('CSV copiado'),()=>toast('El navegador no permitió copiar'))}});
+
+/* ---------- conexión OT de solo lectura ---------- */
+let ws=null,otMsgs=0;
+function otPanel(){return `<h2>Conexión con el historiador OT</h2>
+ <div class="box">Solo lectura. El gemelo abre un WebSocket hacia la pasarela de la DMZ (OPC UA / ADS → WebSocket) y <b>solo recibe</b> mensajes JSON como <code>{"PC-E05-01-U01.Nivel": 81.4}</code> o <code>{"CIL-01": 81.4}</code>. No existe ninguna función que envíe datos a la planta (prueba T-10 de ECO-PC).</div>
+ <label>URL de la pasarela<input id="wsu" type="text" value="ws://localhost:8765/pc" autocomplete="off"></label>
+ <p><button id="wsc">${ws?'Desconectar':'Conectar'}</button> <span id="wss" class="mut">${ws?'Conectado · '+otMsgs+' mensajes':'Sin conexión: señales simuladas'}</span></p>
+ <p class="mut">En la vista publicada en claude.ai el navegador bloquea conexiones a otros servidores. Para conectarse, abra el archivo del repositorio (gemelo/index.html) desde un equipo de la red autorizada.</p>`}
+function bindOT(){$('wsc').addEventListener('click',()=>{if(ws){ws.close();ws=null;drawPanel();return}
+ try{ws=new WebSocket($('wsu').value);ws.onmessage=ev=>{try{Object.assign(LIVE,JSON.parse(ev.data));otMsgs++}catch(_){}};ws.onclose=()=>{ws=null;if(tab==='ot')drawPanel()};ws.onerror=()=>toast('No se pudo conectar con la pasarela')}catch(_){ws=null;toast('URL no válida')}drawPanel()})}
+
+/* ---------- KPI ---------- */
+function kpis(){const m=model(...SCEN[st.scen].slice(0,2)),vis=ALLU.filter(u=>!u.ph&&inScen(u));const kw=vis.reduce((s,u)=>{const v=parseFloat(String(u.kw).replace(',','.'));return s+(isFinite(v)?v*(parseFloat(u.qty)||1):0)},0);
+ const cov=POS.filter(p=>!p.cov.startsWith('No')).length;
+ $('kpis').innerHTML=[['Posiciones PC',`${cov}/79 en gemelos`],['Unidades',`${vis.length} en escenario`],['Escenario D-01',SCEN[st.scen][2]],['Au a carbón (hip.)',fmt(m.Rc*100)+' %'],['Potencia declarada',fmt(kw,0)+' kW'],['Señales',ws?'<span class="live">en vivo</span>':'<span class="sim">simuladas</span>']]
+  .map(([a,b])=>`<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join('')}
+
+/* ---------- selección, cámara y recorrido ---------- */
+let fly=null;
+function flyTo(target,dist){const t=target.clone(),d=cam.position.clone().sub(ctl.target).normalize();if(d.y<.35)d.y=.6;d.normalize();fly={t0:performance.now(),a:[cam.position.clone(),ctl.target.clone()],b:[t.clone().add(d.multiplyScalar(dist)),t]}}
+function select(p,go){st.sel=p;if(location.hash!=='#'+p)history.replaceState(null,'','#'+p);tab=tab==='esc'||tab==='aud'||tab==='ot'?'act':tab;refresh();drawPanel();if(go&&PC[p])flyTo(PC[p],Math.min(140,Math.max(60,byPos[p].length*7)))}
+function home(){const b=Object.values(stageBox);const c=new T.Vector3((Math.min(...b.map(x=>x.x0))+Math.max(...b.map(x=>x.x1)))/2,0,(Math.min(...b.map(x=>x.z0))+Math.max(...b.map(x=>x.z1)))/2);
+ const span=Math.max(...b.map(x=>x.x1))-Math.min(...b.map(x=>x.x0));c.x+=span*.06;const k=span/Math.max(.6,cam.aspect)*1.5;
+ fly={t0:performance.now(),a:[cam.position.clone(),ctl.target.clone()],b:[c.clone().add(new T.Vector3(0,k*.78,k*.62)),c]}}
+const ray=new T.Raycaster(),mv=new T.Vector2();let down=null;
+canvas.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+canvas.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const r=canvas.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+ ray.setFromCamera(mv,cam);const h=ray.intersectObjects(units3D.filter(g=>g.visible),true)[0];if(!h)return;let o=h.object;while(o&&!o.userData.u)o=o.parent;if(o){tab='act';select(o.userData.u.pos,false);
+ setTimeout(()=>{const el=$('panel').querySelector(`[data-u="${CSS.escape(o.userData.u.u)}"]`);el&&el.scrollIntoView({block:'center'})},30)}});
+canvas.addEventListener('dblclick',()=>{if(st.sel&&PC[st.sel])flyTo(PC[st.sel],25)});
+let tour=null;
+$('bTour').addEventListener('click',()=>{if(tour){clearInterval(tour);tour=null;$('bTour').classList.remove('on');return}let i=0;$('bTour').classList.add('on');
+ const go=()=>{const s=STG[i++%STG.length],b=stageBox[s.id];fly={t0:performance.now(),a:[cam.position.clone(),ctl.target.clone()],b:[new T.Vector3(b.cx+40,70,b.cz+70),new T.Vector3(b.cx,0,b.cz)]};toast(`PC-${s.id} · ${s.name}`)};go();tour=setInterval(go,5000)});
+$('bHome').addEventListener('click',home);
+const tog=(id,k)=>$(id).addEventListener('click',()=>{L[k]=!L[k];$(id).classList.toggle('on',L[k]);refresh()});
+tog('lLab','lab');tog('lFlow','flow');tog('lND','nd');tog('lAlt','alt');tog('lE12','e12');
+$('bList').addEventListener('click',()=>{document.body.classList.toggle('nolist');$('bList').classList.toggle('on')});
+$('bPanel').addEventListener('click',()=>{document.body.classList.toggle('nopanel');$('bPanel').classList.toggle('on')});
+$('colorBy').addEventListener('change',e=>{st.colorBy=e.target.value;refresh()});
+$('scen').addEventListener('change',e=>{st.scen=e.target.value;refresh();drawPanel()});
+$('modeSel').addEventListener('change',e=>{st.mode=e.target.value;if(st.mode==='asesor'){tab='esc'}toast({sombra:'Modo sombra: solo lectura',comis:'Comisionamiento virtual: puede inyectar fallas simuladas en la ficha',asesor:'Modo asesor: comparación de escenarios, sin consignas'}[st.mode]);drawPanel()});
+function toast(t){const el=$('toast');el.textContent=t;el.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display='none',2600)}
+
+/* ---------- etiquetas ---------- */
+const lab=$('labels'),LBS=[];
+for(const s of STG){const b=stageBox[s.id],d=document.createElement('div');d.className='lb st';d.textContent=`PC-${s.id} ${s.name}`;lab.appendChild(d);LBS.push([d,new T.Vector3(b.cx,14,b.z0+2),()=>L.lab&&(s.id!=='E12'||L.e12)])}
+for(const p in PC){const d=document.createElement('div');d.className='lb ps'+(POSM[p].cov.startsWith('No')||p.includes('ND')?' nd':'');d.textContent=p.slice(3)+' '+POSM[p].name;lab.appendChild(d);
+ LBS.push([d,PC[p].clone().setY(10),()=>L.lab&&(!p.includes('ND')||L.nd)&&(stageOf(p)!=='E12'||L.e12),true])}
+const v3=new T.Vector3();
+function drawLabels(){const w=canvas.clientWidth,h=canvas.clientHeight,dist=cam.position.distanceTo(ctl.target);
+ for(const [d,p,ok,small] of LBS){if(!ok()||(small&&dist>150)){d.style.display='none';continue}v3.copy(p).project(cam);
+  if(v3.z>1||Math.abs(v3.x)>1.1||Math.abs(v3.y)>1.1){d.style.display='none';continue}d.style.display='block';d.style.left=(v3.x+1)/2*w+'px';d.style.top=(1-v3.y)/2*h+'px';
+  d.classList.toggle('sel',small&&st.sel&&d.textContent.startsWith(st.sel.slice(3)+' '))}}
+
+/* ---------- bucle ---------- */
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+const clock=new T.Clock();let lastPanel=0;
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDelta());simT+=dt;
+ if(fly){let t=Math.min(1,(now-fly.t0)/1100);t=t<.5?2*t*t:1-(-2*t+2)**2/2;cam.position.lerpVectors(fly.a[0],fly.b[0],t);ctl.target.lerpVectors(fly.a[1],fly.b[1],t);if(t>=1)fly=null}
+ if(L.flow)for(const s of parts){s.userData.t=(s.userData.t+dt*.08)%1;s.position.copy(s.userData.cur.getPoint(s.userData.t))}
+ ctl.update();R.render(S,cam);drawLabels();
+ if(now-lastPanel>1000&&tab==='act'&&st.sel){lastPanel=now;for(const box of $('panel').querySelectorAll('[data-u]')){const u=ALLU.find(x=>x.u===box.dataset.u);const tds=box.querySelectorAll('table tr');sigs(u).forEach(([n,un,v,o],i)=>{const r=tds[i+1];if(r){r.cells[1].textContent=v+' '+(un!=='—'?un:'');r.cells[2].textContent=o==='live'?'en vivo':'simulado';r.cells[2].className=o}})}}
+ if(now-lastPanel>1000&&!st.sel)lastPanel=now}
+cam.position.set(0,400,420);ctl.target.set(0,0,0);
+refresh();home();drawPanel();
+const h0=decodeURIComponent(location.hash.slice(1));if(POSM[h0])select(h0,true);
+addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(POSM[h]&&h!==st.sel)select(h,true)});
+$('load').remove();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

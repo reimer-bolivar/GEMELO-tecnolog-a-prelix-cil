@@ -4,6 +4,10 @@ Repositorio de documentación técnica compartida.
 
 ## Contenido
 
+### [`gemelo/`](gemelo/) — Gemelo digital PC · PRELIX + CIL (PC-GD-001 R00)
+
+Gemelo 3D autónomo ([gemelo/index.html](gemelo/index.html)) con las 12 etapas, 79 posiciones y 297 unidades, escenarios D-01, auditoría y conexión OT de solo lectura. Se regenera desde los registros con `python3 gemelo/fuente/build.py`.
+
 ### [`tecnologia-prelix-cil/`](tecnologia-prelix-cil/) — Tecnología PRELIX + CIL (PC) y su gemelo digital
 
 Expediente oficial PC-MASTER-001 R00 (12 etapas, 79 posiciones de activo) y plan maestro del gemelo digital. Los gemelos PBO-500 R05 y CIL 500 t/d se usan solo como base técnica.
