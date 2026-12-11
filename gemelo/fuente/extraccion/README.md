@@ -19,3 +19,11 @@ Los gemelos base no se modifican; solo se leen.
 ## Ubicación (R02 del gemelo)
 
 `extract_pos.js` obtiene la caja de mundo de cada equipo con el mismo filtrado que la geometría: centro en x/z y base en y. Las unidades con diseño del PBO-500 toman esa posición. Las del gemelo CIL se refieren a su equipo común más cercano: posición en PBO-500 del vecino + desplazamiento en el gemelo CIL. `extract_site.js` extrae el sitio del PBO-500 (terreno y grupos de plataformas, racks y tuberías) con su origen. El terreno usa el color medio de su textura (#875e3c).
+
+## Segunda pasada (R03 del gemelo)
+
+- **Simplificación con tope por pieza:** la celda de agrupamiento de cada malla no supera el 22 % de su dimensión menor, así que tubos, barandas y perfiles conservan su forma.
+- **Color:** el color del material se multiplica por el color medio de su textura y, si los tiene, por el de sus colores de vértice.
+- **Sitio y tuberías:** 115 objetos de la escena del PBO-500 que no son equipos: terreno, losas, racks, estructuras, 39 tramos `flow` y 6 grupos de flechas. Se excluyen el cielo, los terrenos lejanos y las lanzas del contraste CIL-6.
+- **Registros funcionales:** los 36 FC del PBO-500 se extraen con su posición (`geo_fc.json`, `pos_fc.json`).
+- **Ensamblado:** `build_pkg.py` asigna diseños y posiciones con `PC_GD_UNIDADES_R02` (sin espesador), mueve en espiral los equipos del gemelo CIL que chocan y genera las conexiones de las líneas del gemelo CIL (`LN`, `LN4`, `LN5`, `LNIF`) que tocan sus equipos propios.

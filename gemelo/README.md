@@ -1,18 +1,19 @@
 # Gemelo digital PC · PRELIX + CIL
 
-**Código:** PC-GD-001 · **Revisión:** R02 · 11-12-2026 · Prediseño académico, no apto para construcción.
+**Código:** PC-GD-001 · **Revisión:** R03 · 11-12-2026 · Prediseño académico, no apto para construcción.
 
 | Revisión | Cambio |
 |---|---|
 | R00 | Primera emisión, con geometría paramétrica propia. |
 | **R01** | Cada equipo usa el **diseño 3D real de los gemelos base** (PBO-500 R05 y CIL 500 t/d), extraído de su escena: 292 de 297 unidades. Usa el registro PC_GD_UNIDADES_R01 (gemelo CIL con 5 tanques CIL; 405 y 501 dobles; AP-301/303/305; DTX-1/2). Escenarios D-01 corregidos: CIL directo 6, PRELIX 2 + CIL 5 y PRELIX 4 + CIL 8. |
 | **R02** | **Ubicación como en los gemelos base**: posición y cota del plano del PBO-500 para 263 unidades. Las 29 que solo están en el gemelo CIL se refieren a su vecino común más cercano. Se agrega la capa «Sitio PBO-500» (terreno, plataformas, racks y tuberías). Las etapas PC se ven como zonas, etiquetas y flujos sobre el plano. |
+| **R03** | Segunda pasada. **Sin espesador** (D-02): sin THK-301 / 217 ni bombas 220. **Tuberías:** toda la tubería de proceso del PBO-500 (`flow`, racks, soportes y flechas), más 9 conexiones generadas para las líneas del gemelo CIL que llegan a sus equipos propios. **Fidelidad:** simplificación que respeta el grosor de cada pieza, colores de texturas, 36 registros funcionales del PBO-500 en 3D (pilas ROM, tolva con parrilla, sumideros…) y 24 equipos del gemelo CIL reubicados sin choques. Usa PC_GD_UNIDADES_R02 (295 unidades). |
 
-Se gobierna por el expediente [`tecnologia-prelix-cil/expediente-PC/`](../tecnologia-prelix-cil/expediente-PC/PC_TECNOLOGIA_R00.md) y por el plan [PC-GD-PM-001 R03](../tecnologia-prelix-cil/PLAN_MAESTRO_GEMELO_PC_R03.md).
+Se gobierna por el expediente [`tecnologia-prelix-cil/expediente-PC/`](../tecnologia-prelix-cil/expediente-PC/PC_TECNOLOGIA_R00.md) y por el plan [PC-GD-PM-001 R04](../tecnologia-prelix-cil/PLAN_MAESTRO_GEMELO_PC_R04.md).
 
 ## Abrir
 
-Abrir `index.html` en un navegador con WebGL. Es un archivo autónomo de unos 13 MB, con three.js r160 y los diseños incluidos, y funciona sin internet.
+Abrir `index.html` en un navegador con WebGL. Es un archivo autónomo de unos 25 MB, con three.js r160 y los diseños incluidos, y funciona sin internet.
 
 ## Contenido
 
@@ -30,6 +31,6 @@ Abrir `index.html` en un navegador con WebGL. Es un archivo autónomo de unos 13
 python3 gemelo/fuente/build.py
 ```
 
-Lee el expediente PC, `PC_GD_UNIDADES_R01.csv`, `PC_ACT_COBERTURA_GEMELOS_R01.csv` y `gemelo/datos/pc_geo.json`. Cómo se extraen los diseños de los gemelos base está en [`fuente/extraccion/`](fuente/extraccion/README.md).
+Lee el expediente PC, `PC_GD_UNIDADES_R02.csv`, `PC_ACT_COBERTURA_GEMELOS_R02.csv` y `gemelo/datos/pc_geo.json`. Cómo se extraen los diseños de los gemelos base está en [`fuente/extraccion/`](fuente/extraccion/README.md).
 
 `vendor/three_r160_bundle.js`: three.js r160 y OrbitControls (licencia MIT, © three.js authors), extraídos del bundle de GEMELO_DIGITAL_3D_PBO500_R05.

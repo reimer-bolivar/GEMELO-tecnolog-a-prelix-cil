@@ -12,10 +12,14 @@ for(const tag of Object.keys(roots)){
  const addMesh=(o,mat)=>{const g=o.geometry;const P=g.attributes.position;if(!P)return;const N=g.attributes.normal;
   const mats=Array.isArray(o.material)?o.material:[o.material];const m0=mats[0];if(!m0||m0.visible===false)return;
   if(m0.opacity!==undefined&&m0.transparent&&m0.opacity<0.15)return;
-  const col=m0.color?m0.color.getHexString():'888888';const key=col+'|'+(m0.metalness??0).toFixed(1)+'|'+(m0.roughness??.5).toFixed(1)+'|'+(m0.transparent?(m0.opacity??1).toFixed(2):'1');
-  let c=chunks.get(key);if(!c){c={p:[],n:[],i:[]};chunks.set(key,c)}
+  const col=(()=>{const c=m0.color?m0.color.clone():new T.Color(0x888888);const tx=m0.map;if(tx&&tx.image){window.__TXA??={};let av=window.__TXA[tx.uuid];
+    if(!av){try{const cv=document.createElement('canvas');cv.width=cv.height=16;const g2=cv.getContext('2d');g2.drawImage(tx.image,0,0,16,16);const d=g2.getImageData(0,0,16,16).data;let r=0,gg=0,b=0;for(let q=0;q<d.length;q+=4){r+=d[q];gg+=d[q+1];b+=d[q+2]}const nn=d.length/4;av=new T.Color().setRGB(r/nn/255,gg/nn/255,b/nn/255,T.SRGBColorSpace);}catch(e){av=new T.Color(1,1,1)}window.__TXA[tx.uuid]=av}c.multiply(av)}
+    if(m0.vertexColors&&g.attributes.color){const C=g.attributes.color;let r=0,gg=0,b=0;const nn=Math.min(C.count,2000);for(let q=0;q<nn;q++){r+=C.getX(q);gg+=C.getY(q);b+=C.getZ(q)}c.multiply(new T.Color(r/nn,gg/nn,b/nn))}
+    return c.getHexString()})();const key=col+'|'+(m0.metalness??0).toFixed(1)+'|'+(m0.roughness??.5).toFixed(1)+'|'+(m0.transparent?(m0.opacity??1).toFixed(2):'1');
+  let c=chunks.get(key);if(!c){c={p:[],n:[],i:[],cap:[]};chunks.set(key,c)}
+  if(!g.boundingBox)g.computeBoundingBox();const bs=g.boundingBox.getSize(new T.Vector3());const sc=new T.Vector3().setFromMatrixScale(mat);const md=Math.min(bs.x*Math.abs(sc.x)||1e9,bs.y*Math.abs(sc.y)||1e9,bs.z*Math.abs(sc.z)||1e9);const cap=Math.max(0.004,0.22*(isFinite(md)?md:1));
   nm.getNormalMatrix(mat);const base=c.p.length/3;
-  for(let k=0;k<P.count;k++){v.fromBufferAttribute(P,k).applyMatrix4(mat);c.p.push(v.x,v.y,v.z);
+  for(let k=0;k<P.count;k++){v.fromBufferAttribute(P,k).applyMatrix4(mat);c.p.push(v.x,v.y,v.z);c.cap.push(cap);
    if(N){n.fromBufferAttribute(N,k).applyMatrix3(nm).normalize()}else n.set(0,1,0);c.n.push(n.x,n.y,n.z)}
   if(g.index){const I=g.index.array;for(let k=0;k<I.length;k++)c.i.push(base+I[k])}else for(let k=0;k<P.count;k++)c.i.push(base+k);
   vin+=P.count};
@@ -29,7 +33,7 @@ for(const tag of Object.keys(roots)){
  const budget=cfg.budget;const diag=Math.hypot(...sz)||1;
  const cluster=(c,cell)=>{const map=new Map(),P=[],N=[],cnt=[],rem=new Int32Array(c.p.length/3);
   for(let k=0;k<c.p.length/3;k++){const x=c.p[3*k],y=c.p[3*k+1],z=c.p[3*k+2],nx=c.n[3*k],ny=c.n[3*k+1],nz=c.n[3*k+2];
-   const key=cell?Math.floor(x/cell)+','+Math.floor(y/cell)+','+Math.floor(z/cell)+'|'+Math.round(nx*1.2)+Math.round(ny*1.2)+Math.round(nz*1.2):k;
+   const cl=cell?Math.min(cell,c.cap[k]):0;const key=cl?cl.toFixed(4)+':'+Math.floor(x/cl)+','+Math.floor(y/cl)+','+Math.floor(z/cl)+'|'+Math.round(nx*1.2)+Math.round(ny*1.2)+Math.round(nz*1.2):k;
    let id=map.get(key);if(id===undefined){id=cnt.length;map.set(key,id);P.push(0,0,0);N.push(0,0,0);cnt.push(0)}
    P[3*id]+=x;P[3*id+1]+=y;P[3*id+2]+=z;N[3*id]+=nx;N[3*id+1]+=ny;N[3*id+2]+=nz;cnt[id]++;rem[k]=id}
   for(let id=0;id<cnt.length;id++){for(let a=0;a<3;a++)P[3*id+a]/=cnt[id];const l=Math.hypot(N[3*id],N[3*id+1],N[3*id+2])||1;for(let a=0;a<3;a++)N[3*id+a]/=l}

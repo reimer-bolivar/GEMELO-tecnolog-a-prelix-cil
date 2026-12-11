@@ -1,6 +1,6 @@
 """Genera gemelo/index.html a partir de los registros del repositorio.
 Uso (desde la raíz del repositorio):  python3 gemelo/fuente/build.py
-Lee: tecnologia-prelix-cil/expediente-PC/*, PC_GD_UNIDADES_R01.csv y PC_ACT_COBERTURA_GEMELOS_R01.csv.
+Lee: tecnologia-prelix-cil/expediente-PC/*, PC_GD_UNIDADES_R02.csv y PC_ACT_COBERTURA_GEMELOS_R02.csv.
 No editar los datos dentro del HTML: se regeneran desde los registros (gobernanza PC-GD-PM-001)."""
 import re,csv,json,os
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -17,14 +17,14 @@ for sid,name in re.findall(r'\[PC-(E\d\d) — ([^\]]+)\]',tec):
         return [l[2:].strip() for l in (m.group(1).splitlines() if m else []) if l.startswith('- ')]
     stages.append(dict(id=sid,name=name,purpose=sec('Propósito y principio'),inp=m.group(1) if m else '',out=m.group(2) if m else '',research=sec('Investigación y criterios de aceptación'),
         lab=sec('Muestreo y laboratorio'),bal=sec('Balance y control'),hse=sec('Mantenimiento y seguridad'),INF=lst('INF'),PL=lst('PL'),BAL=lst('BAL'),LABS=lst('LAB')))
-cov={r['TAG']:r for r in csv.DictReader(open(R+'PC_ACT_COBERTURA_GEMELOS_R01.csv',encoding='utf-8-sig'),delimiter=';')}
+cov={r['TAG']:r for r in csv.DictReader(open(R+'PC_ACT_COBERTURA_GEMELOS_R02.csv',encoding='utf-8-sig'),delimiter=';')}
 positions=[dict(tag=t,name=n.strip(),orig=o.strip(),ft=f'FT-{t}',cov=cov[t]['Desarrollado'],obs=cov[t]['Observaciones'],reg=cov[t]['Registros funcionales / contraste'])
     for t,n,o in re.findall(r'\| (PC-E\d\d-\d\d) \| ([^|]+) \| ([^|]+) \|',rd(E+'PC_ACT_R00.md'))]
 units=[dict(u=r['Unidad del gemelo'],pos=r['Posición PC'],link=r['Vínculo'],name=r['Unidad (nombre en gemelo base)'],model=r['Modelo / referencia'],qty=r['Cantidad'],kw=r['kW'],
     cond=r['Condición en gemelo base'],pbo=r['TAG PBO-500'],uid=r['UID AU500-ACT'],cil=r['TAG gemelo CIL'],cst=r['Estado en gemelo CIL'],usd=r['USD EXW'],note=r['Notas'])
-    for r in csv.DictReader(open(R+'PC_GD_UNIDADES_R01.csv',encoding='utf-8-sig'),delimiter=';')]
+    for r in csv.DictReader(open(R+'PC_GD_UNIDADES_R02.csv',encoding='utf-8-sig'),delimiter=';')]
 assert len(stages)==12 and len(positions)==79, 'El expediente no tiene 12 etapas y 79 posiciones'
-data=json.dumps(dict(meta=dict(code='PC-GD-001',rev='R02'),stages=stages,positions=positions,units=units),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+data=json.dumps(dict(meta=dict(code='PC-GD-001',rev='R03'),stages=stages,positions=positions,units=units),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 src=rd(G+'fuente/index_src.html');three=rd(G+'vendor/three_r160_bundle.js').replace('</script','<\\/script')
 geo=rd(G+'datos/pc_geo.json').replace('</','<\\/')
 gj=json.loads(rd(G+'datos/pc_geo.json'));miss=[u['u'] for u in units if u['u'] not in gj['u']]

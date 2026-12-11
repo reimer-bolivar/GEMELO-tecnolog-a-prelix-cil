@@ -42,7 +42,7 @@ header{position:fixed;left:0;right:0;top:0;display:flex;gap:14px;align-items:cen
 #modeSel{width:auto;font-size:14px;padding:6px 8px}
 </style>
 <header>
-  <div class="brand"><b>Gemelo digital <i>PC</i> · PRELIX + CIL</b><span>PC-GD-001 R02 · diseño y ubicación de los gemelos base · gobernado por PC-MASTER-001 R00</span></div>
+  <div class="brand"><b>Gemelo digital <i>PC</i> · PRELIX + CIL</b><span>PC-GD-001 R03 · diseño, ubicación y tuberías de los gemelos base · sin espesador · PC-MASTER-001 R00</span></div>
   <div id="kpis"></div>
   <select id="modeSel" aria-label="Modo del gemelo">
     <option value="sombra">Modo sombra (solo lectura)</option>
@@ -125,11 +125,12 @@ footer .sep{width:1px;height:22px;background:var(--ln);flex:none}
   </select>
   <span class="sep"></span>
   <button id="lLab" class="on">Etiquetas</button>
-  <button id="lFlow" class="on">Flujos</button>
+  <button id="lFlow">Flujos por etapa</button>
   <button id="lND" class="on">Sin posición PC</button>
   <button id="lAlt" class="on">Alternativas</button>
   <button id="lE12" class="on">PC-E12 opcional</button>
   <button id="lSite" class="on">Sitio PBO-500</button>
+  <button id="lFC" class="on">Registros funcionales</button>
   <span class="sep"></span>
   <button id="bTour">▶ Recorrido</button>
   <button id="bHome">⌂ Vista general</button>
@@ -142,9 +143,11 @@ footer .sep{width:1px;height:22px;background:var(--ln);flex:none}
 
 <script>/*__THREE__*/</script>
 <script>const PCDATA=/*__DATA__*/;</script>
-<script>const PCGEO=/*__GEO__*/;</script>
+<script>window.PCGEO=/*__GEO__*/;</script>
 <script>
-{
+(async()=>{
+const ld=document.getElementById('load');let PCGEO=window.PCGEO;
+if(!PCGEO){ld.textContent='Cargando los diseños 3D de los gemelos base…';const r=await fetch('pc_geo.json');const tot=+r.headers.get('Content-Length')||22e6;const rd=r.body.getReader();const ch=[];let n=0;for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);n+=value.length;ld.textContent=`Cargando los diseños 3D de los gemelos base… ${Math.min(99,Math.round(n/tot*100))} %`}PCGEO=JSON.parse(await new Blob(ch).text())}
 const T=window.THREE, D=PCDATA, $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(x,d=1)=>Number(x).toLocaleString('es',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -160,7 +163,7 @@ for(const p of POS) if(!byPos[p.tag]) byPos[p.tag]=[{u:p.tag+'-PH',pos:p.tag,lin
 const ALLU=Object.values(byPos).flat();
 const DEC=[
  ['D-01','Tren PRELIX y CIL (número de reactores)','Abierta','Escenarios en el gemelo: CIL directo 6 (contraste PBO), PRELIX 2 + CIL 5 (gemelo CIL) y PRELIX 4 + CIL 8 (PBO B-1).',['PC-E04-01','PC-E05-01','PC-E05-02']],
- ['D-02','Espesador de cabeza','Cerrada por el expediente','No se presupone espesador de cabeza; THK-301 y 217 quedan como alternativa.',['PC-E04-ND']],
+ ['D-02','Espesador de cabeza','Cerrada: gemelo sin espesador','No se presupone espesador de cabeza (PC-MASTER-001). El gemelo no incluye THK-301 / 217 ni las bombas 220 (PC_GD_UNIDADES_R02).',['PC-E04-ND','PC-E04-01']],
  ['D-03','Cono 104','Abierta','Hidráulico o de resortes; plano certificado pendiente.',['PC-E02-02']],
  ['D-04','Criba de desbaste','Abierta','Sin posición PC; conciliar DZS0918 con DZS1225.',['PC-E04-ND']],
  ['D-05','Tolva de finos y alimentación a molienda','Abierta','TF-001 y FDR-201 vinculadas por analogía.',['PC-E01-02','PC-E01-03']],
@@ -280,6 +283,20 @@ for(const u of unplaced){const sid=stageOf(u.pos),sb=stageBox[sid],i=(ring[sid]=
  S.add(g);units3D.push(g);(posCenter[u.pos]??=[]).push(base)}
 const PC=Object.fromEntries(Object.entries(posCenter).map(([k,a])=>{const v=new T.Vector3();a.forEach(p=>v.add(p));v.divideScalar(a.length);return [k,v]}));
 
+/* ---------- registros funcionales del PBO-500 en 3D (no se suman a las cantidades) ---------- */
+const fcG=new T.Group();S.add(fcG);const FCBY={};
+for(const f of PCGEO.fc||[]){const g=new T.Group();g.position.set(...f.p);const pu={u:f.tag,pos:f.pos,name:f.name,fcReg:true,mats:[]};
+ for(const p of geoParts(f.g)){const mat=new T.MeshStandardMaterial({color:p.c,metalness:p.mt,roughness:p.r,transparent:p.o<1,opacity:p.o});mat.userData={c0:p.c,o0:p.o};pu.mats.push(mat);const o=new T.Mesh(p.G,mat);o.castShadow=o.receiveShadow=true;g.add(o)}
+ g.userData.u=pu;pu.obj=g;fcG.add(g);units3D.push(g);(FCBY[f.pos]??=[]).push(f)}
+
+/* ---------- conexiones de tubería generadas (líneas del gemelo CIL entre equipos reubicados) ---------- */
+const FCOL={pulp:0xd8842f,water:0x2f80ed,fresh:0x56d6f5,air:0xf6e05e,carbon:0xd946ef,sol:0x10d9a0,reag:0xff4d5e,lime:0xf1f5f9,acid:0xa3e635,sludge:0xeab308,gas:0x94a3b8,steam:0xe2e8f0};
+const connG=new T.Group();S.add(connG);
+for(const c of PCGEO.conn||[]){const r=Math.max(.03,c.dn/2000*1.1),m=new T.MeshStandardMaterial({color:FCOL[c.f]||0x888888,roughness:.45,metalness:.3});
+ const V=c.p.map(q=>new T.Vector3(...q));for(let i=0;i<V.length-1;i++){const a=V[i],b=V[i+1],d=b.clone().sub(a),L=d.length();if(L<.02)continue;
+  const o=new T.Mesh(new T.CylinderGeometry(r,r,L,10),m);o.position.copy(a.clone().add(b).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());o.castShadow=true;o.userData.line=c;connG.add(o);
+  const e=new T.Mesh(new T.SphereGeometry(r*1.2,10,8),m);e.position.copy(b);connG.add(e)}}
+
 /* ---------- sitio del PBO-500: terreno, plataformas y estructuras ---------- */
 const siteG=new T.Group();S.add(siteG);
 for(const [k,g] of Object.entries(PCGEO.site||{})){const sz=g.sz,o=g.org;const grp=new T.Group();grp.position.set(o[0],o[1],o[2]);
@@ -305,7 +322,7 @@ const COV={'Sí, en ambos':'#3ecf8e','Sí, solo PBO-500':'#3b82f6','Sí, solo ge
 const LINK={'Directa':'#3ecf8e','Por analogía':'#f2c014','Sin posición PC':'#ff9a3c','Sin desarrollar':'#ff6b5b'};
 const CONDC={'Base B-1':'#3ecf8e','Paquete':'#22b5c7','Ampliado':'#3b82f6','Especializado / interfaz':'#a78bfa','Corresp. histórica':'#94a3b8','Alternativa':'#ff9a3c','Solo gemelo CIL':'#e1b12c','—':'#ff6b5b'};
 const covKey=u=>{const c=POSM[u.pos]?.cov||'';return u.pos.includes('ND')?'Sin posición PC':(Object.keys(COV).find(k=>c.startsWith(k))||'No desarrollado')};
-const L={lab:true,flow:true,nd:true,alt:true,e12:true,site:true},st={colorBy:'orig',scen:'S2',sel:null,mode:'sombra'};
+const L={lab:true,flow:false,nd:true,alt:true,e12:true,site:true,fc:true},st={colorBy:'orig',scen:'S2',sel:null,mode:'sombra'};
 function inScen(u){const p=u.pbo||'',c=u.cil||'';
  if(st.scen==='S2')return true;
  if(/^PRE-0[34]$|^CIL-0[78]$/.test(p))return false;
@@ -322,7 +339,7 @@ function refresh(){
   let vis=!(u.pos.includes('ND')&&!L.nd)&&!(sid==='E12'&&!L.e12)&&!(u.cond==='Alternativa'&&!L.alt);g.visible=vis;
   const ghost=!inScen(u)||u.ph,col=colorOf(u),hl=st.sel&&u.pos===st.sel?0x3a2e00:0x000000;
   for(const m of u.mats){m.color.set(col||m.userData.c0);const o=ghost?.2:m.userData.o0;m.transparent=o<1;m.opacity=o;m.depthWrite=o>=1;m.emissive.set(hl)}}
- if(stageBox.E12.edge)stageBox.E12.edge.visible=L.e12;siteG.visible=L.site;ground.visible=grid.visible=!L.site;flowG.visible=L.flow;renderLegend();renderList();kpis()}
+ fcG.visible=L.fc;if(stageBox.E12.edge)stageBox.E12.edge.visible=L.e12;siteG.visible=L.site;ground.visible=grid.visible=!L.site;flowG.visible=L.flow;renderLegend();renderList();kpis()}
 function renderLegend(){if(st.colorBy==='orig'){$('legend').innerHTML='<span>Colores del diseño original de los gemelos PBO-500 y CIL</span><span class="mut">Transparente: fuera del escenario o por modelar · gris: sin diseño en los gemelos base</span>';return}const m=st.colorBy==='link'?LINK:st.colorBy==='cond'?CONDC:st.colorBy==='stage'?Object.fromEntries(STG.map((s,i)=>['PC-'+s.id,SC[i]])):{...COV,'Sin posición PC':'#ff9a3c'};
  $('legend').innerHTML=Object.entries(m).map(([k,c])=>`<span><i class="dot" style="background:${c}"></i>${esc(k==='—'?'Por modelar':k)}</span>`).join('')+'<span class="mut">Transparente: fuera del escenario o por modelar</span>'}
 
@@ -367,7 +384,7 @@ function actPanel(){const p=st.sel;if(!p)return `<h2>Gemelo de la tecnología PC
  ${P.reg?`<div>Registros</div><div>${esc(P.reg)}</div>`:''}${P.obs?`<div>Observaciones</div><div>${esc(P.obs)}</div>`:''}</div>
  ${nd?'<div class="box warn">Estas unidades están modeladas en los gemelos base, pero ninguna posición del expediente PC las cubre. Hay que decidir si se crea una posición o si quedan fuera del alcance (D-09).</div>':''}
  ${decFor(p).map(d=>`<div class="box"><b>${d[0]}</b> · ${esc(d[1])} <span class="pill">${esc(d[2])}</span><br><span class="mut">${esc(d[3])}</span></div>`).join('')}
- <h3>Unidades (${us.filter(u=>!u.ph).length})</h3>${us.map(unitCard).join('')}`}
+ <h3>Unidades (${us.filter(u=>!u.ph).length})</h3>${us.map(unitCard).join('')}${(FCBY[p]||[]).length?'<h3>Registros funcionales del PBO-500 en 3D</h3>'+FCBY[p].map(f=>`<div class="box"><b>${esc(f.tag)}</b> · ${esc(f.name)}<br><span class="mut">${esc(f.uid)} · no se suma a las cantidades</span></div>`).join(''):''}`}
 function unitCard(u){if(u.ph)return `<div class="box warn"><b>Sin unidad en los gemelos base.</b> ${u.fc?'En PBO-500 existe solo como registro funcional.':'No aparece en ninguna fuente base.'} Se modela desde la ficha FT cuando exista.</div>`;
  const s=sigs(u),out=!inScen(u);
  return `<div class="box" data-u="${esc(u.u)}"><b>${esc(u.u)}</b> · ${esc(u.name)} ${out?'<span class="pill">fuera del escenario '+st.scen+'</span>':''}
@@ -425,7 +442,7 @@ function audPanel(){const tags=POS.map(p=>p.tag),uniq=new Set(tags).size===tags.
  const cnt=k=>STG.reduce((s,x)=>s+x[k].length,0);
  const chk=[[STG.length===12,'12 etapas PC-E01…E12 (PC_TECNOLOGIA)',STG.length],[POS.length===79,'79 posiciones PC_ACT',POS.length],[uniq&&uu,'Códigos únicos de posición y de unidad',uniq&&uu?'sí':'no'],
   [cnt('PL')===266,'Registros PL-PC (266)',cnt('PL')],[cnt('INF')===139,'Registros INF-PC (139)',cnt('INF')],[cnt('BAL')===60,'Registros BAL-PC (60)',cnt('BAL')],[cnt('LABS')===18,'Registros LAB-PC (18)',cnt('LABS')],
-  [true,'Sin ruta de escritura hacia OT (T-10): el conector solo recibe','por diseño'],[nounit.length===0,'Posiciones PC sin unidad modelada',nounit.length],[ana===0,'Unidades vinculadas por analogía (confirmar)',ana],[ndn===0,'Unidades sin posición PC (D-09)',ndn]];
+  [true,'Sin ruta de escritura hacia OT (T-10): el conector solo recibe','por diseño'],[true,'Gemelo sin espesador de cabeza (D-02)','retirado'],[true,'Tuberías: PBO-500 (flow, racks y flechas) + conexiones generadas del gemelo CIL',(PCGEO.conn||[]).length+' generadas'],[nounit.length===0,'Posiciones PC sin unidad modelada',nounit.length],[ana===0,'Unidades vinculadas por analogía (confirmar)',ana],[ndn===0,'Unidades sin posición PC (D-09)',ndn]];
  return `<h2>Auditoría del gemelo</h2><table><tr><th></th><th>Comprobación</th><th>Valor</th></tr>${chk.map(([ok,n,v])=>`<tr><td class="${ok?'ok':'wa'}">${ok?'✔':'!'}</td><td>${esc(n)}</td><td>${esc(v)}</td></tr>`).join('')}</table>
  <h3>Posiciones sin unidad</h3><ul class="doc">${nounit.map(p=>`<li><a href="#${p.tag}" data-go="${p.tag}" style="color:#ffe27a">${p.tag}</a> · ${esc(p.name)}</li>`).join('')}</ul>
  <h3>Alarmas de comisionamiento</h3>${ALARMS.length?'<ul class="doc">'+ALARMS.map(a=>`<li class="ko">${esc(a)}</li>`).join('')+'</ul>':'<p class="mut">Ninguna.</p>'}
@@ -472,7 +489,7 @@ $('bTour').addEventListener('click',()=>{if(tour){clearInterval(tour);tour=null;
  const go=()=>{const s=STG[i++%STG.length],b=stageBox[s.id];fly={t0:performance.now(),a:[cam.position.clone(),ctl.target.clone()],b:[new T.Vector3(b.cx+45,b.y+75,b.cz+75),new T.Vector3(b.cx,b.y,b.cz)]};toast(`PC-${s.id} · ${s.name}`)};go();tour=setInterval(go,5000)});
 $('bHome').addEventListener('click',home);
 const tog=(id,k)=>$(id).addEventListener('click',()=>{L[k]=!L[k];$(id).classList.toggle('on',L[k]);refresh()});
-tog('lLab','lab');tog('lFlow','flow');tog('lND','nd');tog('lAlt','alt');tog('lE12','e12');tog('lSite','site');
+tog('lLab','lab');tog('lFlow','flow');tog('lND','nd');tog('lAlt','alt');tog('lE12','e12');tog('lSite','site');tog('lFC','fc');
 $('bList').addEventListener('click',()=>{document.body.classList.toggle('nolist');$('bList').classList.toggle('on')});
 $('bPanel').addEventListener('click',()=>{document.body.classList.toggle('nopanel');$('bPanel').classList.toggle('on')});
 $('colorBy').addEventListener('change',e=>{st.colorBy=e.target.value;refresh()});
@@ -501,12 +518,12 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,clock.get
  ctl.update();R.render(S,cam);drawLabels();
  if(now-lastPanel>1000&&tab==='act'&&st.sel){lastPanel=now;for(const box of $('panel').querySelectorAll('[data-u]')){const u=ALLU.find(x=>x.u===box.dataset.u);const tds=box.querySelectorAll('table tr');sigs(u).forEach(([n,un,v,o],i)=>{const r=tds[i+1];if(r){r.cells[1].textContent=v+' '+(un!=='—'?un:'');r.cells[2].textContent=o==='live'?'en vivo':'simulado';r.cells[2].className=o}})}}
  if(now-lastPanel>1000&&!st.sel)lastPanel=now}
-cam.position.set(0,400,420);ctl.target.set(0,0,0);
+cam.position.set(0,400,420);ctl.target.set(0,0,0);window.__PCGD={cam,ctl,S};
 refresh();home();drawPanel();
 const h0=decodeURIComponent(location.hash.slice(1));if(POSM[h0])select(h0,true);
 addEventListener('hashchange',()=>{const h=decodeURIComponent(location.hash.slice(1));if(POSM[h]&&h!==st.sel)select(h,true)});
 $('load').remove();requestAnimationFrame(frame);
-}
+})();
 </script>
 </body>
 </html>
