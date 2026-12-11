@@ -16,10 +16,12 @@ Expediente oficial PC-MASTER-001 R00 (12 etapas, 79 posiciones de activo) y plan
 |---|---|---|
 | [expediente-PC/](tecnologia-prelix-cil/expediente-PC/PC_TECNOLOGIA_R00.md) | Vigente (manda) | Expediente PC R00 sin modificar: tecnología, maestro, ebooks E01–E12 y registros ACT, BAL, LAB, PL e INF |
 | [ecosistema/ECO-PC-MASTER-001_R00](tecnologia-prelix-cil/ecosistema/ECO-PC-MASTER-001_R00.md) | Vigente | Ecosistema de software: modelo de datos, API, seguridad y pruebas |
-| [PLAN_MAESTRO_GEMELO_PC_R04](tecnologia-prelix-cil/PLAN_MAESTRO_GEMELO_PC_R04.md) | **Vigente** | Plan maestro del gemelo: gobernanza, decisiones D-01 a D-10, arquitectura, reutilización y fases |
+| [PLAN_MAESTRO_GEMELO_PC_R05](tecnologia-prelix-cil/PLAN_MAESTRO_GEMELO_PC_R05.md) | **Vigente** | Plan maestro del gemelo: gobernanza, decisiones D-01 a D-10, arquitectura, reutilización y fases |
+| [PC_ACTIVIDADES_PENDIENTES_R00](tecnologia-prelix-cil/PC_ACTIVIDADES_PENDIENTES_R00.md) · [CSV](tecnologia-prelix-cil/PC_ACTIVIDADES_PENDIENTES_R00.csv) | **Vigente** | 32 actividades por hacer, con prioridad, dependencias y criterio de cierre |
+| [ECO_PC_REGISTRO_DOCUMENTOS_R00](tecnologia-prelix-cil/ecosistema/ECO_PC_REGISTRO_DOCUMENTOS_R00.md) | **Vigente** | Inventario de las 58 piezas del ecosistema en Drive y cobertura de pantallas |
 | [PC_GD_UNIDADES_R02](tecnologia-prelix-cil/PC_GD_UNIDADES_R02.md) · [CSV](tecnologia-prelix-cil/PC_GD_UNIDADES_R02.csv) | **Vigente** | 295 unidades del gemelo (sin espesador) vinculadas a las 79 posiciones PC |
 | [PC_ACT_COBERTURA_GEMELOS_R02](tecnologia-prelix-cil/PC_ACT_COBERTURA_GEMELOS_R02.md) · [CSV](tecnologia-prelix-cil/PC_ACT_COBERTURA_GEMELOS_R02.csv) | **Vigente** | Las 79 posiciones PC y en qué gemelo existente ya están desarrolladas |
-| PLAN_MAESTRO_GEMELO_PC_R01 a R03 · PC_GD_UNIDADES_R00 y R01 · PC_ACT_COBERTURA_GEMELOS_R00 y R01 | Sustituidos | Se conservan sin cambios |
+| PLAN_MAESTRO_GEMELO_PC_R01 a R04 · PC_GD_UNIDADES_R00 y R01 · PC_ACT_COBERTURA_GEMELOS_R00 y R01 | Sustituidos | Se conservan sin cambios |
 | [PLAN_MAESTRO_GEMELO_PCIL_R00](tecnologia-prelix-cil/PLAN_MAESTRO_GEMELO_PCIL_R00.md) | Sustituido por R01 | Se conserva sin cambios |
 | [03_ACTIVOS_PCIL_R00](tecnologia-prelix-cil/03_ACTIVOS_PCIL_R00.md) · [CSV](tecnologia-prelix-cil/03_ACTIVOS_PCIL_R00.csv) | Sustituido por PC_GD_UNIDADES_R00 | Se conserva sin cambios |
 
