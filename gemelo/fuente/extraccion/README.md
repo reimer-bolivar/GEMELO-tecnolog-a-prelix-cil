@@ -15,3 +15,7 @@
 Resultado: 292 de 297 unidades con diseño y 262 geometrías únicas (unos 517 000 vértices). Sin diseño quedan PC-E10-02-U03, PC-E10-02-U04, PC-E11-ND-U11, PC-E12-01-U09 y PC-E12-ND-U12: son variantes alternativas que ningún gemelo base dibuja.
 
 Los gemelos base no se modifican; solo se leen.
+
+## Ubicación (R02 del gemelo)
+
+`extract_pos.js` obtiene la caja de mundo de cada equipo con el mismo filtrado que la geometría: centro en x/z y base en y. Las unidades con diseño del PBO-500 toman esa posición. Las del gemelo CIL se refieren a su equipo común más cercano: posición en PBO-500 del vecino + desplazamiento en el gemelo CIL. `extract_site.js` extrae el sitio del PBO-500 (terreno y grupos de plataformas, racks y tuberías) con su origen. El terreno usa el color medio de su textura (#875e3c).

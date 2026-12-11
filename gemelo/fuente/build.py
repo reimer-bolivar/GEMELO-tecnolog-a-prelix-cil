@@ -24,7 +24,7 @@ units=[dict(u=r['Unidad del gemelo'],pos=r['Posición PC'],link=r['Vínculo'],na
     cond=r['Condición en gemelo base'],pbo=r['TAG PBO-500'],uid=r['UID AU500-ACT'],cil=r['TAG gemelo CIL'],cst=r['Estado en gemelo CIL'],usd=r['USD EXW'],note=r['Notas'])
     for r in csv.DictReader(open(R+'PC_GD_UNIDADES_R01.csv',encoding='utf-8-sig'),delimiter=';')]
 assert len(stages)==12 and len(positions)==79, 'El expediente no tiene 12 etapas y 79 posiciones'
-data=json.dumps(dict(meta=dict(code='PC-GD-001',rev='R01'),stages=stages,positions=positions,units=units),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+data=json.dumps(dict(meta=dict(code='PC-GD-001',rev='R02'),stages=stages,positions=positions,units=units),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 src=rd(G+'fuente/index_src.html');three=rd(G+'vendor/three_r160_bundle.js').replace('</script','<\\/script')
 geo=rd(G+'datos/pc_geo.json').replace('</','<\\/')
 gj=json.loads(rd(G+'datos/pc_geo.json'));miss=[u['u'] for u in units if u['u'] not in gj['u']]

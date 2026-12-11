@@ -1,21 +1,22 @@
 # Gemelo digital PC · PRELIX + CIL
 
-**Código:** PC-GD-001 · **Revisión:** R01 · 11-12-2026 · Prediseño académico, no apto para construcción.
+**Código:** PC-GD-001 · **Revisión:** R02 · 11-12-2026 · Prediseño académico, no apto para construcción.
 
 | Revisión | Cambio |
 |---|---|
 | R00 | Primera emisión, con geometría paramétrica propia. |
 | **R01** | Cada equipo usa el **diseño 3D real de los gemelos base** (PBO-500 R05 y CIL 500 t/d), extraído de su escena: 292 de 297 unidades. Usa el registro PC_GD_UNIDADES_R01 (gemelo CIL con 5 tanques CIL; 405 y 501 dobles; AP-301/303/305; DTX-1/2). Escenarios D-01 corregidos: CIL directo 6, PRELIX 2 + CIL 5 y PRELIX 4 + CIL 8. |
+| **R02** | **Ubicación como en los gemelos base**: posición y cota del plano del PBO-500 para 263 unidades. Las 29 que solo están en el gemelo CIL se refieren a su vecino común más cercano. Se agrega la capa «Sitio PBO-500» (terreno, plataformas, racks y tuberías). Las etapas PC se ven como zonas, etiquetas y flujos sobre el plano. |
 
-Se gobierna por el expediente [`tecnologia-prelix-cil/expediente-PC/`](../tecnologia-prelix-cil/expediente-PC/PC_TECNOLOGIA_R00.md) y por el plan [PC-GD-PM-001 R02](../tecnologia-prelix-cil/PLAN_MAESTRO_GEMELO_PC_R02.md).
+Se gobierna por el expediente [`tecnologia-prelix-cil/expediente-PC/`](../tecnologia-prelix-cil/expediente-PC/PC_TECNOLOGIA_R00.md) y por el plan [PC-GD-PM-001 R03](../tecnologia-prelix-cil/PLAN_MAESTRO_GEMELO_PC_R03.md).
 
 ## Abrir
 
-Abrir `index.html` en un navegador con WebGL. Es un archivo autónomo de unos 10 MB, con three.js r160 y los diseños incluidos, y funciona sin internet.
+Abrir `index.html` en un navegador con WebGL. Es un archivo autónomo de unos 13 MB, con three.js r160 y los diseños incluidos, y funciona sin internet.
 
 ## Contenido
 
-- **Planta 3D:** 12 etapas PC-E01…E12, 79 posiciones y 297 unidades. Cada unidad lleva el diseño del gemelo base del que procede, con sus colores originales y sus dimensiones reales. Los equipos alargados se giran 90° para acomodarlos en su fila. Las posiciones sin unidad aparecen como marcadores rojos discontinuos. Hay flujos animados entre etapas.
+- **Planta 3D:** 12 etapas PC-E01…E12, 79 posiciones y 297 unidades. Cada unidad lleva el diseño del gemelo base del que procede, con sus colores originales y sus dimensiones reales. Cada equipo está en la posición y cota que tiene en el gemelo base, sobre el sitio del PBO-500, que se puede apagar. Las posiciones sin unidad aparecen como marcadores rojos discontinuos junto a su etapa. Hay flujos animados entre etapas.
 - **Colores:** diseño original (por defecto), cobertura, vínculo, condición o etapa.
 - **Ficha por posición:** origen, ficha FT, cobertura, decisiones, unidades con la **fuente de su diseño 3D** (por ejemplo «PBO-500 · ML-02-204»), trazabilidad AU500-ACT / gemelo CIL y señales.
 - **Documentos:** PL-PC, INF-PC, BAL-PC y LAB-PC de cada posición y etapa.
