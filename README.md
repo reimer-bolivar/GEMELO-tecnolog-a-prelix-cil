@@ -4,9 +4,9 @@ Repositorio de documentación técnica compartida.
 
 ## Contenido
 
-### [`gemelo/`](gemelo/) — Gemelo digital PC · PRELIX + CIL (PC-GD-001 R00)
+### [`gemelo/`](gemelo/) — Gemelo digital PC · PRELIX + CIL (PC-GD-001 R01)
 
-Gemelo 3D autónomo ([gemelo/index.html](gemelo/index.html)) con las 12 etapas, 79 posiciones y 297 unidades, escenarios D-01, auditoría y conexión OT de solo lectura. Se regenera desde los registros con `python3 gemelo/fuente/build.py`.
+Gemelo 3D autónomo ([gemelo/index.html](gemelo/index.html)) con las 12 etapas, 79 posiciones y 297 unidades, cada una con el diseño 3D real de los gemelos base, escenarios D-01, auditoría y conexión OT de solo lectura. Se regenera desde los registros con `python3 gemelo/fuente/build.py`.
 
 ### [`tecnologia-prelix-cil/`](tecnologia-prelix-cil/) — Tecnología PRELIX + CIL (PC) y su gemelo digital
 
@@ -16,9 +16,10 @@ Expediente oficial PC-MASTER-001 R00 (12 etapas, 79 posiciones de activo) y plan
 |---|---|---|
 | [expediente-PC/](tecnologia-prelix-cil/expediente-PC/PC_TECNOLOGIA_R00.md) | Vigente (manda) | Expediente PC R00 sin modificar: tecnología, maestro, ebooks E01–E12 y registros ACT, BAL, LAB, PL e INF |
 | [ecosistema/ECO-PC-MASTER-001_R00](tecnologia-prelix-cil/ecosistema/ECO-PC-MASTER-001_R00.md) | Vigente | Ecosistema de software: modelo de datos, API, seguridad y pruebas |
-| [PLAN_MAESTRO_GEMELO_PC_R01](tecnologia-prelix-cil/PLAN_MAESTRO_GEMELO_PC_R01.md) | **Vigente** | Plan maestro del gemelo: gobernanza, decisiones D-01 a D-10, arquitectura, reutilización y fases |
-| [PC_GD_UNIDADES_R00](tecnologia-prelix-cil/PC_GD_UNIDADES_R00.md) · [CSV](tecnologia-prelix-cil/PC_GD_UNIDADES_R00.csv) | **Vigente** | 297 unidades del gemelo vinculadas a las 79 posiciones PC |
-| [PC_ACT_COBERTURA_GEMELOS_R00](tecnologia-prelix-cil/PC_ACT_COBERTURA_GEMELOS_R00.md) · [CSV](tecnologia-prelix-cil/PC_ACT_COBERTURA_GEMELOS_R00.csv) | **Vigente** | Las 79 posiciones PC y en qué gemelo existente ya están desarrolladas |
+| [PLAN_MAESTRO_GEMELO_PC_R02](tecnologia-prelix-cil/PLAN_MAESTRO_GEMELO_PC_R02.md) | **Vigente** | Plan maestro del gemelo: gobernanza, decisiones D-01 a D-10, arquitectura, reutilización y fases |
+| [PC_GD_UNIDADES_R01](tecnologia-prelix-cil/PC_GD_UNIDADES_R01.md) · [CSV](tecnologia-prelix-cil/PC_GD_UNIDADES_R01.csv) | **Vigente** | 297 unidades del gemelo vinculadas a las 79 posiciones PC |
+| [PC_ACT_COBERTURA_GEMELOS_R01](tecnologia-prelix-cil/PC_ACT_COBERTURA_GEMELOS_R01.md) · [CSV](tecnologia-prelix-cil/PC_ACT_COBERTURA_GEMELOS_R01.csv) | **Vigente** | Las 79 posiciones PC y en qué gemelo existente ya están desarrolladas |
+| PLAN_MAESTRO_GEMELO_PC_R01 · PC_GD_UNIDADES_R00 · PC_ACT_COBERTURA_GEMELOS_R00 | Sustituidos | Se conservan sin cambios |
 | [PLAN_MAESTRO_GEMELO_PCIL_R00](tecnologia-prelix-cil/PLAN_MAESTRO_GEMELO_PCIL_R00.md) | Sustituido por R01 | Se conserva sin cambios |
 | [03_ACTIVOS_PCIL_R00](tecnologia-prelix-cil/03_ACTIVOS_PCIL_R00.md) · [CSV](tecnologia-prelix-cil/03_ACTIVOS_PCIL_R00.csv) | Sustituido por PC_GD_UNIDADES_R00 | Se conserva sin cambios |
 

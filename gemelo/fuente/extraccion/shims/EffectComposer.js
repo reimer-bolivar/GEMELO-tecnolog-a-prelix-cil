@@ -1,0 +1,1 @@
+export class EffectComposer{constructor(r){this.renderer=r;this.passes=[]}addPass(p){this.passes.push(p)}setSize(){}setPixelRatio(){}render(){for(const p of this.passes)if(p.scene&&p.camera)this.renderer.render(p.scene,p.camera)}}
