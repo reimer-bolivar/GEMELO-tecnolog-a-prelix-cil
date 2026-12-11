@@ -14,6 +14,7 @@ Expediente oficial PC-MASTER-001 R00 (12 etapas, 79 posiciones de activo) y plan
 | [ecosistema/ECO-PC-MASTER-001_R00](tecnologia-prelix-cil/ecosistema/ECO-PC-MASTER-001_R00.md) | Vigente | Ecosistema de software: modelo de datos, API, seguridad y pruebas |
 | [PLAN_MAESTRO_GEMELO_PC_R01](tecnologia-prelix-cil/PLAN_MAESTRO_GEMELO_PC_R01.md) | **Vigente** | Plan maestro del gemelo: gobernanza, decisiones D-01 a D-10, arquitectura, reutilización y fases |
 | [PC_GD_UNIDADES_R00](tecnologia-prelix-cil/PC_GD_UNIDADES_R00.md) · [CSV](tecnologia-prelix-cil/PC_GD_UNIDADES_R00.csv) | **Vigente** | 297 unidades del gemelo vinculadas a las 79 posiciones PC |
+| [PC_ACT_COBERTURA_GEMELOS_R00](tecnologia-prelix-cil/PC_ACT_COBERTURA_GEMELOS_R00.md) · [CSV](tecnologia-prelix-cil/PC_ACT_COBERTURA_GEMELOS_R00.csv) | **Vigente** | Las 79 posiciones PC y en qué gemelo existente ya están desarrolladas |
 | [PLAN_MAESTRO_GEMELO_PCIL_R00](tecnologia-prelix-cil/PLAN_MAESTRO_GEMELO_PCIL_R00.md) | Sustituido por R01 | Se conserva sin cambios |
 | [03_ACTIVOS_PCIL_R00](tecnologia-prelix-cil/03_ACTIVOS_PCIL_R00.md) · [CSV](tecnologia-prelix-cil/03_ACTIVOS_PCIL_R00.csv) | Sustituido por PC_GD_UNIDADES_R00 | Se conserva sin cambios |
 
