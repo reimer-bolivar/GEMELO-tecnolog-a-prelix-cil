@@ -25,7 +25,7 @@ units=[dict(u=r['Unidad del gemelo'],pos=r['Posición PC'],link=r['Vínculo'],na
     for r in csv.DictReader(open(R+'PC_GD_UNIDADES_R04.csv',encoding='utf-8-sig'),delimiter=';')]
 assert len(stages)==12 and len(positions)==79, 'El expediente no tiene 12 etapas y 79 posiciones'
 ic=json.loads(rd(G+'datos/pc_ic.json'))
-data=json.dumps(dict(meta=dict(code='PC-GD-001',rev='R06'),stages=stages,positions=positions,units=units,ic=ic),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+data=json.dumps(dict(meta=dict(code='PC-GD-001',rev='R07'),stages=stages,positions=positions,units=units,ic=ic),ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 src=rd(G+'fuente/index_src.html').replace('__NIC__',str(len(ic['rows'])));three=rd(G+'vendor/three_r160_bundle.js').replace('</script','<\\/script')
 geo=rd(G+'datos/pc_geo.json').replace('</','<\\/')
 gj=json.loads(rd(G+'datos/pc_geo.json'));miss=[u['u'] for u in units if u['u'] not in gj['u'] and u['u'] not in gj.get('param',{}) and u['u'] not in gj.get('inc',{})]
