@@ -43,7 +43,7 @@ header{position:fixed;left:0;right:0;top:0;display:flex;gap:14px;align-items:cen
 #modeSel{width:auto;font-size:14px;padding:6px 8px}
 </style>
 <header>
-  <div class="brand"><b>Gemelo digital <i>PC</i> · PRELIX + CIL</b><span>PC-GD-001 R07 · caso base PRELIX 4 + CIL 8 · 79/79 posiciones con unidad · __NIC__ interconexiones · PC-MASTER-001 R00</span></div>
+  <div class="brand"><b>Gemelo digital <i>PC</i> · PRELIX + CIL</b><span>PC-GD-001 R08 · caso base PRELIX 4 + CIL 8 · 79/79 posiciones con unidad · __NIC__ interconexiones · PC-MASTER-001 R00</span></div>
   <div id="kpis"></div>
   <select id="modeSel" aria-label="Modo del gemelo">
     <option value="sombra">Modo sombra (solo lectura)</option>
@@ -102,6 +102,12 @@ footer{position:fixed;left:0;right:0;bottom:0;display:flex;gap:6px;align-items:c
 footer button{flex:none;font-size:13px}footer select{width:auto;flex:none;font-size:14px;padding:6px 8px}
 footer .sep{width:1px;height:22px;background:var(--ln);flex:none}
 .ddb.open{border-color:var(--y);color:#ffe27a}
+#insp{position:fixed;inset:58px 10px 58px 10px;z-index:20;display:flex;flex-direction:column;background:#0b1114f5;border:1px solid var(--ln);border-radius:10px;box-shadow:0 18px 48px #000c}
+#insp[hidden]{display:none}#insp .ih{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--ln);flex-wrap:wrap}#insp .ih b{font:600 16px var(--fc);color:#ffe27a}#insp .sp{flex:1}
+#insp .ib{flex:1;display:flex;min-height:0}#insp .iv{flex:1;position:relative;min-width:0}#icv{width:100%;height:100%;display:block}#insp .id{width:min(430px,40%);overflow:auto;padding:10px;border-left:1px solid var(--ln)}
+#iLab .dl{position:absolute;transform:translate(-50%,-50%);font:600 12px var(--fc);color:#0d1316;background:#ffe27a;padding:1px 6px;border-radius:8px;pointer-events:none;white-space:nowrap}
+#insp .ihint{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--mut)}#insp .parts{display:grid;grid-template-columns:auto 1fr auto;gap:3px 8px;font-size:12.5px}#insp .parts i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid #fff3}
+.box .insp{margin-top:6px}
 .ddm{position:fixed;bottom:56px;left:10px;z-index:8;display:none;flex-direction:column;gap:4px;min-width:250px;max-width:320px;padding:8px;background:var(--pn2);border:1px solid var(--ln);border-radius:8px;box-shadow:0 8px 24px #0009}
 .ddm.open{display:flex}.ddm h4{margin:0 0 4px;font:600 13px var(--fc);color:var(--mut);text-transform:uppercase;letter-spacing:.5px}
 .ddm button{text-align:left;font-size:13.5px;padding:6px 8px}.ddm button::before{content:'☐ ';color:var(--mut)}.ddm button.on::before{content:'☑ ';color:var(--y)}
@@ -160,6 +166,11 @@ footer .sep{width:1px;height:22px;background:var(--ln);flex:none}
 <div id="labels"></div>
 <canvas id="c" aria-label="Modelo 3D de la planta"></canvas>
 <div id="load">Construyendo el gemelo PC…</div>
+<div id="insp" role="dialog" aria-modal="true" aria-label="Modelo 3D del activo" hidden>
+ <div class="ih"><b id="iTit"></b><span class="sp"></span>
+  <button id="iRot" class="on">⟳ Girar</button><button id="iWire">▦ Alambre</button><button id="iDim" class="on">↔ Cotas</button><button id="iCut">◧ Corte</button><button id="iFit">⌖ Centrar</button><button id="iGo">⌂ Ver en planta</button><button id="iX" aria-label="Cerrar">✕</button></div>
+ <div class="ib"><div class="iv"><canvas id="icv"></canvas><div id="iLab"></div><div class="ihint">Arrastra para girar · rueda para acercar · clic derecho para desplazar</div></div><div class="id" id="iDet"></div></div>
+</div>
 
 <script>/*__THREE__*/</script>
 <script>const PCDATA=/*__DATA__*/;</script>
@@ -578,7 +589,7 @@ function unitCard(u){if(u.ph)return `<div class="box warn"><b>Sin unidad en los 
  <div class="kv"><div>Modelo</div><div>${esc(ptf(u.model))}</div><div>EQ-UUID</div><div><code>${esc(u.eq||'—')}</code></div><div>Cantidad · kW</div><div>${esc(u.qty)} · ${esc(u.kw)}</div><div>Vínculo</div><div>${esc(u.link)}</div><div>Condición</div><div>${esc(u.cond)}</div>
  <div>Diseño 3D</div><div>${u.inc?'Dibujada dentro de <a href="#" data-go="'+esc(u.inc)+'">'+esc(u.inc)+'</a> (no se dibuja aparte)':esc(PCGEO.src[u.u]||'Sin diseño en los gemelos base (marcador)')}</div><div>PBO-500</div><div>${esc(u.pbo||'—')} ${u.uid?'· '+esc(u.uid):''}</div><div>Gemelo CIL</div><div>${esc(u.cil||'—')} ${u.cst?'· '+esc(u.cst):''}</div>${u.usd?`<div>USD EXW</div><div>${fmt(+u.usd,0)} (cotización 2021, no presupuesto)</div>`:''}${u.note?`<div>Notas</div><div>${esc(ptf(u.note))}</div>`:''}</div>
  <table><tr><th>Señal</th><th>Valor</th><th>Origen</th></tr>${s.map(([n,un,v,o])=>`<tr><td>${esc(n)}</td><td>${esc(v)} ${un!=='—'?esc(un):''}</td><td class="${o}">${o==='live'?'en vivo':'simulado'}</td></tr>`).join('')}</table>
- ${icCard(u)}${st.mode==='comis'?`<p><button data-f="${esc(u.u)}">Inyectar falla simulada</button></p>`:''}</div>`}
+ <p class="insp"><button data-insp="${esc(u.u)}">🔍 Ver modelo 3D y detalles</button></p>${icCard(u)}${st.mode==='comis'?`<p><button data-f="${esc(u.u)}">Inyectar falla simulada</button></p>`:''}</div>`}
 function icCard(u){const L=ICBY[u.u]||[];if(!L.length)return '<p class="mut">Sin interconexión propia (equivalencia, alternativa, paquete o herramienta).</p>';
  return `<details class="ic"${L.length<=8?' open':''}><summary>Interconexiones (${L.length}) · PC-IC-001</summary><table><tr><th></th><th>Medio</th><th>Desde / hacia</th><th>Vía · corriente</th></tr>${L.map(([d,r])=>{const o=d==='in'?r[4]:r[5],nm=IC.nombres[o]||o,go=/^PC-E\d\d-\d\d-U\d\d$/.test(o);
   return `<tr title="${esc(r[0]+' · '+r[6]+' · '+r[7])}"><td>${d==='in'?'⇢ entra':'sale ⇢'}</td><td>${esc(r[1])}</td><td>${go?`<a href="#" data-go="${esc(o)}">${esc(nm)}</a>`:esc(nm)}</td><td>${esc(r[2])}${r[3]&&r[3]!=='—'?' · '+esc(r[3]):''}</td></tr>`}).join('')}</table></details>`}
@@ -649,7 +660,7 @@ function audPanel(){const tags=POS.map(p=>p.tag),uniq=new Set(tags).size===tags.
  <h3>Decisiones</h3>${DEC.map(d=>`<div class="box"><b>${d[0]}</b> · ${esc(d[1])} <span class="pill">${esc(d[2])}</span><br><span class="mut">${esc(d[3])}</span></div>`).join('')}
  <p><button id="cpy">Copiar CSV de unidades</button></p>`}
 const ALARMS=[];
-$('panel').addEventListener('click',e=>{const gl=e.target.closest('[data-go]');if(gl){e.preventDefault();const t=UN.find(x=>x.u===gl.dataset.go);if(t){tab='act';select(t.pos,true);setTimeout(()=>{const el=$('panel').querySelector(`[data-u="${CSS.escape(t.u)}"]`);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1200)}},40)}return}const f=e.target.closest('[data-f]');if(f){ALARMS.push(`${new Date().toLocaleTimeString('es')} · ${f.dataset.f}: señal congelada (falla simulada) detectada`);toast('Falla simulada inyectada; ver Auditoría');}
+$('panel').addEventListener('click',e=>{const ib=e.target.closest('[data-insp]');if(ib){openInsp(UNM[ib.dataset.insp]);return}const gl=e.target.closest('[data-go]');if(gl){e.preventDefault();const t=UN.find(x=>x.u===gl.dataset.go);if(t){tab='act';select(t.pos,true);setTimeout(()=>{const el=$('panel').querySelector(`[data-u="${CSS.escape(t.u)}"]`);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1200)}},40)}return}const f=e.target.closest('[data-f]');if(f){ALARMS.push(`${new Date().toLocaleTimeString('es')} · ${f.dataset.f}: señal congelada (falla simulada) detectada`);toast('Falla simulada inyectada; ver Auditoría');}
  const g=e.target.closest('[data-go]');if(g){e.preventDefault();select(g.dataset.go,true)}
  if(e.target.id==='cpy'){const h=['unidad','posicion','nombre','modelo','cantidad','kw','vinculo','condicion','pbo','uid','cil'];const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   const csv=[h.join(';')].concat(UN.map(u=>[u.u,u.pos,u.name,u.model,u.qty,u.kw,u.link,u.cond,u.pbo,u.uid,u.cil].map(q).join(';'))).join('\n');
@@ -683,7 +694,8 @@ canvas.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
 canvas.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>5)return;const r=canvas.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
  ray.setFromCamera(mv,cam);const h=ray.intersectObjects(units3D.filter(g=>g.visible),true)[0];if(!h)return;let o=h.object;while(o&&!o.userData.u)o=o.parent;if(o){tab='act';select(o.userData.u.pos,false);
  setTimeout(()=>{const el=$('panel').querySelector(`[data-u="${CSS.escape(o.userData.u.u)}"]`);el&&el.scrollIntoView({block:'center'})},30)}});
-canvas.addEventListener('dblclick',()=>{if(st.sel&&PC[st.sel])flyTo(PC[st.sel],25)});
+canvas.addEventListener('dblclick',e=>{const r=canvas.getBoundingClientRect();mv.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mv,cam);
+ const h=ray.intersectObjects(units3D.filter(g=>g.visible),true)[0];let o=h&&h.object;while(o&&!o.userData.u)o=o.parent;if(o&&o.userData.u.u&&UNM[o.userData.u.u]){openInsp(o.userData.u);return}if(st.sel&&PC[st.sel])flyTo(PC[st.sel],25)});
 let tour=null;
 for(const b of document.querySelectorAll('.ddb'))b.addEventListener('click',e=>{e.stopPropagation();const m=$(b.dataset.m),o=!m.classList.contains('open');
  document.querySelectorAll('.ddm.open,.ddb.open').forEach(x=>x.classList.remove('open'));if(o){const r=b.getBoundingClientRect();m.style.left=Math.max(8,Math.min(innerWidth-330,r.left))+'px';m.classList.add('open');b.classList.add('open')}});
@@ -729,7 +741,42 @@ function drawLabels(){const w=canvas.clientWidth,h=canvas.clientHeight,dist=cam.
 function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 addEventListener('resize',size);size();
 const clock=new T.Clock();let lastPanel=0;
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDelta());simT+=dt;
+/* ---------- visor 3D del activo ---------- */
+const icv=$('icv'),IR=new T.WebGLRenderer({canvas:icv,antialias:true});IR.setPixelRatio(Math.min(devicePixelRatio,2));IR.toneMapping=T.ACESFilmicToneMapping;IR.localClippingEnabled=true;
+const IS=new T.Scene();IS.background=new T.Color(0x10181c);IS.add(new T.HemisphereLight(0xdfe8ef,0x3a3020,1.1));const isun=new T.DirectionalLight(0xffffff,2.2);isun.position.set(30,50,20);IS.add(isun);const ifill=new T.DirectionalLight(0x9fc4ff,.7);ifill.position.set(-30,20,-25);IS.add(ifill);
+const icam=new T.PerspectiveCamera(40,1,.05,2000),ictl=new window.THREE_OrbitControls(icam,icv);ictl.enableDamping=true;let IU=null,IOBJ=null,IPIV=new T.Group(),IAUX=new T.Group(),IDIM=[],ISZ=new T.Vector3();IS.add(IPIV);IPIV.add(IAUX);
+const iClip=new T.Plane(new T.Vector3(-1,0,0),0);
+function iSize(){const r=icv.parentElement.getBoundingClientRect();IR.setSize(r.width,r.height,false);icam.aspect=r.width/Math.max(1,r.height);icam.updateProjectionMatrix()}
+function iFit(){const d=Math.max(ISZ.x,ISZ.y,ISZ.z)*1.7+1;ictl.target.set(0,ISZ.y*.45,0);icam.position.set(d*.8,ISZ.y*.45+d*.55,d*.9);ictl.update()}
+function iMat(){if(!IOBJ)return;const w=$('iWire').classList.contains('on'),c=$('iCut').classList.contains('on');IOBJ.traverse(o=>{if(o.isMesh){o.material.wireframe=w;o.material.clippingPlanes=c?[iClip]:[];o.material.side=c?T.DoubleSide:T.FrontSide;o.material.needsUpdate=true}})}
+function openInsp(u){if(!u)return;const host=u.inc?UNM[u.inc]:u;IU=u;if(IOBJ){IPIV.remove(IOBJ)}IAUX.clear();IPIV.rotation.set(0,0,0);$('iLab').innerHTML='';IDIM=[];
+ $('iTit').textContent=`${u.u} · ${u.name}${u.pbo?' · '+u.pbo:''}`;
+ const src=host&&host.obj;let parts=[],tri=0;
+ if(src){const cl=o=>{const c=o.isMesh?new T.Mesh(o.geometry,o.material):new T.Group();c.position.copy(o.position);c.quaternion.copy(o.quaternion);c.scale.copy(o.scale);for(const k of o.children)if(k.isMesh||k.isGroup||k.type==='Object3D')c.add(cl(k));return c};IOBJ=cl(src);IOBJ.position.set(0,0,0);IOBJ.rotation.copy(src.rotation);IOBJ.scale.set(1,1,1);IOBJ.visible=true;
+  IOBJ.traverse(o=>{o.visible=true;if(o.isMesh){const m=o.material.clone();m.transparent=false;m.opacity=1;m.onBeforeCompile=()=>{};m.customProgramCacheKey=()=>'insp';o.material=m;const g=o.geometry;tri+=(g.index?g.index.count:g.attributes.position.count)/3;
+   parts.push(['#'+m.color.getHexString(),g.attributes.position.count])}});
+  IOBJ.updateMatrixWorld(true);const b=new T.Box3().setFromObject(IOBJ),c=b.getCenter(new T.Vector3());IOBJ.position.set(-c.x,-b.min.y,-c.z);IOBJ.updateMatrixWorld(true);b.setFromObject(IOBJ);b.getSize(ISZ);IPIV.add(IOBJ);
+  const grid=new T.GridHelper(Math.ceil(Math.max(ISZ.x,ISZ.z)*1.6+2),Math.ceil(Math.max(ISZ.x,ISZ.z)*1.6+2),0x3a4a54,0x24323b);IAUX.add(grid);
+  const bh=new T.Box3Helper(b,0xffe27a);bh.material.transparent=true;bh.material.opacity=.55;IAUX.add(bh);
+  const f=x=>x.toFixed(x<10?2:1).replace('.',',')+' m';for(const [t,p] of [[`Largo ${f(ISZ.x)}`,new T.Vector3(0,0,b.max.z+.3)],[`Ancho ${f(ISZ.z)}`,new T.Vector3(b.max.x+.3,0,0)],[`Alto ${f(ISZ.y)}`,new T.Vector3(b.min.x,ISZ.y/2,b.max.z)]]){const d=document.createElement('div');d.className='dl';d.textContent=t;$('iLab').appendChild(d);IDIM.push([d,p])}
+  iClip.constant=0}
+ else{IOBJ=null;ISZ.set(4,3,4)}
+ const agg={};for(const [c,n] of parts)agg[c]=(agg[c]||0)+n;
+ $('iDet').innerHTML=(src?'':'<div class="box warn">Esta unidad no tiene diseño 3D en los gemelos base.</div>')+(u.inc?`<div class="box">Se dibuja dentro de <b>${esc(u.inc)}</b>; el visor muestra ese modelo.</div>`:'')+
+  `<div class="box"><b>Modelo 3D</b><div class="kv"><div>Origen</div><div>${esc(PCGEO.src[host?host.u:u.u]||((PCGEO.param||{})[u.u]?'Diseño paramétrico PC':'Marcador genérico'))}</div><div>Dimensiones</div><div>${src?`${ISZ.x.toFixed(2)} × ${ISZ.z.toFixed(2)} × ${ISZ.y.toFixed(2)} m (largo × ancho × alto, envolvente)`:'—'}</div><div>Triángulos</div><div>${fmt(Math.round(tri),0)}</div><div>Materiales</div><div>${Object.keys(agg).length}</div></div>
+  <div class="parts">${Object.entries(agg).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([c,n])=>`<i style="background:${c}"></i><span>${c}</span><span class="mut">${fmt(n,0)} vért.</span>`).join('')}</div><p class="mut">Geometría simplificada de los gemelos base (PBO-500 / CIL): forma y color de referencia, no plano de fabricación.</p></div>`+
+  unitCard(u).replace(/<p class="insp">[\s\S]*?<\/p>/,'');
+ $('insp').hidden=false;iSize();iFit();iMat()}
+function closeInsp(){$('insp').hidden=true;if(IOBJ){IPIV.remove(IOBJ);IOBJ=null}IAUX.clear();IU=null}
+$('iX').addEventListener('click',closeInsp);addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('insp').hidden)closeInsp()});
+for(const id of ['iRot','iWire','iDim','iCut'])$(id).addEventListener('click',()=>{$(id).classList.toggle('on');if(id==='iWire'||id==='iCut')iMat();if(id==='iDim'){IAUX.visible=$('iDim').classList.contains('on');$('iLab').style.display=IAUX.visible?'':'none'}});
+$('iFit').addEventListener('click',iFit);$('iGo').addEventListener('click',()=>{const u=IU;closeInsp();if(u){select(u.pos,true)}});
+$('iDet').addEventListener('click',e=>{const gl=e.target.closest('[data-go]');if(gl){e.preventDefault();const t=UNM[gl.dataset.go];if(t)openInsp(t)}});
+addEventListener('resize',()=>{if(!$('insp').hidden)iSize()});
+const iv3=new T.Vector3();
+function iFrame(dt){if($('iRot').classList.contains('on'))IPIV.rotation.y+=dt*.25;ictl.update();IR.render(IS,icam);
+ const r=icv.getBoundingClientRect();for(const [d,p] of IDIM){iv3.copy(p).applyAxisAngle(new T.Vector3(0,1,0),IPIV.rotation.y).project(icam);d.style.left=((iv3.x+1)/2*r.width)+'px';d.style.top=((1-iv3.y)/2*r.height)+'px';d.style.display=iv3.z>1?'none':''}}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,clock.getDelta());simT+=dt;if(!$('insp').hidden){iFrame(dt);return}
  if(fly){let t=Math.min(1,(now-fly.t0)/1100);t=t<.5?2*t*t:1-(-2*t+2)**2/2;cam.position.lerpVectors(fly.a[0],fly.b[0],t);ctl.target.lerpVectors(fly.a[1],fly.b[1],t);if(t>=1)fly=null}
  animate(dt,simT);
  ctl.update();R.render(S,cam);drawLabels();
