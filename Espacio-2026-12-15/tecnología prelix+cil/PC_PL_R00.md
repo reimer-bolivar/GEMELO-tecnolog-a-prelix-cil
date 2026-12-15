@@ -1,0 +1,293 @@
+# Listado maestro de planos de ingeniería | PC | R00
+
+Registro propuesto; revisar aplicabilidad. No constituye ingeniería aprobada.
+
+## PC-E01 — Recepción y alimentación
+- PL-PC-E01-BFD — Diagrama de bloques: Recepción y alimentación
+- PL-PC-E01-PFD — Flujo y corrientes: Recepción y alimentación
+- PL-PC-E01-LAY — Arreglo general: Recepción y alimentación
+- PL-PC-E01-PID — Tuberías e instrumentación, si aplica: Recepción y alimentación
+- PL-PC-E01-MEC — Montaje mecánico: Recepción y alimentación
+- PL-PC-E01-CIV — Implantación civil: Recepción y alimentación
+- PL-PC-E01-ELE — Distribución eléctrica: Recepción y alimentación
+- PL-PC-E01-ICA — Arquitectura de control: Recepción y alimentación
+- PL-PC-E01-HSE — Seguridad y evacuación: Recepción y alimentación
+- PL-PC-E01-01-GA — Patio ROM: arreglo general
+- PL-PC-E01-01-INT — Patio ROM: interfaces y envolvente
+- PL-PC-E01-02-GA — tolva: arreglo general
+- PL-PC-E01-02-INT — tolva: interfaces y envolvente
+- PL-PC-E01-03-GA — alimentador: arreglo general
+- PL-PC-E01-03-INT — alimentador: interfaces y envolvente
+- PL-PC-E01-04-GA — báscula: arreglo general
+- PL-PC-E01-04-INT — báscula: interfaces y envolvente
+- PL-PC-E01-05-GA — Muestreador de alimentación: arreglo general
+- PL-PC-E01-05-INT — Muestreador de alimentación: interfaces y envolvente
+
+## PC-E02 — Trituración y cribado
+- PL-PC-E02-BFD — Diagrama de bloques: Trituración y cribado
+- PL-PC-E02-PFD — Flujo y corrientes: Trituración y cribado
+- PL-PC-E02-LAY — Arreglo general: Trituración y cribado
+- PL-PC-E02-PID — Tuberías e instrumentación, si aplica: Trituración y cribado
+- PL-PC-E02-MEC — Montaje mecánico: Trituración y cribado
+- PL-PC-E02-CIV — Implantación civil: Trituración y cribado
+- PL-PC-E02-ELE — Distribución eléctrica: Trituración y cribado
+- PL-PC-E02-ICA — Arquitectura de control: Trituración y cribado
+- PL-PC-E02-HSE — Seguridad y evacuación: Trituración y cribado
+- PL-PC-E02-01-GA — Trituradora primaria: arreglo general
+- PL-PC-E02-01-INT — Trituradora primaria: interfaces y envolvente
+- PL-PC-E02-02-GA — trituradora secundaria: arreglo general
+- PL-PC-E02-02-INT — trituradora secundaria: interfaces y envolvente
+- PL-PC-E02-03-GA — criba: arreglo general
+- PL-PC-E02-03-INT — criba: interfaces y envolvente
+- PL-PC-E02-04-GA — transportador: arreglo general
+- PL-PC-E02-04-INT — transportador: interfaces y envolvente
+- PL-PC-E02-05-GA — detector de metales: arreglo general
+- PL-PC-E02-05-INT — detector de metales: interfaces y envolvente
+- PL-PC-E02-06-GA — Colector de polvo: arreglo general
+- PL-PC-E02-06-INT — Colector de polvo: interfaces y envolvente
+
+## PC-E03 — Molienda y clasificación
+- PL-PC-E03-BFD — Diagrama de bloques: Molienda y clasificación
+- PL-PC-E03-PFD — Flujo y corrientes: Molienda y clasificación
+- PL-PC-E03-LAY — Arreglo general: Molienda y clasificación
+- PL-PC-E03-PID — Tuberías e instrumentación, si aplica: Molienda y clasificación
+- PL-PC-E03-MEC — Montaje mecánico: Molienda y clasificación
+- PL-PC-E03-CIV — Implantación civil: Molienda y clasificación
+- PL-PC-E03-ELE — Distribución eléctrica: Molienda y clasificación
+- PL-PC-E03-ICA — Arquitectura de control: Molienda y clasificación
+- PL-PC-E03-HSE — Seguridad y evacuación: Molienda y clasificación
+- PL-PC-E03-01-GA — Molino: arreglo general
+- PL-PC-E03-01-INT — Molino: interfaces y envolvente
+- PL-PC-E03-02-GA — hidrociclones: arreglo general
+- PL-PC-E03-02-INT — hidrociclones: interfaces y envolvente
+- PL-PC-E03-03-GA — bomba de pulpa: arreglo general
+- PL-PC-E03-03-INT — bomba de pulpa: interfaces y envolvente
+- PL-PC-E03-04-GA — sumidero: arreglo general
+- PL-PC-E03-04-INT — sumidero: interfaces y envolvente
+- PL-PC-E03-05-GA — instrumentación de densidad: arreglo general
+- PL-PC-E03-05-INT — instrumentación de densidad: interfaces y envolvente
+- PL-PC-E03-06-GA — Muestreador de rebose: arreglo general
+- PL-PC-E03-06-INT — Muestreador de rebose: interfaces y envolvente
+
+## PC-E04 — Prelixiviación PRELIX
+- PL-PC-E04-BFD — Diagrama de bloques: Prelixiviación PRELIX
+- PL-PC-E04-PFD — Flujo y corrientes: Prelixiviación PRELIX
+- PL-PC-E04-LAY — Arreglo general: Prelixiviación PRELIX
+- PL-PC-E04-PID — Tuberías e instrumentación, si aplica: Prelixiviación PRELIX
+- PL-PC-E04-MEC — Montaje mecánico: Prelixiviación PRELIX
+- PL-PC-E04-CIV — Implantación civil: Prelixiviación PRELIX
+- PL-PC-E04-ELE — Distribución eléctrica: Prelixiviación PRELIX
+- PL-PC-E04-ICA — Arquitectura de control: Prelixiviación PRELIX
+- PL-PC-E04-HSE — Seguridad y evacuación: Prelixiviación PRELIX
+- PL-PC-E04-01-GA — Reactores de acondicionamiento: arreglo general
+- PL-PC-E04-01-INT — Reactores de acondicionamiento: interfaces y envolvente
+- PL-PC-E04-02-GA — instrumentación: arreglo general
+- PL-PC-E04-02-INT — instrumentación: interfaces y envolvente
+- PL-PC-E04-03-GA — contención: arreglo general
+- PL-PC-E04-03-INT — contención: interfaces y envolvente
+- PL-PC-E04-04-GA — Sistema de monitoreo ambiental: arreglo general
+- PL-PC-E04-04-INT — Sistema de monitoreo ambiental: interfaces y envolvente
+- PL-PC-E04-05-GA — muestreador de pulpa: arreglo general
+- PL-PC-E04-05-INT — muestreador de pulpa: interfaces y envolvente
+
+## PC-E05 — Lixiviación y adsorción CIL
+- PL-PC-E05-BFD — Diagrama de bloques: Lixiviación y adsorción CIL
+- PL-PC-E05-PFD — Flujo y corrientes: Lixiviación y adsorción CIL
+- PL-PC-E05-LAY — Arreglo general: Lixiviación y adsorción CIL
+- PL-PC-E05-PID — Tuberías e instrumentación, si aplica: Lixiviación y adsorción CIL
+- PL-PC-E05-MEC — Montaje mecánico: Lixiviación y adsorción CIL
+- PL-PC-E05-CIV — Implantación civil: Lixiviación y adsorción CIL
+- PL-PC-E05-ELE — Distribución eléctrica: Lixiviación y adsorción CIL
+- PL-PC-E05-ICA — Arquitectura de control: Lixiviación y adsorción CIL
+- PL-PC-E05-HSE — Seguridad y evacuación: Lixiviación y adsorción CIL
+- PL-PC-E05-01-GA — Reactores CIL: arreglo general
+- PL-PC-E05-01-INT — Reactores CIL: interfaces y envolvente
+- PL-PC-E05-02-GA — agitadores: arreglo general
+- PL-PC-E05-02-INT — agitadores: interfaces y envolvente
+- PL-PC-E05-03-GA — cribas interetapa: arreglo general
+- PL-PC-E05-03-INT — cribas interetapa: interfaces y envolvente
+- PL-PC-E05-04-GA — bombas: arreglo general
+- PL-PC-E05-04-INT — bombas: interfaces y envolvente
+- PL-PC-E05-05-GA — instrumentación: arreglo general
+- PL-PC-E05-05-INT — instrumentación: interfaces y envolvente
+- PL-PC-E05-06-GA — Criba de seguridad de carbón: arreglo general
+- PL-PC-E05-06-INT — Criba de seguridad de carbón: interfaces y envolvente
+- PL-PC-E05-07-GA — sistema de transferencia de carbón: arreglo general
+- PL-PC-E05-07-INT — sistema de transferencia de carbón: interfaces y envolvente
+- PL-PC-E05-08-GA — muestreador de pulpa: arreglo general
+- PL-PC-E05-08-INT — muestreador de pulpa: interfaces y envolvente
+
+## PC-E06 — Separación y preparación de carbón cargado
+- PL-PC-E06-BFD — Diagrama de bloques: Separación y preparación de carbón cargado
+- PL-PC-E06-PFD — Flujo y corrientes: Separación y preparación de carbón cargado
+- PL-PC-E06-LAY — Arreglo general: Separación y preparación de carbón cargado
+- PL-PC-E06-PID — Tuberías e instrumentación, si aplica: Separación y preparación de carbón cargado
+- PL-PC-E06-MEC — Montaje mecánico: Separación y preparación de carbón cargado
+- PL-PC-E06-CIV — Implantación civil: Separación y preparación de carbón cargado
+- PL-PC-E06-ELE — Distribución eléctrica: Separación y preparación de carbón cargado
+- PL-PC-E06-ICA — Arquitectura de control: Separación y preparación de carbón cargado
+- PL-PC-E06-HSE — Seguridad y evacuación: Separación y preparación de carbón cargado
+- PL-PC-E06-01-GA — Criba de recuperación: arreglo general
+- PL-PC-E06-01-INT — Criba de recuperación: interfaces y envolvente
+- PL-PC-E06-02-GA — recipiente de carbón cargado: arreglo general
+- PL-PC-E06-02-INT — recipiente de carbón cargado: interfaces y envolvente
+- PL-PC-E06-03-GA — sistema de transferencia: arreglo general
+- PL-PC-E06-03-INT — sistema de transferencia: interfaces y envolvente
+- PL-PC-E06-04-GA — módulo de lavado de carbón segregado: arreglo general
+- PL-PC-E06-04-INT — módulo de lavado de carbón segregado: interfaces y envolvente
+- PL-PC-E06-05-GA — contención: arreglo general
+- PL-PC-E06-05-INT — contención: interfaces y envolvente
+
+## PC-E07 — Elución Zadra a presión controlada
+- PL-PC-E07-BFD — Diagrama de bloques: Elución Zadra a presión controlada
+- PL-PC-E07-PFD — Flujo y corrientes: Elución Zadra a presión controlada
+- PL-PC-E07-LAY — Arreglo general: Elución Zadra a presión controlada
+- PL-PC-E07-PID — Tuberías e instrumentación, si aplica: Elución Zadra a presión controlada
+- PL-PC-E07-MEC — Montaje mecánico: Elución Zadra a presión controlada
+- PL-PC-E07-CIV — Implantación civil: Elución Zadra a presión controlada
+- PL-PC-E07-ELE — Distribución eléctrica: Elución Zadra a presión controlada
+- PL-PC-E07-ICA — Arquitectura de control: Elución Zadra a presión controlada
+- PL-PC-E07-HSE — Seguridad y evacuación: Elución Zadra a presión controlada
+- PL-PC-E07-01-GA — Módulo de elución: arreglo general
+- PL-PC-E07-01-INT — Módulo de elución: interfaces y envolvente
+- PL-PC-E07-02-GA — columnas: arreglo general
+- PL-PC-E07-02-INT — columnas: interfaces y envolvente
+- PL-PC-E07-03-GA — intercambiador: arreglo general
+- PL-PC-E07-03-INT — intercambiador: interfaces y envolvente
+- PL-PC-E07-04-GA — instrumentación: arreglo general
+- PL-PC-E07-04-INT — instrumentación: interfaces y envolvente
+- PL-PC-E07-05-GA — Sistema de protección de presión: arreglo general
+- PL-PC-E07-05-INT — Sistema de protección de presión: interfaces y envolvente
+- PL-PC-E07-06-GA — sistema de control independiente: arreglo general
+- PL-PC-E07-06-INT — sistema de control independiente: interfaces y envolvente
+- PL-PC-E07-07-GA — recipiente de solución: arreglo general
+- PL-PC-E07-07-INT — recipiente de solución: interfaces y envolvente
+- PL-PC-E07-08-GA — contención: arreglo general
+- PL-PC-E07-08-INT — contención: interfaces y envolvente
+
+## PC-E08 — Electroobtención
+- PL-PC-E08-BFD — Diagrama de bloques: Electroobtención
+- PL-PC-E08-PFD — Flujo y corrientes: Electroobtención
+- PL-PC-E08-LAY — Arreglo general: Electroobtención
+- PL-PC-E08-PID — Tuberías e instrumentación, si aplica: Electroobtención
+- PL-PC-E08-MEC — Montaje mecánico: Electroobtención
+- PL-PC-E08-CIV — Implantación civil: Electroobtención
+- PL-PC-E08-ELE — Distribución eléctrica: Electroobtención
+- PL-PC-E08-ICA — Arquitectura de control: Electroobtención
+- PL-PC-E08-HSE — Seguridad y evacuación: Electroobtención
+- PL-PC-E08-01-GA — Celdas: arreglo general
+- PL-PC-E08-01-INT — Celdas: interfaces y envolvente
+- PL-PC-E08-02-GA — rectificador: arreglo general
+- PL-PC-E08-02-INT — rectificador: interfaces y envolvente
+- PL-PC-E08-03-GA — tanque: arreglo general
+- PL-PC-E08-03-INT — tanque: interfaces y envolvente
+- PL-PC-E08-04-GA — ventilación: arreglo general
+- PL-PC-E08-04-INT — ventilación: interfaces y envolvente
+- PL-PC-E08-05-GA — filtros: arreglo general
+- PL-PC-E08-05-INT — filtros: interfaces y envolvente
+- PL-PC-E08-06-GA — Sistema de recolección de producto: arreglo general
+- PL-PC-E08-06-INT — Sistema de recolección de producto: interfaces y envolvente
+
+## PC-E09 — Regeneración y retorno de carbón
+- PL-PC-E09-BFD — Diagrama de bloques: Regeneración y retorno de carbón
+- PL-PC-E09-PFD — Flujo y corrientes: Regeneración y retorno de carbón
+- PL-PC-E09-LAY — Arreglo general: Regeneración y retorno de carbón
+- PL-PC-E09-PID — Tuberías e instrumentación, si aplica: Regeneración y retorno de carbón
+- PL-PC-E09-MEC — Montaje mecánico: Regeneración y retorno de carbón
+- PL-PC-E09-CIV — Implantación civil: Regeneración y retorno de carbón
+- PL-PC-E09-ELE — Distribución eléctrica: Regeneración y retorno de carbón
+- PL-PC-E09-ICA — Arquitectura de control: Regeneración y retorno de carbón
+- PL-PC-E09-HSE — Seguridad y evacuación: Regeneración y retorno de carbón
+- PL-PC-E09-01-GA — Horno de regeneración: arreglo general
+- PL-PC-E09-01-INT — Horno de regeneración: interfaces y envolvente
+- PL-PC-E09-02-GA — enfriador: arreglo general
+- PL-PC-E09-02-INT — enfriador: interfaces y envolvente
+- PL-PC-E09-03-GA — criba: arreglo general
+- PL-PC-E09-03-INT — criba: interfaces y envolvente
+- PL-PC-E09-04-GA — transportador: arreglo general
+- PL-PC-E09-04-INT — transportador: interfaces y envolvente
+- PL-PC-E09-05-GA — Sistema de desaguado: arreglo general
+- PL-PC-E09-05-INT — Sistema de desaguado: interfaces y envolvente
+- PL-PC-E09-06-GA — recipiente de carbón regenerado: arreglo general
+- PL-PC-E09-06-INT — recipiente de carbón regenerado: interfaces y envolvente
+- PL-PC-E09-07-GA — control de emisiones: arreglo general
+- PL-PC-E09-07-INT — control de emisiones: interfaces y envolvente
+
+## PC-E10 — Acondicionamiento de relaves y recuperación de agua
+- PL-PC-E10-BFD — Diagrama de bloques: Acondicionamiento de relaves y recuperación de agua
+- PL-PC-E10-PFD — Flujo y corrientes: Acondicionamiento de relaves y recuperación de agua
+- PL-PC-E10-LAY — Arreglo general: Acondicionamiento de relaves y recuperación de agua
+- PL-PC-E10-PID — Tuberías e instrumentación, si aplica: Acondicionamiento de relaves y recuperación de agua
+- PL-PC-E10-MEC — Montaje mecánico: Acondicionamiento de relaves y recuperación de agua
+- PL-PC-E10-CIV — Implantación civil: Acondicionamiento de relaves y recuperación de agua
+- PL-PC-E10-ELE — Distribución eléctrica: Acondicionamiento de relaves y recuperación de agua
+- PL-PC-E10-ICA — Arquitectura de control: Acondicionamiento de relaves y recuperación de agua
+- PL-PC-E10-HSE — Seguridad y evacuación: Acondicionamiento de relaves y recuperación de agua
+- PL-PC-E10-01-GA — Espesador: arreglo general
+- PL-PC-E10-01-INT — Espesador: interfaces y envolvente
+- PL-PC-E10-02-GA — filtro: arreglo general
+- PL-PC-E10-02-INT — filtro: interfaces y envolvente
+- PL-PC-E10-03-GA — bombas: arreglo general
+- PL-PC-E10-03-INT — bombas: interfaces y envolvente
+- PL-PC-E10-04-GA — tanque de agua recuperada: arreglo general
+- PL-PC-E10-04-INT — tanque de agua recuperada: interfaces y envolvente
+- PL-PC-E10-05-GA — instalación de relaves: arreglo general
+- PL-PC-E10-05-INT — instalación de relaves: interfaces y envolvente
+- PL-PC-E10-06-GA — Módulo de tratamiento de efluentes: arreglo general
+- PL-PC-E10-06-INT — Módulo de tratamiento de efluentes: interfaces y envolvente
+- PL-PC-E10-07-GA — muestreador de descarga: arreglo general
+- PL-PC-E10-07-INT — muestreador de descarga: interfaces y envolvente
+- PL-PC-E10-08-GA — monitoreo ambiental: arreglo general
+- PL-PC-E10-08-INT — monitoreo ambiental: interfaces y envolvente
+
+## PC-E11 — Servicios transversales
+- PL-PC-E11-BFD — Diagrama de bloques: Servicios transversales
+- PL-PC-E11-PFD — Flujo y corrientes: Servicios transversales
+- PL-PC-E11-LAY — Arreglo general: Servicios transversales
+- PL-PC-E11-PID — Tuberías e instrumentación, si aplica: Servicios transversales
+- PL-PC-E11-MEC — Montaje mecánico: Servicios transversales
+- PL-PC-E11-CIV — Implantación civil: Servicios transversales
+- PL-PC-E11-ELE — Distribución eléctrica: Servicios transversales
+- PL-PC-E11-ICA — Arquitectura de control: Servicios transversales
+- PL-PC-E11-HSE — Seguridad y evacuación: Servicios transversales
+- PL-PC-E11-01-GA — Subestación: arreglo general
+- PL-PC-E11-01-INT — Subestación: interfaces y envolvente
+- PL-PC-E11-02-GA — MCC: arreglo general
+- PL-PC-E11-02-INT — MCC: interfaces y envolvente
+- PL-PC-E11-03-GA — PLC/SCADA: arreglo general
+- PL-PC-E11-03-INT — PLC/SCADA: interfaces y envolvente
+- PL-PC-E11-04-GA — laboratorio: arreglo general
+- PL-PC-E11-04-INT — laboratorio: interfaces y envolvente
+- PL-PC-E11-05-GA — taller: arreglo general
+- PL-PC-E11-05-INT — taller: interfaces y envolvente
+- PL-PC-E11-06-GA — sistemas de emergencia: arreglo general
+- PL-PC-E11-06-INT — sistemas de emergencia: interfaces y envolvente
+- PL-PC-E11-07-GA — Red de agua industrial: arreglo general
+- PL-PC-E11-07-INT — Red de agua industrial: interfaces y envolvente
+- PL-PC-E11-08-GA — ventilación: arreglo general
+- PL-PC-E11-08-INT — ventilación: interfaces y envolvente
+- PL-PC-E11-09-GA — gestión de reactivos segregada: arreglo general
+- PL-PC-E11-09-INT — gestión de reactivos segregada: interfaces y envolvente
+- PL-PC-E11-10-GA — sistema de comunicaciones: arreglo general
+- PL-PC-E11-10-INT — sistema de comunicaciones: interfaces y envolvente
+
+## PC-E12 — Acondicionamiento final y despacho (interfaz opcional)
+- PL-PC-E12-BFD — Diagrama de bloques: Acondicionamiento final y despacho (interfaz opcional)
+- PL-PC-E12-PFD — Flujo y corrientes: Acondicionamiento final y despacho (interfaz opcional)
+- PL-PC-E12-LAY — Arreglo general: Acondicionamiento final y despacho (interfaz opcional)
+- PL-PC-E12-PID — Tuberías e instrumentación, si aplica: Acondicionamiento final y despacho (interfaz opcional)
+- PL-PC-E12-MEC — Montaje mecánico: Acondicionamiento final y despacho (interfaz opcional)
+- PL-PC-E12-CIV — Implantación civil: Acondicionamiento final y despacho (interfaz opcional)
+- PL-PC-E12-ELE — Distribución eléctrica: Acondicionamiento final y despacho (interfaz opcional)
+- PL-PC-E12-ICA — Arquitectura de control: Acondicionamiento final y despacho (interfaz opcional)
+- PL-PC-E12-HSE — Seguridad y evacuación: Acondicionamiento final y despacho (interfaz opcional)
+- PL-PC-E12-01-GA — Horno: arreglo general
+- PL-PC-E12-01-INT — Horno: interfaces y envolvente
+- PL-PC-E12-02-GA — extracción localizada: arreglo general
+- PL-PC-E12-02-INT — extracción localizada: interfaces y envolvente
+- PL-PC-E12-03-GA — moldes: arreglo general
+- PL-PC-E12-03-INT — moldes: interfaces y envolvente
+- PL-PC-E12-04-GA — báscula: arreglo general
+- PL-PC-E12-04-INT — báscula: interfaces y envolvente
+- PL-PC-E12-05-GA — bóveda: arreglo general
+- PL-PC-E12-05-INT — bóveda: interfaces y envolvente
